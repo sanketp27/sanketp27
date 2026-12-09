@@ -1,0 +1,29 @@
+name: Refresh contribution calendar
+on:
+  schedule:
+    - cron: '23 3 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: profile-activity
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - run: python -m pip install Pillow==11.3.0
+      - run: python scripts/update_activity.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Publish refreshed calendar
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/contributions.png assets/contributions.gif
+          if ! git diff --cached --quiet; then
+            git commit -m "Refresh contribution calendar"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
