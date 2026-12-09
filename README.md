@@ -17,72 +17,25 @@ I build applications around language models, retrieval, and agents. My projects 
 <a id="projects"></a>
 ## Projects
 
-<table>
-<tr>
-<td width="50%" valign="top">
+<p>
+  <a href="https://github.com/vyavahareyash/nischay"><img src="assets/project-nischay.png" width="49%" alt="Nischay — multilingual coding interview voice coach. Speak, clarify, practise. Built with Gemini and Sarvam. Open repository."></a>
+  <img src="assets/project-fillwise.png" width="49%" alt="Fillwise — draft job application answers grounded in your resume and documents. Retrieve, draft, review. TypeScript and IndexedDB. Private project.">
+  <a href="https://github.com/sanketp27/AIDEN"><img src="assets/project-aiden.png" width="49%" alt="AIDEN — coordinate agents and tools for tasks, calendars, notes, and files. Route, execute, observe. ADK, Vertex AI, and MCP. Open repository."></a>
+  <a href="https://github.com/sanketp27/data_quality_monitor"><img src="assets/project-quality.png" width="49%" alt="Data Quality Monitor — a multi-agent pipeline built with LangGraph and Claude. Open repository."></a>
+</p>
 
-### 🎙️ Nischay
-**Multilingual voice coaching for coding interviews**
+Project stars, primary language, and push dates refresh daily.
 
-Explain your solution in Hinglish, Tanglish, or another language mix. Nischay confirms your reasoning, turns it into pseudocode, and helps you practise explaining it in interview English.
+<details>
+<summary>Read the project details</summary>
 
-**The experience**<br>
-Speak → clarify → pseudocode → practise → feedback
+- **[Nischay](https://github.com/vyavahareyash/nischay)** helps students explain coding solutions in Hinglish, Tanglish, and other language mixes. It confirms their reasoning, generates pseudocode, and coaches interview-English delivery.
+- **Fillwise** uses profile and document retrieval, a semantic answer cache, and local browser storage to draft job application responses. Users review and edit suggestions before inserting them.
+- **[AIDEN](https://github.com/sanketp27/AIDEN)** combines agents and MCP tools with streaming feedback. Its documented operations stack includes Cloud Run, Cloud Build, OpenTelemetry, and Prometheus.
+- **[Data Quality Monitor](https://github.com/sanketp27/data_quality_monitor)** explores multi-agent data quality pipelines using LangGraph and Claude.
 
-**Built with** Gemini · Sarvam · Browser extension
+</details>
 
-[Explore Nischay ↗](https://github.com/vyavahareyash/nischay)
-
-</td>
-<td width="50%" valign="top">
-
-### ✍️ Fillwise
-**Job application answers grounded in your experience**
-
-A Chrome extension that retrieves relevant facts from your résumé, projects, and documents to draft answers tailored to the role. Review and edit each suggestion before inserting it.
-
-**The engineering**<br>
-Retrieval · Semantic caching · Local storage · Model selection
-
-**Built with** TypeScript · IndexedDB · Gemini / Ollama / Claude
-
-Private project
-
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-
-### 🧠 AIDEN
-**An assistant that coordinates agents and tools**
-
-Connect tasks, calendars, notes, and files through a multi-agent workflow. Follow tool calls and agent handoffs as they stream through the interface.
-
-**The AI/LLM Ops layer**<br>
-Cloud Run · Cloud Build · OpenTelemetry · Prometheus
-
-**Built with** Python · FastAPI · Google ADK · Vertex AI · MCP
-
-[Explore AIDEN ↗](https://github.com/sanketp27/AIDEN)
-
-</td>
-<td width="50%" valign="top">
-
-### 🔎 Data Quality Monitor
-**Multi-agent workflows for data quality**
-
-A data quality pipeline using LangGraph and Claude, exploring agent orchestration for working with data.
-
-**The focus**<br>
-Data quality · Agent workflows · Pipeline design
-
-**Built with** LangGraph · Claude
-
-[Explore the pipeline ↗](https://github.com/sanketp27/data_quality_monitor)
-
-</td>
-</tr>
-</table>
 
 **Also exploring computer vision** · Image search, super-resolution, and image quality assessment. [View the project ↗](https://github.com/sanketp27/CONTENT_BASED_IMAGE_RETRIEVAL)
 
@@ -113,10 +66,6 @@ Data quality · Agent workflows · Pipeline design
 
 Refreshed daily from GitHub contribution activity. [View the still image](assets/contributions.png).
 
-<p>
-  <a href="https://github.com/sanketp27/AIDEN/commits"><img src="https://img.shields.io/github/last-commit/sanketp27/AIDEN?style=flat-square&label=AIDEN&color=22d3ee&labelColor=0d1117" alt="AIDEN latest commit"></a>
-  <a href="https://github.com/vyavahareyash/nischay/commits"><img src="https://img.shields.io/github/last-commit/vyavahareyash/nischay?style=flat-square&label=Nischay&color=a78bfa&labelColor=0d1117" alt="Nischay latest repository commit"></a>
-  <a href="https://github.com/sanketp27/data_quality_monitor/commits"><img src="https://img.shields.io/github/last-commit/sanketp27/data_quality_monitor?style=flat-square&label=Data%20Quality%20Monitor&color=22d3ee&labelColor=0d1117" alt="Data Quality Monitor latest commit"></a>
-</p>
+
 
 [Browse all repositories ↗](https://github.com/sanketp27?tab=repositories)

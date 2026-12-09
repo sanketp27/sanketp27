@@ -2,6 +2,7 @@
 import datetime
 import json
 import os
+import textwrap
 from pathlib import Path
 import urllib.request
 
@@ -68,6 +69,53 @@ def render(calendar):
                    duration=140, loop=0, optimize=True)
 
 
+
+
+PROJECTS = [
+    ("nischay", "Nischay", "VOICE + APPLIED AI",
+     "Explain coding solutions in your own language. Practise the interview-English version and get feedback.",
+     ["Speak", "Clarify", "Practise"], "Gemini / Sarvam", "#22d3ee"),
+    ("fillwise", "Fillwise", "RETRIEVAL + GROUNDING",
+     "Draft job application answers from your resume and documents. Review, edit, and reuse your answers.",
+     ["Retrieve", "Draft", "Review"], "TypeScript / IndexedDB", "#a78bfa"),
+    ("aiden", "AIDEN", "AGENTS + AI / LLM OPS",
+     "Coordinate tasks, calendars, notes, and files with agents. Stream tool calls and trace each handoff.",
+     ["Route", "Execute", "Observe"], "ADK / Vertex AI / MCP", "#22d3ee"),
+    ("quality", "Data Quality Monitor", "DATA + AGENT WORKFLOWS",
+     "A multi-agent data quality pipeline built with LangGraph and Claude.",
+     ["Data", "Agents", "Quality"], "LangGraph / Claude", "#a78bfa"),
+]
+
+
+def render_projects(data):
+    for key, title, category, description, stages, stack, accent in PROJECTS:
+        card = Image.new("RGB", (720, 490), "#0d1117")
+        pen = ImageDraw.Draw(card)
+        pen.rounded_rectangle((8, 8, 711, 481), radius=22, fill="#111c2c", outline="#26364b", width=2)
+        pen.rounded_rectangle((32, 34, 38, 96), radius=3, fill=accent)
+        pen.text((54, 32), category, font=font(17), fill=accent)
+        pen.text((52, 65), title, font=font(35), fill="#f8fafc")
+        for line, text in enumerate(textwrap.wrap(description, width=47)):
+            pen.text((36, 130 + line * 29), text, font=font(23), fill="#cbd5e1")
+        for index, stage in enumerate(stages):
+            x = 36 + index * 226
+            pen.rounded_rectangle((x, 290, x + 195, 343), radius=10, fill="#0d1117", outline=accent)
+            pen.text((x + 97, 316), stage, anchor="mm", font=font(22), fill="#f8fafc")
+            if index < 2:
+                pen.line((x + 199, 316, x + 222, 316), fill=accent, width=2)
+                pen.polygon([(x + 222, 316), (x + 216, 312), (x + 216, 320)], fill=accent)
+        pen.text((36, 371), stack, font=font(21), fill=accent)
+        pen.line((36, 414, 682, 414), fill="#26364b", width=1)
+        metadata = data.get(key)
+        status = "Private project"
+        if metadata:
+            language = (metadata["primaryLanguage"] or {}).get("name", "Mixed")
+            date = (metadata["pushedAt"] or "")[:10] or "unavailable"
+            status = f'{metadata["stargazerCount"]} stars  /  {language}  /  Pushed {date}'
+        pen.text((36, 436), status, font=font(18), fill="#94a3b8")
+        card.save(ROOT / "assets" / f"project-{key}.png")
+
+
 request = urllib.request.Request(
     "https://api.github.com/graphql",
     data=json.dumps({"query": QUERY}).encode(),
@@ -79,3 +127,5 @@ with urllib.request.urlopen(request, timeout=30) as response:
 if result.get("errors"):
     raise RuntimeError(result["errors"])
 render(result["data"]["user"]["contributionsCollection"]["contributionCalendar"])
+
+render_projects(result["data"])
