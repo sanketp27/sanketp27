@@ -13,7 +13,17 @@ QUERY = """{ user(login: "sanketp27") { contributionsCollection {
   contributionCalendar { totalContributions weeks {
     contributionDays { date contributionCount }
   } }
-} } }"""
+} }
+nischay: repository(owner: "vyavahareyash", name: "nischay") {
+  stargazerCount pushedAt primaryLanguage { name }
+}
+aiden: repository(owner: "sanketp27", name: "AIDEN") {
+  stargazerCount pushedAt primaryLanguage { name }
+}
+quality: repository(owner: "sanketp27", name: "data_quality_monitor") {
+  stargazerCount pushedAt primaryLanguage { name }
+}
+}"""
 
 
 def font(size):
@@ -106,7 +116,7 @@ def render_projects(data):
                 pen.polygon([(x + 222, 316), (x + 216, 312), (x + 216, 320)], fill=accent)
         pen.text((36, 371), stack, font=font(21), fill=accent)
         pen.line((36, 414, 682, 414), fill="#26364b", width=1)
-        metadata = data.get(key)
+        metadata = None if key == "fillwise" else data[key]
         status = "Private project"
         if metadata:
             language = (metadata["primaryLanguage"] or {}).get("name", "Mixed")
