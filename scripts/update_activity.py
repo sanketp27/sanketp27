@@ -8,6 +8,9 @@ import urllib.request
 
 from PIL import Image, ImageDraw, ImageFont
 
+from banner import render_banner
+from tiles import render_all_tiles
+
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / "assets"
 
@@ -24,6 +27,9 @@ QUERY = """{ user(login: "sanketp27") { contributionsCollection {
   contributionCalendar { totalContributions weeks {
     contributionDays { date contributionCount }
   } }
+}
+repositories(first: 100, ownerAffiliations: OWNER, privacy: PUBLIC, isFork: false) {
+  totalCount
 } }
 nischay: repository(owner: "vyavahareyash", name: "nischay") {
   stargazerCount pushedAt primaryLanguage { name }
@@ -353,9 +359,21 @@ def main():
         result = json.load(response)
     if result.get("errors"):
         raise RuntimeError(result["errors"])
-    render(result["data"]["user"]["contributionsCollection"]["contributionCalendar"])
+    user = result["data"]["user"]
+    calendar = user["contributionsCollection"]["contributionCalendar"]
+    days = [day for week in calendar["weeks"] for day in week["contributionDays"]]
+    render_banner(
+        total_contributions=calendar["totalContributions"],
+        active_days=sum(day["contributionCount"] > 0 for day in days),
+        recent_30d=sum(day["contributionCount"] for day in days[-30:]),
+        sync_date=days[-1]["date"] if days else datetime.date.today().isoformat(),
+        public_repos=(user.get("repositories") or {}).get("totalCount"),
+        output_path=ASSETS / "profile-banner.svg",
+    )
+    render(calendar)
     render_projects(result["data"])
     render_sections()
+    render_all_tiles(result["data"], assets_dir=ASSETS)
 
 
 if __name__ == "__main__":

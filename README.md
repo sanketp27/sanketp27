@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="profile-banner.png" alt="Sanket Patil — Applied AI, AI Engineering, AI / LLM Ops. Build. Evaluate. Deploy. Observe." width="100%">
+  <img src="assets/profile-banner.svg" alt="Sanket Patil — Applied AI, AI Engineering, AI / LLM Ops. Build. Evaluate. Deploy. Observe." width="100%">
 </p>
 
 <p align="center">
@@ -13,46 +13,46 @@
 
 <a id="about"></a>
 <p>
-  <img src="assets/about.png" width="100%" alt="About me. Sanket Patil, AI Engineer at L&T focused on Applied AI, AI Engineering, and AI/LLM Ops. Builds applications around language models, retrieval, and agents, with an interest in evaluation, deployment, observability, and reliable data pipelines.">
+  <img src="assets/about.svg" width="100%" alt="About me. Sanket Patil, AI Engineer at L&T focused on Applied AI, AI Engineering, and AI/LLM Ops. Builds applications around language models, retrieval, and agents, with an interest in evaluation, deployment, observability, and reliable data pipelines.">
 </p>
 
 <a id="projects"></a>
 <p>
-  <img src="assets/projects-heading.png" width="100%" alt="Selected projects. Repository stars, primary language, and push dates refresh daily.">
+  <img src="assets/projects-heading.svg" width="100%" alt="Selected projects. Repository stars, primary language, and push dates refresh daily.">
 </p>
 
 <p align="center">
-  <a href="https://github.com/vyavahareyash/nischay"><img src="assets/project-nischay.png" width="49%" alt="Nischay — multilingual coding interview voice coach. Explain solutions in your own language, clarify reasoning, and practise interview-English delivery with spoken feedback. Built with Gemini and Sarvam."></a>
+  <a href="https://github.com/vyavahareyash/nischay"><img src="assets/project-nischay.svg" width="49%" alt="Nischay — multilingual coding interview voice coach. Explain solutions in your own language, clarify reasoning, and practise interview-English delivery with spoken feedback. Built with Gemini and Sarvam."></a>
   &nbsp;
-  <img src="assets/project-fillwise.png" width="49%" alt="Fillwise — draft job application answers grounded in your resume and documents. Retrieve, draft, review with semantic caching and local IndexedDB storage. TypeScript and IndexedDB. Private project.">
+  <img src="assets/project-fillwise.svg" width="49%" alt="Fillwise — draft job application answers grounded in your resume and documents. Retrieve, draft, review with semantic caching and local IndexedDB storage. TypeScript and IndexedDB. Private project.">
 </p>
 
 <p align="center">
-  <a href="https://github.com/sanketp27/AIDEN"><img src="assets/project-aiden.png" width="49%" alt="AIDEN — coordinate tasks, calendars, notes, and files with agents. Streams tool calls and traces each handoff. Built with ADK, Vertex AI, MCP, Cloud Run, OpenTelemetry, and Prometheus."></a>
+  <a href="https://github.com/sanketp27/AIDEN"><img src="assets/project-aiden.svg" width="49%" alt="AIDEN — coordinate tasks, calendars, notes, and files with agents. Streams tool calls and traces each handoff. Built with ADK, Vertex AI, MCP, Cloud Run, OpenTelemetry, and Prometheus."></a>
   &nbsp;
-  <a href="https://github.com/sanketp27/data_quality_monitor"><img src="assets/project-quality.png" width="49%" alt="Data Quality Monitor — a multi-agent data quality pipeline built with LangGraph and Claude."></a>
+  <a href="https://github.com/sanketp27/data_quality_monitor"><img src="assets/project-quality.svg" width="49%" alt="Data Quality Monitor — a multi-agent data quality pipeline built with LangGraph and Claude."></a>
 </p>
 
 <p>
-  <a href="https://github.com/sanketp27/CONTENT_BASED_IMAGE_RETRIEVAL"><img src="assets/vision.png" width="100%" alt="Computer vision. Image search, super-resolution, and image quality assessment. Explore Content-Based Image Retrieval."></a>
+  <a href="https://github.com/sanketp27/CONTENT_BASED_IMAGE_RETRIEVAL"><img src="assets/vision.svg" width="100%" alt="Computer vision. Image search, super-resolution, and image quality assessment. Explore Content-Based Image Retrieval."></a>
 </p>
 
 <a id="engineering-focus"></a>
 <p>
-  <img src="assets/engineering.png" width="100%" alt="Engineering focus across Applied AI, AI Engineering, and AI / LLM Ops. Tools include Python, TypeScript, FastAPI, Vertex AI, OpenTelemetry, and Prometheus.">
+  <img src="assets/engineering.svg" width="100%" alt="Engineering focus across Applied AI, AI Engineering, and AI / LLM Ops. Tools include Python, TypeScript, FastAPI, Vertex AI, OpenTelemetry, and Prometheus.">
 </p>
 
 <a id="certifications"></a>
 <p>
-  <img src="assets/certifications-heading.png" width="100%" alt="Certifications and badges. Verified cloud, Agentic AI, and data certifications and learning profiles.">
+  <img src="assets/certifications-heading.svg" width="100%" alt="Certifications and badges. Verified cloud, Agentic AI, and data certifications and learning profiles.">
 </p>
 
 <p align="center">
-  <a href="https://learn.microsoft.com/en-us/users/sanketp27/"><img src="assets/badge-mslearn.png" width="32%" alt="Microsoft Certified — AI-103 Azure AI Apps and Agents Developer Associate, AI-900 Azure AI Fundamentals, DP-900 Azure Data Fundamentals. 121 Badges and 35 Trophies on Microsoft Learn."></a>
+  <a href="https://learn.microsoft.com/en-us/users/sanketp27/"><img src="assets/badge-mslearn.svg" width="32%" alt="Microsoft Certified — AI-103 Azure AI Apps and Agents Developer Associate, AI-900 Azure AI Fundamentals, DP-900 Azure Data Fundamentals. 121 Badges and 35 Trophies on Microsoft Learn."></a>
   &nbsp;
-  <a href="https://www.credly.com/badges/7f79a338-f030-4eb1-8078-7f8bf64e9561/public_url"><img src="assets/badge-nvidia-oracle.png" width="32%" alt="NVIDIA Certified Professional – Agentic AI, Oracle Cloud Infrastructure 2025 Certified Generative AI Professional, and Oracle AI Vector Search Professional."></a>
+  <a href="https://www.credly.com/badges/7f79a338-f030-4eb1-8078-7f8bf64e9561/public_url"><img src="assets/badge-nvidia-oracle.svg" width="32%" alt="NVIDIA Certified Professional – Agentic AI, Oracle Cloud Infrastructure 2025 Certified Generative AI Professional, and Oracle AI Vector Search Professional."></a>
   &nbsp;
-  <a href="https://www.skills.google/public_profiles/ee45022d-5ea3-4498-8486-f811f41f8346"><img src="assets/badge-google.png" width="32%" alt="Google Skills and Google Developer — 23 Skill Badges in Diamond League, 23 Developer Badges, Google Cloud Innovator, Gemini Agent Ready, NVIDIA NIM on GKE."></a>
+  <a href="https://www.skills.google/public_profiles/ee45022d-5ea3-4498-8486-f811f41f8346"><img src="assets/badge-google.svg" width="32%" alt="Google Skills and Google Developer — 23 Skill Badges in Diamond League, 23 Developer Badges, Google Cloud Innovator, Gemini Agent Ready, NVIDIA NIM on GKE."></a>
 </p>
 
 <p align="center">
@@ -77,7 +77,7 @@
 
 <a id="recognition"></a>
 <p>
-  <img src="assets/recognition.png" width="100%" alt="Honor and Award: Newcomer of the Year at L&T SuFin (May 2025) for outstanding contribution and engineering performance. Hackathon: Agentic AI Day by Hack2skill (Jul 2025, Credential ID 2025H2S06AID-F00690).">
+  <img src="assets/recognition.svg" width="100%" alt="Honor and Award: Newcomer of the Year at L&T SuFin (May 2025) for outstanding contribution and engineering performance. Hackathon: Agentic AI Day by Hack2skill (Jul 2025, Credential ID 2025H2S06AID-F00690).">
 </p>
 
 <a id="contributions"></a>
@@ -86,5 +86,5 @@
 </p>
 
 <p>
-  <a href="https://github.com/sanketp27?tab=repositories"><img src="assets/repositories.png" width="100%" alt="Explore all repositories — Applied AI, Agents, AI / LLM Ops, and Computer vision."></a>
+  <a href="https://github.com/sanketp27?tab=repositories"><img src="assets/repositories.svg" width="100%" alt="Explore all repositories — Applied AI, Agents, AI / LLM Ops, and Computer vision."></a>
 </p>
