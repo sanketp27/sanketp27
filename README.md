@@ -7,12 +7,13 @@
   <a href="#projects">Projects</a> &nbsp;·&nbsp;
   <a href="#engineering-focus">Engineering Focus</a> &nbsp;·&nbsp;
   <a href="#certifications">Certifications &amp; Badges</a> &nbsp;·&nbsp;
+  <a href="#recognition">Awards &amp; Hackathons</a> &nbsp;·&nbsp;
   <a href="#contributions">Contributions</a>
 </p>
 
 <a id="about"></a>
 <p>
-  <img src="assets/about.png" width="100%" alt="About me. Sanket Patil, Software Engineer at L&T focused on Applied AI, AI Engineering, and AI/LLM Ops. Builds applications around language models, retrieval, and agents, with an interest in evaluation, deployment, observability, and reliable data pipelines.">
+  <img src="assets/about.png" width="100%" alt="About me. Sanket Patil, AI Engineer at L&T focused on Applied AI, AI Engineering, and AI/LLM Ops. Builds applications around language models, retrieval, and agents, with an interest in evaluation, deployment, observability, and reliable data pipelines.">
 </p>
 
 <a id="projects"></a>
@@ -43,21 +44,40 @@
 
 <a id="certifications"></a>
 <p>
-  <img src="assets/certifications-heading.png" width="100%" alt="Certifications and badges. Verified cloud, AI, and developer learning profiles.">
+  <img src="assets/certifications-heading.png" width="100%" alt="Certifications and badges. Verified cloud, Agentic AI, and data certifications and learning profiles.">
 </p>
 
 <p align="center">
-  <a href="https://learn.microsoft.com/en-us/users/sanketp27/"><img src="assets/badge-mslearn.png" width="32%" alt="Microsoft Learn — 121 Badges, 35 Trophies, Level 11. Azure AI and Agents, Microsoft Foundry, Azure ML, AZ-204."></a>
+  <a href="https://learn.microsoft.com/en-us/users/sanketp27/"><img src="assets/badge-mslearn.png" width="32%" alt="Microsoft Certified — AI-103 Azure AI Apps and Agents Developer Associate, AI-900 Azure AI Fundamentals, DP-900 Azure Data Fundamentals. 121 Badges and 35 Trophies on Microsoft Learn."></a>
   &nbsp;
-  <a href="https://www.skills.google/public_profiles/ee45022d-5ea3-4498-8486-f811f41f8346"><img src="assets/badge-google-skills.png" width="32%" alt="Google Skills — 23 Skill Badges, Diamond League, 18,494 points. Gen AI Agents and Apps, Prompt Design in Vertex AI, PMLE Study Guide, BigQuery ML."></a>
+  <a href="https://www.credly.com/badges/7f79a338-f030-4eb1-8078-7f8bf64e9561/public_url"><img src="assets/badge-nvidia-oracle.png" width="32%" alt="NVIDIA Certified Professional – Agentic AI, Oracle Cloud Infrastructure 2025 Certified Generative AI Professional, and Oracle AI Vector Search Professional."></a>
   &nbsp;
-  <a href="https://g.dev/sanketp"><img src="assets/badge-google-dev.png" width="32%" alt="Google Developer — 23 Badges. Google Cloud Innovator, Gemini Agent Ready, NVIDIA NIM on GKE, GDG Pune."></a>
+  <a href="https://www.skills.google/public_profiles/ee45022d-5ea3-4498-8486-f811f41f8346"><img src="assets/badge-google.png" width="32%" alt="Google Skills and Google Developer — 23 Skill Badges in Diamond League, 23 Developer Badges, Google Cloud Innovator, Gemini Agent Ready, NVIDIA NIM on GKE."></a>
+</p>
+
+<p align="center">
+  <a href="https://www.credly.com/badges/7f79a338-f030-4eb1-8078-7f8bf64e9561/public_url"><img src="https://img.shields.io/badge/NVIDIA-Agentic_AI_Professional-111c2c?style=flat&logo=nvidia&logoColor=22d3ee&labelColor=0d1522" alt="NVIDIA Certified Professional – Agentic AI"></a>
+  <a href="https://learn.microsoft.com/api/credentials/share/en-in/sanketp27/9EB1BE018493B6BD?sharingId=A48F8501E6BCEC39"><img src="https://img.shields.io/badge/Microsoft-AI--103_Azure_AI_Apps_%26_Agents-111c2c?style=flat&logo=microsoft&logoColor=22d3ee&labelColor=0d1522" alt="Microsoft Certified: Azure AI Apps and Agents Developer Associate (AI-103)"></a>
+  <a href="https://learn.microsoft.com/api/credentials/share/en-us/SanketPatil-9547/59FA92B832A6C33A?sharingId"><img src="https://img.shields.io/badge/Microsoft-AI--900_Azure_AI_Fundamentals-111c2c?style=flat&logo=microsoft&logoColor=22d3ee&labelColor=0d1522" alt="Microsoft Certified: Azure AI Fundamentals (AI-900)"></a>
+  <a href="https://learn.microsoft.com/api/credentials/share/en-us/SanketPatil-9547/6176A037DD071C5C?sharingId"><img src="https://img.shields.io/badge/Microsoft-DP--900_Azure_Data_Fundamentals-111c2c?style=flat&logo=microsoft&logoColor=22d3ee&labelColor=0d1522" alt="Microsoft Certified: Azure Data Fundamentals (DP-900)"></a>
+  <a href="https://www.linkedin.com/in/sanket-p27/"><img src="https://img.shields.io/badge/Oracle-OCI_2025_Generative_AI_Prof.-111c2c?style=flat&logo=oracle&logoColor=a78bfa&labelColor=0d1522" alt="Oracle Cloud Infrastructure 2025 Certified Generative AI Professional"></a>
+  <a href="https://www.linkedin.com/in/sanket-p27/"><img src="https://img.shields.io/badge/Oracle-AI_Vector_Search_Prof.-111c2c?style=flat&logo=oracle&logoColor=a78bfa&labelColor=0d1522" alt="Oracle AI Vector Search Professional Certification"></a>
+  <a href="https://www.linkedin.com/in/sanket-p27/"><img src="https://img.shields.io/badge/Google_Cloud-Associate_Cloud_Engineer_Track-111c2c?style=flat&logo=googlecloud&logoColor=22d3ee&labelColor=0d1522" alt="GCP Career Readiness Associate Cloud Engineer Track"></a>
+  <a href="https://coursera.org/verify/L2RJ47UWZKNX"><img src="https://img.shields.io/badge/Coursera-Google_Cloud_Big_Data_%26_ML-111c2c?style=flat&logo=coursera&logoColor=a78bfa&labelColor=0d1522" alt="Coursera — Google Cloud Big Data and Machine Learning Fundamentals"></a>
 </p>
 
 <p align="center">
   <a href="https://learn.microsoft.com/en-us/users/sanketp27/"><img src="https://img.shields.io/badge/Microsoft_Learn-121_Badges_%C2%B7_35_Trophies-111c2c?style=flat&logo=microsoft&logoColor=22d3ee&labelColor=0d1522" alt="Microsoft Learn profile badge"></a>
   <a href="https://www.skills.google/public_profiles/ee45022d-5ea3-4498-8486-f811f41f8346"><img src="https://img.shields.io/badge/Google_Skills-23_Skill_Badges_%C2%B7_Diamond-111c2c?style=flat&logo=googlecloud&logoColor=a78bfa&labelColor=0d1522" alt="Google Skills profile badge"></a>
   <a href="https://g.dev/sanketp"><img src="https://img.shields.io/badge/Google_Developer-23_Badges_%C2%B7_Cloud_Innovator-111c2c?style=flat&logo=google&logoColor=22d3ee&labelColor=0d1522" alt="Google Developer profile badge"></a>
+  <a href="https://www.credly.com/badges/593ae746-3488-4fb3-b528-da60a466cdac/linked_in_profile"><img src="https://img.shields.io/badge/AWS_Academy-ML_%26_Cloud_Foundations-111c2c?style=flat&logo=amazonaws&logoColor=a78bfa&labelColor=0d1522" alt="AWS Academy Machine Learning & Cloud Foundations"></a>
+  <a href="https://learn.mongodb.com/c/_qRmqq--ShSWdItI4kMOFw"><img src="https://img.shields.io/badge/MongoDB-Atlas_Search_%26_Python-111c2c?style=flat&logo=mongodb&logoColor=22d3ee&labelColor=0d1522" alt="MongoDB Atlas Search & Using MongoDB with Python"></a>
+  <a href="https://www.credly.com/badges/cd255097-a51a-4afd-8b15-d52157f5c0b6/linked_in_profile"><img src="https://img.shields.io/badge/Alteryx-Designer_Core-111c2c?style=flat&logo=alteryx&logoColor=a78bfa&labelColor=0d1522" alt="Alteryx Designer Core Certification"></a>
+</p>
+
+<a id="recognition"></a>
+<p>
+  <img src="assets/recognition.png" width="100%" alt="Honor and Award: Newcomer of the Year at L&T SuFin (May 2025) for outstanding contribution and engineering performance. Hackathon: Agentic AI Day by Hack2skill (Jul 2025, Credential ID 2025H2S06AID-F00690).">
 </p>
 
 <a id="contributions"></a>
