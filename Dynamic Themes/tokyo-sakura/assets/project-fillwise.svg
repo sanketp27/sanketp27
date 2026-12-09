@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 520" width="720" height="520" role="img" aria-label="Fillwise project card">
+  <defs>
+    <clipPath id="cardClip">
+      <rect x="0" y="0" width="720" height="520" rx="32" ry="32" />
+    </clipPath>
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f0d1a" />
+      <stop offset="55%" stop-color="#161324" />
+      <stop offset="100%" stop-color="#161324" />
+    </linearGradient>
+    <radialGradient id="auraOne" cx="10%" cy="10%" r="55%">
+      <stop offset="0%" stop-color="#f472b6" stop-opacity="0.11" />
+      <stop offset="100%" stop-color="#161324" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="auraTwo" cx="92%" cy="90%" r="55%">
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0.10" />
+      <stop offset="100%" stop-color="#161324" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="accentSweep" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f472b6" stop-opacity="0" />
+      <stop offset="50%" stop-color="#f472b6" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0" />
+    </linearGradient>
+    <filter id="glowTile" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3.5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <pattern id="tileTex" width="44" height="44" patternUnits="userSpaceOnUse"><path d="M 44 0 L 0 0 0 44" fill="none" stroke="#272140" stroke-width="1" stroke-opacity="0.34" /><circle cx="0" cy="0" r="1" fill="#f472b6" fill-opacity="0.18" /></pattern>
+    <path id="pipeFlow" d="M 134,273 L 585,273" />
+  </defs>
+  <style>
+    .sans { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    .mono { font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; }
+    @keyframes sonar {
+      0% { transform: scale(0.8); opacity: 0.9; }
+      75% { transform: scale(2.2); opacity: 0; }
+      100% { transform: scale(2.2); opacity: 0; }
+    }
+    @keyframes auraPulse {
+      0%, 100% { opacity: 0.75; }
+      50% { opacity: 1; }
+    }
+    @keyframes sweepX {
+      0% { transform: translateX(-720px); }
+      100% { transform: translateX(720px); }
+    }
+    @keyframes arrowNudge {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(5px); }
+    }
+    .sonar-ring { transform-box: fill-box; transform-origin: center; animation: sonar 2.6s ease-out infinite; }
+    .aura-breathe { animation: auraPulse 6.5s ease-in-out infinite; }
+    .sweep-band { animation: sweepX 9s linear infinite; }
+    .arrow-move { animation: arrowNudge 2.2s ease-in-out infinite; }
+    
+        @keyframes stagePulse1 { 0%, 35%, 100% { opacity: 0.86; } 12% { opacity: 1; } }
+        @keyframes stagePulse2 { 0%, 30%, 68%, 100% { opacity: 0.86; } 48% { opacity: 1; } }
+        @keyframes stagePulse3 { 0%, 62%, 100% { opacity: 0.86; } 82% { opacity: 1; } }
+        .stage-box-1 { animation: stagePulse1 3.6s ease-in-out infinite; }
+        .stage-box-2 { animation: stagePulse2 3.6s ease-in-out infinite; }
+        .stage-box-3 { animation: stagePulse3 3.6s ease-in-out infinite; }
+        
+  </style>
+  <g clip-path="url(#cardClip)">
+    <rect x="0" y="0" width="720" height="520" fill="url(#cardGrad)" />
+    <rect class="aura-breathe" x="0" y="0" width="720" height="520" fill="url(#auraOne)" />
+    <rect class="aura-breathe" x="0" y="0" width="720" height="520" fill="url(#auraTwo)" />
+    <rect x="0" y="0" width="100%" height="100%" fill="url(#tileTex)" />
+    <rect x="0" y="444" width="720" height="76" fill="#1e1a31" fill-opacity="0.72" /><line x1="24" y1="444" x2="696" y2="444" stroke="#272140" stroke-width="1.2" />
+    
+        <text x="36" y="60" class="sans" font-size="31" font-weight="700" fill="#f8fafc">Fillwise</text>
+        <rect x="489" y="34" width="197" height="32" rx="16" fill="#0f0d1a" fill-opacity="0.92" stroke="#34d399" stroke-width="1.5" /><circle class="sonar-ring" cx="507" cy="50.0" r="4" fill="none" stroke="#34d399" stroke-width="1.4" /><circle cx="507" cy="50.0" r="3.2" fill="#34d399" /><text x="519" y="54.0" text-anchor="start" class="sans" font-size="11.5" font-weight="700" letter-spacing="0.9" fill="#f8fafc">RETRIEVAL · GROUNDING</text>
+        <text x="36" y="114" class="sans" font-size="20.5" fill="#cbd5e1">Draft job application answers from your resume</text><text x="36" y="144" class="sans" font-size="20.5" fill="#cbd5e1">and documents. Review, edit, and reuse your</text><text x="36" y="174" class="sans" font-size="20.5" fill="#cbd5e1">answers.</text>
+        <use href="#pipeFlow" fill="none" stroke="#34d399" stroke-opacity="0.18" stroke-width="6" />
+        <g filter="url(#glowTile)">
+          <circle r="3.4" fill="#f8fafc">
+            <animateMotion dur="3.6s" repeatCount="indefinite" begin="0s">
+              <mpath href="#pipeFlow" />
+            </animateMotion>
+          </circle>
+          <circle r="2.8" fill="#34d399">
+            <animateMotion dur="3.6s" repeatCount="indefinite" begin="1.8s">
+              <mpath href="#pipeFlow" />
+            </animateMotion>
+          </circle>
+        </g>
+        <g class="stage-box-1"><rect x="36" y="246" width="195" height="54" rx="16" fill="#0f0d1a" stroke="#34d399" stroke-width="1.8" /><text x="133.5" y="279" text-anchor="middle" class="sans" font-size="19.5" font-weight="700" fill="#f8fafc">Retrieve</text></g><line x1="235" y1="273" x2="256" y2="273" stroke="#34d399" stroke-width="2" /><polygon points="259,273 251,269 251,277" fill="#34d399" /><g class="stage-box-2"><rect x="262" y="246" width="195" height="54" rx="16" fill="#0f0d1a" stroke="#34d399" stroke-width="1.8" /><text x="359.5" y="279" text-anchor="middle" class="sans" font-size="19.5" font-weight="700" fill="#f8fafc">Draft</text></g><line x1="461" y1="273" x2="482" y2="273" stroke="#34d399" stroke-width="2" /><polygon points="485,273 477,269 477,277" fill="#34d399" /><g class="stage-box-3"><rect x="488" y="246" width="195" height="54" rx="16" fill="#0f0d1a" stroke="#34d399" stroke-width="1.8" /><text x="585.5" y="279" text-anchor="middle" class="sans" font-size="19.5" font-weight="700" fill="#f8fafc">Review</text></g>
+        <text x="36" y="358" class="sans" font-size="20" font-weight="700" fill="#34d399">TypeScript / IndexedDB</text>
+        <text x="36" y="394" class="sans" font-size="18.5" fill="#cbd5e1">Semantic cache  ·  Local storage  ·  User review</text>
+        <text x="36" y="488" class="sans" font-size="17.5" font-weight="600" fill="#94a3b8">Private project</text>
+        
+  </g>
+  <rect x="1" y="1" width="718" height="518" rx="31" ry="31" fill="none" stroke="#342d54" stroke-width="1.5" />
+</svg>

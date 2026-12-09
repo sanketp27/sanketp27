@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 112" width="1200" height="112" role="img" aria-label="Explore all repositories">
+  <defs>
+    <clipPath id="cardClip">
+      <rect x="0" y="0" width="1200" height="112" rx="32" ry="32" />
+    </clipPath>
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0c1016" />
+      <stop offset="55%" stop-color="#131922" />
+      <stop offset="100%" stop-color="#131922" />
+    </linearGradient>
+    <radialGradient id="auraOne" cx="10%" cy="10%" r="55%">
+      <stop offset="0%" stop-color="#fb923c" stop-opacity="0.11" />
+      <stop offset="100%" stop-color="#131922" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="auraTwo" cx="92%" cy="90%" r="55%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.10" />
+      <stop offset="100%" stop-color="#131922" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="accentSweep" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fb923c" stop-opacity="0" />
+      <stop offset="50%" stop-color="#fb923c" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
+    </linearGradient>
+    <filter id="glowTile" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3.5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <pattern id="tileTex" width="44" height="44" patternUnits="userSpaceOnUse"><path d="M 44 0 L 0 0 0 44" fill="none" stroke="#212b3a" stroke-width="1" stroke-opacity="0.34" /><circle cx="0" cy="0" r="1" fill="#fb923c" fill-opacity="0.18" /></pattern>
+    
+  </defs>
+  <style>
+    .sans { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    .mono { font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; }
+    @keyframes sonar {
+      0% { transform: scale(0.8); opacity: 0.9; }
+      75% { transform: scale(2.2); opacity: 0; }
+      100% { transform: scale(2.2); opacity: 0; }
+    }
+    @keyframes auraPulse {
+      0%, 100% { opacity: 0.75; }
+      50% { opacity: 1; }
+    }
+    @keyframes sweepX {
+      0% { transform: translateX(-1200px); }
+      100% { transform: translateX(1200px); }
+    }
+    @keyframes arrowNudge {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(5px); }
+    }
+    .sonar-ring { transform-box: fill-box; transform-origin: center; animation: sonar 2.6s ease-out infinite; }
+    .aura-breathe { animation: auraPulse 6.5s ease-in-out infinite; }
+    .sweep-band { animation: sweepX 9s linear infinite; }
+    .arrow-move { animation: arrowNudge 2.2s ease-in-out infinite; }
+    
+  </style>
+  <g clip-path="url(#cardClip)">
+    <rect x="0" y="0" width="1200" height="112" fill="url(#cardGrad)" />
+    <rect class="aura-breathe" x="0" y="0" width="1200" height="112" fill="url(#auraOne)" />
+    <rect class="aura-breathe" x="0" y="0" width="1200" height="112" fill="url(#auraTwo)" />
+    <rect x="0" y="0" width="100%" height="100%" fill="url(#tileTex)" />
+    
+    
+    <rect class="sweep-band" x="0" y="0" width="420" height="112" fill="url(#accentSweep)" />
+    <text x="38" y="48" class="sans" font-size="25" font-weight="700" fill="#fb923c">Explore all repositories</text>
+    <text x="374" y="48" class="sans arrow-move" font-size="25" font-weight="700" fill="#fb923c">→</text>
+    <text x="38" y="80" class="sans" font-size="17" fill="#cbd5e1">Applied AI · Agents · AI / LLM Ops · Computer vision</text>
+    <rect x="970" y="37" width="194" height="36" rx="18" fill="#0c1016" fill-opacity="0.92" stroke="#fb923c" stroke-width="1.5" /><circle class="sonar-ring" cx="990" cy="55.0" r="4" fill="none" stroke="#fb923c" stroke-width="1.4" /><circle cx="990" cy="55.0" r="3.2" fill="#fb923c" /><text x="1002" y="59.0" text-anchor="start" class="sans" font-size="11.5" font-weight="700" letter-spacing="0.9" fill="#f8fafc">GITHUB.COM/SANKETP27</text>
+    
+  </g>
+  <rect x="1" y="1" width="1198" height="110" rx="31" ry="31" fill="none" stroke="#2c384a" stroke-width="1.5" />
+</svg>

@@ -1,0 +1,262 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400" role="img" aria-labelledby="bannerTitle bannerDesc">
+  <title id="bannerTitle">Sanket Patil — Crimson Carbon Dynamic Profile Banner</title>
+  <desc id="bannerDesc">Crimson Carbon animated profile banner for Sanket Patil (279 contributions, 37 active days, 7.5 avg / active day, synced 2026-12-09).</desc>
+
+  <defs>
+    <clipPath id="cardClip">
+      <rect x="0" y="0" width="1200" height="400" rx="28" ry="28" />
+    </clipPath>
+
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#09090b" />
+      <stop offset="55%" stop-color="#101013" />
+      <stop offset="100%" stop-color="#151519" />
+    </linearGradient>
+
+    <radialGradient id="crimsonAura" cx="79%" cy="48%" r="45%">
+      <stop offset="0%" stop-color="#ef4444" stop-opacity="0.18" />
+      <stop offset="55%" stop-color="#b91c1c" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="#09090b" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="silverAura" cx="14%" cy="90%" r="48%">
+      <stop offset="0%" stop-color="#d4d4d8" stop-opacity="0.07" />
+      <stop offset="100%" stop-color="#09090b" stop-opacity="0" />
+    </radialGradient>
+
+    <linearGradient id="telemetryAccent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ef4444" stop-opacity="0.90" />
+      <stop offset="50%" stop-color="#d4d4d8" stop-opacity="0.80" />
+      <stop offset="100%" stop-color="#ef4444" stop-opacity="0.90" />
+    </linearGradient>
+
+    <pattern id="carbonDiag" width="38" height="38" patternUnits="userSpaceOnUse" patternTransform="rotate(-28)">
+      <line x1="0" y1="0" x2="0" y2="38" stroke="#27272e" stroke-width="1" stroke-opacity="0.45" />
+    </pattern>
+
+    <filter id="glowSoft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4.5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <path id="guardBeam" d="M 796,138 C 824,138 836,158 866,174" />
+    <path id="infraBeam" d="M 790,262 C 822,262 836,242 866,226" />
+  </defs>
+
+  <style>
+    .hero-name {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 66px;
+      font-weight: 800;
+      fill: #fafafa;
+      letter-spacing: -1.4px;
+    }
+    .focus-line {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 15.5px;
+      font-weight: 700;
+      fill: #ef4444;
+      letter-spacing: 1.5px;
+    }
+    .tagline-line {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 20px;
+      font-weight: 500;
+      fill: #d4d4d8;
+    }
+    .mono-pill {
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      fill: #fafafa;
+      letter-spacing: 1.1px;
+    }
+    .stack-pill {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      fill: #fafafa;
+    }
+    .stat-value {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      fill: #fafafa;
+    }
+    .stat-label {
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      font-size: 10px;
+      font-weight: 600;
+      fill: #a1a1aa;
+      letter-spacing: 1px;
+    }
+    .node-label {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.7px;
+    }
+    .core-title {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 21px;
+      font-weight: 800;
+      fill: #fafafa;
+      letter-spacing: 0.8px;
+    }
+    .core-sub {
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      fill: #ef4444;
+      letter-spacing: 1.5px;
+    }
+
+    @keyframes auraBreathe {
+      0%, 100% { opacity: 0.78; }
+      50% { opacity: 1; }
+    }
+    @keyframes spinCW {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes spinCCW {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(0.8); opacity: 0.9; }
+      75% { transform: scale(2.2); opacity: 0; }
+      100% { transform: scale(2.2); opacity: 0; }
+    }
+    @keyframes flowDash {
+      from { stroke-dashoffset: 48; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes w1 { 0%, 20%, 100% { fill: #d4d4d8; } 6%, 14% { fill: #ef4444; } }
+    @keyframes w2 { 0%, 18%, 40%, 100% { fill: #d4d4d8; } 24%, 34% { fill: #fafafa; } }
+    @keyframes w3 { 0%, 38%, 60%, 100% { fill: #d4d4d8; } 44%, 54% { fill: #ef4444; } }
+    @keyframes w4 { 0%, 58%, 80%, 100% { fill: #d4d4d8; } 64%, 74% { fill: #fafafa; } }
+    @keyframes w5 { 0%, 78%, 100% { fill: #d4d4d8; } 84%, 94% { fill: #ef4444; } }
+
+    .aura-1 { animation: auraBreathe 6.5s ease-in-out infinite; }
+    .arc-outer { transform-origin: 966px 200px; animation: spinCW 26s linear infinite; }
+    .arc-mid { transform-origin: 966px 200px; animation: spinCCW 16s linear infinite; }
+    .arc-inner { transform-origin: 966px 200px; animation: spinCW 20s linear infinite; }
+    .sonar-ring { transform-box: fill-box; transform-origin: center; animation: pulseRing 2.6s ease-out infinite; }
+    .beam-flow { animation: flowDash 2s linear infinite; }
+    .word-1 { animation: w1 10s ease-in-out infinite; }
+    .word-2 { animation: w2 10s ease-in-out infinite; }
+    .word-3 { animation: w3 10s ease-in-out infinite; }
+    .word-4 { animation: w4 10s ease-in-out infinite; }
+    .word-5 { animation: w5 10s ease-in-out infinite; }
+  </style>
+
+  <g clip-path="url(#cardClip)">
+    <rect x="0" y="0" width="1200" height="400" fill="url(#bgGrad)" />
+    <rect x="0" y="0" width="1200" height="400" fill="url(#carbonDiag)" />
+    <rect class="aura-1" x="0" y="0" width="1200" height="400" fill="url(#crimsonAura)" />
+    <rect x="0" y="0" width="1200" height="400" fill="url(#silverAura)" />
+
+    <!-- RIGHT SIDE: Production-Grade Tachometer Arcs & Telemetry Feeds -->
+    <!-- Feed connectors -->
+    <use href="#guardBeam" fill="none" stroke="#ef4444" stroke-opacity="0.48" stroke-width="1.4" />
+    <use href="#infraBeam" fill="none" stroke="#d4d4d8" stroke-opacity="0.42" stroke-width="1.4" />
+    <use href="#guardBeam" class="beam-flow" fill="none" stroke="#fca5a5" stroke-width="1.8" stroke-dasharray="8 40" stroke-linecap="round" />
+    <use href="#infraBeam" class="beam-flow" fill="none" stroke="#fafafa" stroke-width="1.8" stroke-dasharray="8 40" stroke-linecap="round" />
+
+    <g filter="url(#glowSoft)">
+      <circle r="3.2" fill="#ef4444">
+        <animateMotion dur="2.6s" repeatCount="indefinite" begin="0s">
+          <mpath href="#guardBeam" />
+        </animateMotion>
+      </circle>
+      <circle r="3" fill="#fafafa">
+        <animateMotion dur="2.6s" repeatCount="indefinite" begin="1.3s">
+          <mpath href="#infraBeam" />
+        </animateMotion>
+      </circle>
+    </g>
+
+    <!-- Flanking telemetry pills -->
+    <rect x="632" y="122" width="164" height="32" rx="16" fill="#09090b" stroke="#ef4444" stroke-width="1.6" />
+    <text x="714" y="142" text-anchor="middle" class="node-label" fill="#fafafa">TWO-LAYER GUARDRAILS</text>
+
+    <rect x="646" y="246" width="144" height="32" rx="16" fill="#09090b" stroke="#d4d4d8" stroke-width="1.6" />
+    <text x="718" y="266" text-anchor="middle" class="node-label" fill="#fafafa">K8S · OTEL · MLFLOW</text>
+
+    <!-- Rotating concentric tachometer arcs (center 966, 200) -->
+    <!-- Outer faint slate arc (r=136) -->
+    <g class="arc-outer">
+      <circle cx="966" cy="200" r="136" fill="none" stroke="#313138" stroke-width="1.5" stroke-dasharray="620 240" stroke-linecap="round" />
+      <circle cx="966" cy="64" r="3" fill="#71717a" />
+    </g>
+
+    <!-- Middle bold crimson arc (r=114) -->
+    <g class="arc-mid">
+      <circle cx="966" cy="200" r="114" fill="none" stroke="#ef4444" stroke-width="3.2" stroke-dasharray="460 260" stroke-linecap="round" filter="url(#glowSoft)" />
+      <circle cx="1080" cy="200" r="4.5" fill="#fca5a5" filter="url(#glowSoft)" />
+    </g>
+
+    <!-- Inner crisp silver arc (r=90) -->
+    <g class="arc-inner">
+      <circle cx="966" cy="200" r="90" fill="none" stroke="#d4d4d8" stroke-opacity="0.72" stroke-width="1.4" stroke-dasharray="360 210" stroke-linecap="round" />
+      <circle cx="876" cy="200" r="3.4" fill="#fafafa" />
+    </g>
+
+    <text x="966" y="196" text-anchor="middle" class="core-title">AI OPS</text>
+    <text x="966" y="216" text-anchor="middle" class="core-sub">PRODUCTION GRADE</text>
+
+    <!-- LEFT COLUMN: Header, Stack Pills & Live Telemetry -->
+    <rect x="54" y="36" width="371" height="30" rx="15" fill="#09090b" fill-opacity="0.90" stroke="#ef4444" stroke-width="1.5" />
+    <circle class="sonar-ring" cx="73" cy="51" r="4" fill="none" stroke="#ef4444" stroke-width="1.5" />
+    <circle cx="73" cy="51" r="3.5" fill="#ef4444" />
+    <text x="88" y="55" class="mono-pill">AI ENGINEER · L&amp;T  ·  SYNCED 2026-12-09</text>
+
+    <text x="54" y="136" class="hero-name">Sanket Patil</text>
+    <text x="56" y="176" class="focus-line">APPLIED AI  ·  AI ENGINEERING  ·  AI / LLM OPS</text>
+
+    <text x="56" y="216" class="tagline-line">
+      <tspan class="word-1">Build.</tspan>
+      <tspan dx="6" class="word-2">Evaluate.</tspan>
+      <tspan dx="6" class="word-3">Guard.</tspan>
+      <tspan dx="6" class="word-4">Deploy.</tspan>
+      <tspan dx="6" class="word-5">Observe.</tspan>
+    </text>
+
+    <g transform="translate(56, 236)">
+      <rect x="0" y="0" width="144" height="32" rx="16" fill="#09090b" stroke="#ef4444" stroke-width="1.5" />
+      <text x="72" y="21" text-anchor="middle" class="stack-pill">LangGraph &amp; MCP</text>
+
+      <rect x="154" y="0" width="142" height="32" rx="16" fill="#09090b" stroke="#d4d4d8" stroke-width="1.5" />
+      <text x="225" y="21" text-anchor="middle" class="stack-pill">Azure AI Foundry</text>
+
+      <rect x="306" y="0" width="148" height="32" rx="16" fill="#09090b" stroke="#ef4444" stroke-width="1.5" />
+      <text x="380" y="21" text-anchor="middle" class="stack-pill">Vertex AI &amp; MLflow</text>
+    </g>
+
+    <!-- Daily-synced telemetry bar -->
+    <rect x="54" y="294" width="490" height="68" rx="16" fill="#09090b" fill-opacity="0.92" stroke="#313138" stroke-width="1.2" />
+    <rect x="74" y="294" width="450" height="1.5" fill="url(#telemetryAccent)" />
+
+    <circle cx="80" cy="316" r="3.2" fill="#ef4444" />
+    <text x="92" y="320" class="stat-label">1Y CONTRIBUTIONS</text>
+    <text x="80" y="346" class="stat-value">279</text>
+
+    <line x1="226" y1="308" x2="226" y2="350" stroke="#24242a" stroke-width="1.2" />
+
+    <circle cx="248" cy="316" r="3.2" fill="#d4d4d8" />
+    <text x="260" y="320" class="stat-label">ACTIVE DAYS</text>
+    <text x="248" y="346" class="stat-value">37</text>
+
+    <line x1="382" y1="308" x2="382" y2="350" stroke="#24242a" stroke-width="1.2" />
+
+    <circle cx="404" cy="316" r="3.2" fill="#ef4444" />
+    <text x="416" y="320" class="stat-label">AVG / ACTIVE DAY</text>
+    <text x="404" y="346" class="stat-value">7.5</text>
+  </g>
+
+  <rect x="1" y="1" width="1198" height="398" rx="27" ry="27" fill="none" stroke="#313138" stroke-width="1.5" />
+</svg>

@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 152" width="1200" height="152" role="img" aria-label="Computer Vision">
+  <defs>
+    <clipPath id="cardClip">
+      <rect x="0" y="0" width="1200" height="152" rx="34" ry="34" />
+    </clipPath>
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f0d0c" />
+      <stop offset="55%" stop-color="#171412" />
+      <stop offset="100%" stop-color="#171412" />
+    </linearGradient>
+    <radialGradient id="auraOne" cx="10%" cy="10%" r="55%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.11" />
+      <stop offset="100%" stop-color="#171412" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="auraTwo" cx="92%" cy="90%" r="55%">
+      <stop offset="0%" stop-color="#fb7185" stop-opacity="0.10" />
+      <stop offset="100%" stop-color="#171412" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="accentSweep" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0" />
+      <stop offset="50%" stop-color="#f59e0b" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#fb7185" stop-opacity="0" />
+    </linearGradient>
+    <filter id="glowTile" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3.5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <pattern id="tileTex" width="40" height="40" patternUnits="userSpaceOnUse" patternTransform="rotate(24)"><line x1="0" y1="0" x2="0" y2="40" stroke="#2c2622" stroke-width="1" stroke-opacity="0.45" /></pattern>
+    
+  </defs>
+  <style>
+    .sans { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    .mono { font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; }
+    @keyframes sonar {
+      0% { transform: scale(0.8); opacity: 0.9; }
+      75% { transform: scale(2.2); opacity: 0; }
+      100% { transform: scale(2.2); opacity: 0; }
+    }
+    @keyframes auraPulse {
+      0%, 100% { opacity: 0.75; }
+      50% { opacity: 1; }
+    }
+    @keyframes sweepX {
+      0% { transform: translateX(-1200px); }
+      100% { transform: translateX(1200px); }
+    }
+    @keyframes arrowNudge {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(5px); }
+    }
+    .sonar-ring { transform-box: fill-box; transform-origin: center; animation: sonar 2.6s ease-out infinite; }
+    .aura-breathe { animation: auraPulse 6.5s ease-in-out infinite; }
+    .sweep-band { animation: sweepX 9s linear infinite; }
+    .arrow-move { animation: arrowNudge 2.2s ease-in-out infinite; }
+    
+    @keyframes scanLaser {
+      0%, 100% { transform: translateY(0px); opacity: 0.35; }
+      50% { transform: translateY(74px); opacity: 0.95; }
+    }
+    .vision-laser { animation: scanLaser 3.4s ease-in-out infinite; }
+    
+  </style>
+  <g clip-path="url(#cardClip)">
+    <rect x="0" y="0" width="1200" height="152" fill="url(#cardGrad)" />
+    <rect class="aura-breathe" x="0" y="0" width="1200" height="152" fill="url(#auraOne)" />
+    <rect class="aura-breathe" x="0" y="0" width="1200" height="152" fill="url(#auraTwo)" />
+    <rect x="0" y="0" width="100%" height="100%" fill="url(#tileTex)" />
+    
+    
+    <rect x="38" y="22" width="150" height="30" rx="15" fill="#0f0d0c" fill-opacity="0.92" stroke="#fb7185" stroke-width="1.5" /><circle class="sonar-ring" cx="54" cy="37.0" r="4" fill="none" stroke="#fb7185" stroke-width="1.4" /><circle cx="54" cy="37.0" r="3.2" fill="#fb7185" /><text x="66" y="41.0" text-anchor="start" class="sans" font-size="11.5" font-weight="700" letter-spacing="0.9" fill="#fafaf9">COMPUTER VISION</text>
+    <text x="38" y="88" class="sans" font-size="25" font-weight="700" fill="#fafaf9">Image search, super-resolution, and image quality assessment</text>
+    <text x="38" y="126" class="sans" font-size="18.5" font-weight="700" fill="#f59e0b">Explore Content-Based Image Retrieval</text>
+    <text x="422" y="126" class="sans arrow-move" font-size="19" font-weight="700" fill="#f59e0b">→</text>
+
+    <!-- Animated Vision Viewfinder motif -->
+    <g transform="translate(972, 26)">
+      <rect x="0" y="0" width="184" height="100" rx="14" fill="#0f0d0c" stroke="#2c2622" stroke-width="1.4" />
+      <path d="M 14,26 L 14,14 L 26,14 M 158,14 L 170,14 L 170,26 M 170,74 L 170,86 L 158,86 M 26,86 L 14,86 L 14,74" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" />
+      <rect x="34" y="28" width="46" height="44" rx="8" fill="none" stroke="#fb7185" stroke-opacity="0.7" stroke-width="1.5" stroke-dasharray="4 3" />
+      <circle cx="126" cy="50" r="18" fill="none" stroke="#f59e0b" stroke-opacity="0.75" stroke-width="1.5" />
+      <circle cx="126" cy="50" r="4" fill="#f59e0b" />
+      <line class="vision-laser" x1="18" y1="14" x2="166" y2="14" stroke="#fb7185" stroke-width="2" filter="url(#glowTile)" />
+    </g>
+    
+  </g>
+  <rect x="1" y="1" width="1198" height="150" rx="33" ry="33" fill="none" stroke="#3a322c" stroke-width="1.5" />
+</svg>
