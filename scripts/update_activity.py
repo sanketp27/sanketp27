@@ -234,15 +234,15 @@ def render_projects(data):
 
 
 BADGES = [
-    ("mslearn", "CLOUD & AZURE AI", "Microsoft Learn", "121 Badges  ·  35 Trophies",
-     ["Azure AI & Agents · Foundry", "Azure ML · OpenAI · AZ-204"],
-     "Level 11  ·  View profile  →", CYAN),
-    ("google-skills", "VERTEX AI & GENAI", "Google Skills", "23 Skill Badges  ·  Diamond",
-     ["Gen AI Agents & Apps", "Vertex AI · PMLE · BigQuery ML"],
-     "18,494 pts  ·  View profile  →", VIOLET),
-    ("google-dev", "DEVELOPER PROGRAM", "Google Developer", "23 Badges  ·  Innovator",
-     ["Google Cloud Innovator", "Gemini Agent Ready · NIM on GKE"],
-     "g.dev/sanketp  ·  View profile  →", CYAN),
+    ("mslearn", "MICROSOFT CERTIFIED", "Azure AI & Data", "AI-103  ·  AI-900  ·  DP-900",
+     ["AI Apps & Agents Associate", "121 Badges  ·  35 Trophies"],
+     "Microsoft Learn  ·  View profile  →", CYAN),
+    ("nvidia-oracle", "NVIDIA & ORACLE", "Agentic & Gen AI", "NVIDIA  ·  OCI  ·  Vector DB",
+     ["Certified Prof. – Agentic AI", "OCI Gen AI & AI Vector Search"],
+     "Credly  ·  View credential  →", VIOLET),
+    ("google", "GOOGLE CLOUD & DEV", "Google Skills & Dev", "23 Skill  ·  23 Dev Badges",
+     ["Diamond League  ·  Cloud Innovator", "Gemini Agent Ready  ·  NIM on GKE"],
+     "Google Skills  ·  View profile  →", CYAN),
 ]
 
 
@@ -251,7 +251,7 @@ def render_sections():
 
     image, draw = make_card(1200, 315, radius=34)
     draw.text((38, 28), "ABOUT ME", font=font(18, bold=True), fill=CYAN)
-    draw.text((38, 62), "Sanket Patil  ·  Software Engineer at L&T", font=font(30, bold=True), fill=TEXT_PRIMARY)
+    draw.text((38, 62), "Sanket Patil  ·  AI Engineer at L&T", font=font(30, bold=True), fill=TEXT_PRIMARY)
     paragraphs = [
         "I build applications around language models, retrieval, and agents — from multilingual interview coaching to document-grounded answers and assistants that coordinate tools.",
         "My focus is Applied AI, AI Engineering, and AI/LLM Ops, with an interest in evaluation, deployment, observability, and reliable data pipelines.",
@@ -305,8 +305,8 @@ def render_sections():
 
     image, draw = make_card(1200, 108, radius=32)
     draw.text((38, 22), "CERTIFICATIONS & BADGES", font=font(26, bold=True), fill=TEXT_PRIMARY)
-    draw.text((38, 64), "Verified cloud, AI, and developer learning profiles.", font=font(17), fill=TEXT_MUTED)
-    draw_right_pill(draw, 1162, 35, "VERIFIED PROFILES", font(14, bold=True), VIOLET, pad_x=20, height=38)
+    draw.text((38, 64), "Verified cloud, Agentic AI, and data certifications & learning profiles.", font=font(17), fill=TEXT_MUTED)
+    draw_right_pill(draw, 1162, 35, "VERIFIED CREDENTIALS", font(14, bold=True), VIOLET, pad_x=20, height=38)
     image.save(ASSETS / "certifications-heading.png")
 
     for key, category, title, pill_text, lines, footer, accent in BADGES:
@@ -320,6 +320,18 @@ def render_sections():
         draw.line((24, 226, 364, 226), fill=BORDER_COLOR, width=1)
         draw.text((24, 244), footer, font=font(16, bold=True), fill=accent)
         card.save(ASSETS / f"badge-{key}.png")
+
+    image, draw = make_card(1200, 144, radius=34)
+    draw.text((38, 22), "HONOR & AWARD", font=font(16, bold=True), fill=CYAN)
+    draw.text((38, 52), "Newcomer of the Year  ·  L&T SuFin", font=font(24, bold=True), fill=TEXT_PRIMARY)
+    draw.text((38, 92), "May 2025  ·  Outstanding contribution & engineering performance", font=font(17), fill=TEXT_SECONDARY)
+
+    draw.line((612, 24, 612, 120), fill=BORDER_COLOR, width=2)
+
+    draw.text((642, 22), "HACKATHON", font=font(16, bold=True), fill=VIOLET)
+    draw.text((642, 52), "Agentic AI Day  ·  Hack2skill", font=font(24, bold=True), fill=TEXT_PRIMARY)
+    draw.text((642, 92), "Jul 2025  ·  Credential ID 2025H2S06AID-F00690", font=font(17), fill=TEXT_SECONDARY)
+    image.save(ASSETS / "recognition.png")
 
     image, draw = make_card(1200, 108, radius=32)
     draw.text((38, 20), "Explore all repositories  →", font=font(25, bold=True), fill=CYAN)
