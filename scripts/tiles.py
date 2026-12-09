@@ -9,13 +9,13 @@ ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / "assets"
 
 THEME = {
-    "bg_card": "#111c2c",
-    "bg_subtle": "#0d1522",
-    "bg_footer": "#162438",
-    "border": "#26364b",
-    "border_soft": "#1d2b3e",
-    "accent_1": "#22d3ee",
-    "accent_2": "#a78bfa",
+    "bg_card": "#131922",
+    "bg_subtle": "#0c1016",
+    "bg_footer": "#1a222e",
+    "border": "#2c384a",
+    "border_soft": "#212b3a",
+    "accent_1": "#fb923c",
+    "accent_2": "#38bdf8",
     "text_primary": "#f8fafc",
     "text_secondary": "#cbd5e1",
     "text_muted": "#94a3b8",
