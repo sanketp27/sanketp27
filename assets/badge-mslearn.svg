@@ -4,22 +4,22 @@
       <rect x="0" y="0" width="388" height="290" rx="28" ry="28" />
     </clipPath>
     <linearGradient id="cardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0d1522" />
-      <stop offset="55%" stop-color="#111c2c" />
-      <stop offset="100%" stop-color="#111c2c" />
+      <stop offset="0%" stop-color="#0c1016" />
+      <stop offset="55%" stop-color="#131922" />
+      <stop offset="100%" stop-color="#131922" />
     </linearGradient>
     <radialGradient id="auraOne" cx="10%" cy="10%" r="55%">
-      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.11" />
-      <stop offset="100%" stop-color="#111c2c" stop-opacity="0" />
+      <stop offset="0%" stop-color="#fb923c" stop-opacity="0.11" />
+      <stop offset="100%" stop-color="#131922" stop-opacity="0" />
     </radialGradient>
     <radialGradient id="auraTwo" cx="92%" cy="90%" r="55%">
-      <stop offset="0%" stop-color="#a78bfa" stop-opacity="0.10" />
-      <stop offset="100%" stop-color="#111c2c" stop-opacity="0" />
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.10" />
+      <stop offset="100%" stop-color="#131922" stop-opacity="0" />
     </radialGradient>
     <linearGradient id="accentSweep" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0" />
-      <stop offset="50%" stop-color="#22d3ee" stop-opacity="0.22" />
-      <stop offset="100%" stop-color="#a78bfa" stop-opacity="0" />
+      <stop offset="0%" stop-color="#fb923c" stop-opacity="0" />
+      <stop offset="50%" stop-color="#fb923c" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
     </linearGradient>
     <filter id="glowTile" x="-30%" y="-30%" width="160%" height="160%">
       <feGaussianBlur stdDeviation="3.5" result="blur" />
@@ -28,7 +28,7 @@
         <feMergeNode in="SourceGraphic" />
       </feMerge>
     </filter>
-    <pattern id="tileTex" width="44" height="44" patternUnits="userSpaceOnUse"><path d="M 44 0 L 0 0 0 44" fill="none" stroke="#1d2b3e" stroke-width="1" stroke-opacity="0.34" /><circle cx="0" cy="0" r="1" fill="#22d3ee" fill-opacity="0.18" /></pattern>
+    <pattern id="tileTex" width="44" height="44" patternUnits="userSpaceOnUse"><path d="M 44 0 L 0 0 0 44" fill="none" stroke="#212b3a" stroke-width="1" stroke-opacity="0.34" /><circle cx="0" cy="0" r="1" fill="#fb923c" fill-opacity="0.18" /></pattern>
     
   </defs>
   <style>
@@ -68,16 +68,16 @@
     <rect class="aura-breathe" x="0" y="0" width="388" height="290" fill="url(#auraOne)" />
     <rect class="aura-breathe" x="0" y="0" width="388" height="290" fill="url(#auraTwo)" />
     <rect x="0" y="0" width="100%" height="100%" fill="url(#tileTex)" />
-    <rect x="0" y="226" width="388" height="64" fill="#162438" fill-opacity="0.72" /><line x1="24" y1="226" x2="364" y2="226" stroke="#1d2b3e" stroke-width="1.2" />
+    <rect x="0" y="226" width="388" height="64" fill="#1a222e" fill-opacity="0.72" /><line x1="24" y1="226" x2="364" y2="226" stroke="#212b3a" stroke-width="1.2" />
     
-        <rect class="accent-bar" x="24" y="22" width="4.5" height="52" rx="2.2" fill="#22d3ee" filter="url(#glowTile)" />
-        <text x="38" y="34" class="sans" font-size="12.5" font-weight="700" letter-spacing="0.8" fill="#22d3ee">MICROSOFT CERTIFIED</text>
+        <rect class="accent-bar" x="24" y="22" width="4.5" height="52" rx="2.2" fill="#fb923c" filter="url(#glowTile)" />
+        <text x="38" y="34" class="sans" font-size="12.5" font-weight="700" letter-spacing="0.8" fill="#fb923c">MICROSOFT CERTIFIED</text>
         <text x="38" y="68" class="sans" font-size="25.5" font-weight="700" fill="#f8fafc">Azure AI &amp; Data</text>
-        <rect x="24" y="98" width="257" height="34" rx="17" fill="#0d1522" fill-opacity="0.92" stroke="#22d3ee" stroke-width="1.5" /><text x="152.5" y="119.0" text-anchor="middle" class="sans" font-size="13" font-weight="700" letter-spacing="0.9" fill="#f8fafc">AI-103  ·  AI-900  ·  DP-900</text>
+        <rect x="24" y="98" width="257" height="34" rx="17" fill="#0c1016" fill-opacity="0.92" stroke="#fb923c" stroke-width="1.5" /><text x="152.5" y="119.0" text-anchor="middle" class="sans" font-size="13" font-weight="700" letter-spacing="0.9" fill="#f8fafc">AI-103  ·  AI-900  ·  DP-900</text>
         <text x="24" y="168" class="sans" font-size="16" fill="#cbd5e1">AI Apps &amp; Agents Associate</text><text x="24" y="196" class="sans" font-size="16" fill="#cbd5e1">121 Badges  ·  35 Trophies</text>
-        <text x="24" y="264" class="sans" font-size="15.5" font-weight="700" fill="#22d3ee">Microsoft Learn  ·  View profile</text>
-        <text x="309" y="264" class="sans arrow-move" font-size="16" font-weight="700" fill="#22d3ee">→</text>
+        <text x="24" y="264" class="sans" font-size="15.5" font-weight="700" fill="#fb923c">Microsoft Learn  ·  View profile</text>
+        <text x="309" y="264" class="sans arrow-move" font-size="16" font-weight="700" fill="#fb923c">→</text>
         
   </g>
-  <rect x="1" y="1" width="386" height="288" rx="27" ry="27" fill="none" stroke="#26364b" stroke-width="1.5" />
+  <rect x="1" y="1" width="386" height="288" rx="27" ry="27" fill="none" stroke="#2c384a" stroke-width="1.5" />
 </svg>
