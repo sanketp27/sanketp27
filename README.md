@@ -1,71 +1,32 @@
 <p align="center">
-  <img src="profile-banner.png" alt="Sanket Patil — Applied AI, AI Engineering, AI / LLM Ops" width="100%">
+  <img src="profile-banner.png" alt="Sanket Patil — Applied AI, AI Engineering, AI / LLM Ops. Build. Evaluate. Deploy. Observe." width="100%">
 </p>
 
-<p align="center">
-  <a href="#projects">Explore projects</a> &nbsp; · &nbsp;
-  <a href="#engineering-focus">Engineering focus</a> &nbsp; · &nbsp;
-  <a href="#contributions">Contribution activity</a>
+<p>
+  <img src="assets/about.png" width="100%" alt="About me. I’m Sanket Patil, a software engineer at L&T focused on Applied AI, AI Engineering, and AI/LLM Ops. I build applications around language models, retrieval, and agents, spanning multilingual interview coaching, document-grounded answers, and assistants that coordinate tools. My engineering interests include evaluation, deployment, observability, and reliable data pipelines.">
 </p>
-
-## About me
-
-I’m **Sanket Patil**, a software engineer at **L&T**, focused on **Applied AI, AI Engineering, and AI/LLM Ops**.
-
-I build applications around language models, retrieval, and agents. My projects span multilingual interview coaching, answers grounded in personal documents, and assistants that coordinate tools. I’m especially interested in the engineering that makes these systems useful in practice — evaluation, deployment, observability, and reliable data pipelines.
 
 <a id="projects"></a>
-## Projects
-
 <p>
-  <a href="https://github.com/vyavahareyash/nischay"><img src="assets/project-nischay.png" width="49%" alt="Nischay — multilingual coding interview voice coach. Speak, clarify, practise. Built with Gemini and Sarvam. Open repository."></a>
-  <img src="assets/project-fillwise.png" width="49%" alt="Fillwise — draft job application answers grounded in your resume and documents. Retrieve, draft, review. TypeScript and IndexedDB. Private project.">
-  <a href="https://github.com/sanketp27/AIDEN"><img src="assets/project-aiden.png" width="49%" alt="AIDEN — coordinate agents and tools for tasks, calendars, notes, and files. Route, execute, observe. ADK, Vertex AI, and MCP. Open repository."></a>
-  <a href="https://github.com/sanketp27/data_quality_monitor"><img src="assets/project-quality.png" width="49%" alt="Data Quality Monitor — a multi-agent pipeline built with LangGraph and Claude. Open repository."></a>
+  <img src="assets/projects-heading.png" width="100%" alt="Selected projects. Repository stars, primary language, and push dates refresh daily.">
+  <a href="https://github.com/vyavahareyash/nischay"><img src="assets/project-nischay.png" width="49%" alt="Nischay — multilingual coding interview voice coach. Explain a solution in Hinglish, Tanglish, or another language mix. It confirms your reasoning, generates pseudocode, and coaches interview-English delivery with spoken feedback. Speak, clarify, practise. Built with Gemini and Sarvam. Open repository."></a>
+  <img src="assets/project-fillwise.png" width="49%" alt="Fillwise — draft job application answers grounded in your resume, projects, documents, and job context. Retrieve, draft, review. Uses semantic caching, local browser storage, and model selection with Gemini, Ollama, or Claude. Users review and edit suggestions before inserting them. TypeScript and IndexedDB. Private project.">
+  <a href="https://github.com/sanketp27/AIDEN"><img src="assets/project-aiden.png" width="49%" alt="AIDEN — coordinate agents and tools for tasks, calendars, notes, and files. Route, execute, observe. Streams tool calls and handoffs. ADK, Vertex AI, and MCP. Operations stack includes Cloud Run, Cloud Build, OpenTelemetry, and Prometheus. Open repository."></a>
+  <a href="https://github.com/sanketp27/data_quality_monitor"><img src="assets/project-quality.png" width="49%" alt="Data Quality Monitor — a multi-agent data quality pipeline built with LangGraph and Claude. Explores agent orchestration and data pipeline design. Open repository."></a>
+  <a href="https://github.com/sanketp27/CONTENT_BASED_IMAGE_RETRIEVAL"><img src="assets/vision.png" width="100%" alt="Computer vision. Experiments in image search, super-resolution, and no-reference image quality assessment. Explore Content-Based Image Retrieval."></a>
 </p>
 
-Project stars, primary language, and push dates refresh daily.
-
-<details>
-<summary>Read the project details</summary>
-
-- **[Nischay](https://github.com/vyavahareyash/nischay)** helps students explain coding solutions in Hinglish, Tanglish, and other language mixes. It confirms their reasoning, generates pseudocode, and coaches interview-English delivery.
-- **Fillwise** uses profile and document retrieval, a semantic answer cache, and local browser storage to draft job application responses. Users review and edit suggestions before inserting them.
-- **[AIDEN](https://github.com/sanketp27/AIDEN)** combines agents and MCP tools with streaming feedback. Its documented operations stack includes Cloud Run, Cloud Build, OpenTelemetry, and Prometheus.
-- **[Data Quality Monitor](https://github.com/sanketp27/data_quality_monitor)** explores multi-agent data quality pipelines using LangGraph and Claude.
-
-</details>
-
-
-**Also exploring computer vision** · Image search, super-resolution, and image quality assessment. [View the project ↗](https://github.com/sanketp27/CONTENT_BASED_IMAGE_RETRIEVAL)
-
 <a id="engineering-focus"></a>
-## Engineering focus
-
-| Applied AI | AI Engineering | AI / LLM Ops |
-| --- | --- | --- |
-| Multilingual voice experiences | Retrieval and grounding | Model and response evaluation |
-| Document-based assistance | Agents, MCP, and tool integration | Deployment and CI/CD |
-| Computer vision and image search | APIs, streaming, and semantic caching | Traces, metrics, and data quality |
-
 <p>
-  <img src="https://img.shields.io/badge/Python-0d1117?style=flat-square&logo=python&logoColor=22d3ee" alt="Python">
-  <img src="https://img.shields.io/badge/TypeScript-0d1117?style=flat-square&logo=typescript&logoColor=22d3ee" alt="TypeScript">
-  <img src="https://img.shields.io/badge/FastAPI-0d1117?style=flat-square&logo=fastapi&logoColor=22d3ee" alt="FastAPI">
-  <img src="https://img.shields.io/badge/Vertex_AI-0d1117?style=flat-square&logo=googlecloud&logoColor=a78bfa" alt="Vertex AI">
-  <img src="https://img.shields.io/badge/OpenTelemetry-0d1117?style=flat-square&logo=opentelemetry&logoColor=a78bfa" alt="OpenTelemetry">
-  <img src="https://img.shields.io/badge/Prometheus-0d1117?style=flat-square&logo=prometheus&logoColor=a78bfa" alt="Prometheus">
+  <img src="assets/engineering.png" width="100%" alt="Engineering focus. Applied AI — multilingual voice experiences, document-based assistance, computer vision and image search. AI Engineering — retrieval and grounding, agents, MCP, tool integration, APIs, streaming, and semantic caching. AI / LLM Ops — model and response evaluation, deployment and CI/CD, traces, metrics, and data quality. Tools include Python, TypeScript, FastAPI, Vertex AI, OpenTelemetry, and Prometheus.">
 </p>
 
 <a id="contributions"></a>
-## Contributions
+<p>
+  <a href="https://github.com/sanketp27?tab=overview"><img src="assets/contributions.gif" width="100%" alt="GitHub contributions over the past year, refreshed daily. A light calendar panel uses gray for zero contributions, cyan and blue for 1–9, and violet for 10 or more. A moving outline highlights existing contributions."></a>
+  <a href="assets/contributions.png"><img src="assets/calendar-still.png" width="100%" alt="View the still contribution calendar. A static alternative to the animated view."></a>
+</p>
 
-<a href="https://github.com/sanketp27?tab=overview">
-  <img src="assets/contributions.gif" alt="Sanket Patil's contribution calendar over the past year. A moving highlight follows existing contribution cells." width="100%">
-</a>
-
-Refreshed daily from GitHub contribution activity. [View the still image](assets/contributions.png).
-
-
-
-[Browse all repositories ↗](https://github.com/sanketp27?tab=repositories)
+<p>
+  <a href="https://github.com/sanketp27?tab=repositories"><img src="assets/repositories.png" width="100%" alt="Explore all repositories — Applied AI, Agents, AI / LLM Ops, and Computer vision."></a>
+</p>
