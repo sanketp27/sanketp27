@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400" role="img" aria-labelledby="bannerTitle bannerDesc">
   <title id="bannerTitle">Sanket Patil — Solar Horizon Dynamic Profile Banner</title>
-  <desc id="bannerDesc">Solar Horizon animated profile banner for Sanket Patil (279 contributions, 37 active days, 7.5 avg / active day, synced 2026-12-09).</desc>
+  <desc id="bannerDesc">Solar Horizon animated profile banner for Sanket Patil (282 contributions, 37 active days, 132 last 30 days, synced 2026-12-09).</desc>
 
   <defs>
     <clipPath id="cardClip">
@@ -218,10 +218,10 @@
     <text x="985" y="216" text-anchor="middle" class="core-sub">ENGINE</text>
 
     <!-- LEFT COLUMN: Header, Stack Pills & Live Telemetry -->
-    <rect x="54" y="36" width="371" height="30" rx="15" fill="#0c1016" fill-opacity="0.90" stroke="#fb923c" stroke-width="1.5" />
+    <rect x="54" y="36" width="478" height="30" rx="15" fill="#0c1016" fill-opacity="0.90" stroke="#fb923c" stroke-width="1.5" />
     <circle class="sonar-ring" cx="73" cy="51" r="4" fill="none" stroke="#38bdf8" stroke-width="1.5" />
     <circle cx="73" cy="51" r="3.5" fill="#38bdf8" />
-    <text x="88" y="55" class="mono-pill">AI ENGINEER · L&amp;T  ·  SYNCED 2026-12-09</text>
+    <text x="88" y="55" class="mono-pill">AI ENGINEER · L&amp;T  ·  17 REPOS  ·  SYNCED 2026-12-09</text>
 
     <text x="54" y="136" class="hero-name">Sanket Patil</text>
     <text x="56" y="176" class="focus-line">APPLIED AI  ·  AI ENGINEERING  ·  AI / LLM OPS</text>
@@ -251,7 +251,7 @@
 
     <circle cx="80" cy="316" r="3.2" fill="#fb923c" />
     <text x="92" y="320" class="stat-label">1Y CONTRIBUTIONS</text>
-    <text x="80" y="346" class="stat-value">279</text>
+    <text x="80" y="346" class="stat-value">282</text>
 
     <line x1="226" y1="308" x2="226" y2="350" stroke="#212b3a" stroke-width="1.2" />
 
@@ -262,8 +262,8 @@
     <line x1="382" y1="308" x2="382" y2="350" stroke="#212b3a" stroke-width="1.2" />
 
     <circle cx="404" cy="316" r="3.2" fill="#fb923c" />
-    <text x="416" y="320" class="stat-label">AVG / ACTIVE DAY</text>
-    <text x="404" y="346" class="stat-value">7.5</text>
+    <text x="416" y="320" class="stat-label">LAST 30 DAYS</text>
+    <text x="404" y="346" class="stat-value">132</text>
   </g>
 
   <rect x="1" y="1" width="1198" height="398" rx="27" ry="27" fill="none" stroke="#2c384a" stroke-width="1.5" />
