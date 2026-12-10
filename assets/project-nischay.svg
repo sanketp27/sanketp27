@@ -90,7 +90,7 @@
         <g class="stage-box-1"><rect x="36" y="246" width="195" height="54" rx="16" fill="#0c1016" stroke="#fb923c" stroke-width="1.8" /><text x="133.5" y="279" text-anchor="middle" class="sans" font-size="19.5" font-weight="700" fill="#f8fafc">Speak</text></g><line x1="235" y1="273" x2="256" y2="273" stroke="#fb923c" stroke-width="2" /><polygon points="259,273 251,269 251,277" fill="#fb923c" /><g class="stage-box-2"><rect x="262" y="246" width="195" height="54" rx="16" fill="#0c1016" stroke="#fb923c" stroke-width="1.8" /><text x="359.5" y="279" text-anchor="middle" class="sans" font-size="19.5" font-weight="700" fill="#f8fafc">Clarify</text></g><line x1="461" y1="273" x2="482" y2="273" stroke="#fb923c" stroke-width="2" /><polygon points="485,273 477,269 477,277" fill="#fb923c" /><g class="stage-box-3"><rect x="488" y="246" width="195" height="54" rx="16" fill="#0c1016" stroke="#fb923c" stroke-width="1.8" /><text x="585.5" y="279" text-anchor="middle" class="sans" font-size="19.5" font-weight="700" fill="#f8fafc">Practise</text></g>
         <text x="36" y="358" class="sans" font-size="20" font-weight="700" fill="#fb923c">Gemini / Sarvam</text>
         <text x="36" y="394" class="sans" font-size="18.5" fill="#cbd5e1">Reasoning  ·  Pseudocode  ·  Spoken feedback</text>
-        <text x="36" y="488" class="sans" font-size="17.5" font-weight="600" fill="#94a3b8">0 stars  ·  TypeScript  ·  Pushed 2026-12-09</text>
+        <text x="36" y="488" class="sans" font-size="17.5" font-weight="600" fill="#94a3b8">0 stars  ·  TypeScript  ·  Pushed 2026-12-10</text>
         
   </g>
   <rect x="1" y="1" width="718" height="518" rx="31" ry="31" fill="none" stroke="#2c384a" stroke-width="1.5" />
