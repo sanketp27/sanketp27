@@ -149,10 +149,9 @@ const recIcons: Record<string, { icon?: SimpleIcon; color: string }> = {
 
 <section
   id="top"
-  data-scroll-track
-  class="relative bg-black text-white md:min-h-[225vh]"
+  class="relative md:sticky md:top-0 z-10 bg-black text-white md:h-screen md:overflow-hidden"
 >
-  <div class="relative md:sticky md:top-0 md:h-screen md:overflow-hidden md:z-10">
+  <div class="relative md:h-full">
     <!-- Top corner bar: pinned fixed like reference video, mix-blend-difference keeps wordmark legible over light & dark sections -->
     <div class="pointer-events-none fixed top-0 left-0 right-0 z-50 flex items-start justify-between px-6 sm:px-10 pt-5">
       <a
@@ -269,44 +268,28 @@ const recIcons: Record<string, { icon?: SimpleIcon; color: string }> = {
                 class:list={['will-change-transform', col.offsetClass]}
               >
                 <div class={col.trackClass} style={col.trackStyle}>
-                  {col.items.map((t) => (
-                    <div
-                      class="group mb-3 sm:mb-4 flex aspect-square flex-col items-center justify-center rounded-[22px] border border-white/12 p-3 sm:p-4 lg:p-5 text-center transition-all duration-300 hover:border-white/35 hover:scale-[1.03] shrink-0 select-none"
-                      style={`background: ${t.glow};`}
-                    >
-                      <svg
-                        viewBox="0 0 24 24"
-                        class="h-10 w-10 sm:h-12 sm:w-12 lg:h-[52px] lg:w-[52px] transition-transform duration-300 group-hover:-translate-y-0.5"
-                        fill={t.color}
-                        role="img"
-                        aria-label={t.name}
+                  {[false, true].map((isClone) =>
+                    col.items.map((t) => (
+                      <div
+                        aria-hidden={isClone ? 'true' : undefined}
+                        class="group mb-3 sm:mb-4 flex aspect-square flex-col items-center justify-center rounded-[22px] border border-white/12 p-3 sm:p-4 lg:p-5 text-center transition-all duration-300 hover:border-white/35 hover:scale-[1.03] shrink-0 select-none"
+                        style={`background: ${t.glow};`}
                       >
-                        <path d={t.icon.path} />
-                      </svg>
-                      <span class="mt-2.5 text-[11px] sm:text-xs font-medium text-white/90 leading-tight">
-                        {t.name}
-                      </span>
-                    </div>
-                  ))}
-                  {/* Seamless loop duplicate */}
-                  {col.items.map((t) => (
-                    <div
-                      aria-hidden="true"
-                      class="group mb-3 sm:mb-4 flex aspect-square flex-col items-center justify-center rounded-[22px] border border-white/12 p-3 sm:p-4 lg:p-5 text-center transition-all duration-300 hover:border-white/35 hover:scale-[1.03] shrink-0 select-none"
-                      style={`background: ${t.glow};`}
-                    >
-                      <svg
-                        viewBox="0 0 24 24"
-                        class="h-10 w-10 sm:h-12 sm:w-12 lg:h-[52px] lg:w-[52px] transition-transform duration-300 group-hover:-translate-y-0.5"
-                        fill={t.color}
-                      >
-                        <path d={t.icon.path} />
-                      </svg>
-                      <span class="mt-2.5 text-[11px] sm:text-xs font-medium text-white/90 leading-tight">
-                        {t.name}
-                      </span>
-                    </div>
-                  ))}
+                        <svg
+                          viewBox="0 0 24 24"
+                          class="h-10 w-10 sm:h-12 sm:w-12 lg:h-[52px] lg:w-[52px] transition-transform duration-300 group-hover:-translate-y-0.5"
+                          fill={t.color}
+                          role={isClone ? undefined : 'img'}
+                          aria-label={isClone ? undefined : t.name}
+                        >
+                          <path d={t.icon.path} />
+                        </svg>
+                        <span class="mt-2.5 text-[11px] sm:text-xs font-medium text-white/90 leading-tight">
+                          {t.name}
+                        </span>
+                      </div>
+                    ))
+                  )}
                 </div>
               </div>
             </div>
@@ -332,35 +315,37 @@ const recIcons: Record<string, { icon?: SimpleIcon; color: string }> = {
     const el = document.getElementById('rotating-word');
     if (!el || !Array.isArray(words) || words.length < 2) return;
     if (el.dataset.rotatingStarted === 'true') return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     el.dataset.rotatingStarted = 'true';
 
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let idx = 0;
+    let swapTimer = 0;
 
     const timer = window.setInterval(() => {
       el.style.opacity = '0';
-      if (!reduced) {
-        el.style.filter = 'blur(4px)';
-        el.style.transform = 'translateY(16px)';
-      }
+      el.style.filter = 'blur(4px)';
+      el.style.transform = 'translateY(16px)';
 
-      window.setTimeout(() => {
+      swapTimer = window.setTimeout(() => {
         idx = (idx + 1) % words.length;
         el.textContent = words[idx];
-        if (!reduced) {
-          el.style.transform = 'translateY(-16px)';
-        }
+        el.style.transform = 'translateY(-16px)';
         requestAnimationFrame(() => {
           el.style.opacity = '1';
-          if (!reduced) {
-            el.style.filter = 'blur(0px)';
-            el.style.transform = 'translateY(0)';
-          }
+          el.style.filter = 'blur(0px)';
+          el.style.transform = 'translateY(0)';
         });
       }, 280);
     }, 2000);
 
-    window.addEventListener('beforeunload', () => window.clearInterval(timer), { once: true });
+    window.addEventListener(
+      'pagehide',
+      () => {
+        window.clearInterval(timer);
+        if (swapTimer) window.clearTimeout(swapTimer);
+      },
+      { once: true }
+    );
   }
 
   if (document.readyState === 'loading') {

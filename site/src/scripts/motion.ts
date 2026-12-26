@@ -8,7 +8,6 @@ export function initFudaliMotion(): () => void {
   let observer: IntersectionObserver | null = null;
 
   if (prefersReduced) {
-    // Show elements immediately with no fade/slide delay
     appearEls.forEach((el) => el.classList.add('is-visible'));
     revealEls.forEach((el) => el.classList.add('is-visible'));
   } else {
@@ -32,8 +31,6 @@ export function initFudaliMotion(): () => void {
     revealEls.forEach((el) => observer?.observe(el));
   }
 
-  // Only enable Lenis smooth-wheel hijacking when motion isn't reduced;
-  // ALWAYS keep core scroll-linked navigation (hero icon wall & horizontal projects) working!
   const lenis = prefersReduced
     ? null
     : new Lenis({
@@ -43,17 +40,13 @@ export function initFudaliMotion(): () => void {
         syncTouch: false,
       });
 
-  const tracks = Array.from(document.querySelectorAll<HTMLElement>('[data-scroll-track]'));
-  const heroScrollCols = Array.from(document.querySelectorAll<HTMLElement>('[data-hero-col]'));
   const parallaxCols = Array.from(document.querySelectorAll<HTMLElement>('[data-parallax-col]'));
-  const horizontalTracks = Array.from(
-    document.querySelectorAll<HTMLElement>('[data-horizontal-track]')
-  );
   const worksCurtains = Array.from(document.querySelectorAll<HTMLElement>('[data-works-curtain]'));
   const worksImgs = Array.from(document.querySelectorAll<HTMLElement>('[data-works-img]'));
 
-  // Wire up Fudali-style prev/next arrow buttons on Selected Work carousel
   const cleanups: Array<() => void> = [];
+
+  // Wire up Fudali-style prev/next arrow buttons on Selected Work carousel
   worksCurtains.forEach((section) => {
     const viewport = section.querySelector<HTMLElement>('[data-works-viewport]');
     const prevBtn = section.querySelector<HTMLButtonElement>('[data-works-prev]');
@@ -84,53 +77,6 @@ export function initFudaliMotion(): () => void {
     });
   });
 
-  interface HeroColMeasurement {
-    el: HTMLElement;
-    track: HTMLElement;
-    dir: string;
-    overflow: number;
-  }
-
-  let heroColMeasurements: HeroColMeasurement[] = [];
-  let isSplitLayout = window.innerWidth >= 768;
-
-  const updateHeroMeasurements = () => {
-    isSplitLayout = window.innerWidth >= 768;
-    const vh = window.innerHeight || 1;
-    heroColMeasurements = heroScrollCols
-      .map((col) => {
-        const track = tracks.find((t) => t.contains(col));
-        if (!track) return null;
-        const parentHeight = col.parentElement?.clientHeight ?? vh;
-        return {
-          el: col,
-          track,
-          dir: col.dataset.dir ?? 'up',
-          overflow: Math.max(0, col.scrollHeight - parentHeight),
-        };
-      })
-      .filter((item): item is HeroColMeasurement => item !== null);
-
-    if (!isSplitLayout) {
-      heroScrollCols.forEach((col) => {
-        col.style.transform = '';
-      });
-    }
-  };
-
-  const updateHorizontalMeasurements = () => {
-    horizontalTracks.forEach((track) => {
-      const rail = track.querySelector<HTMLElement>('[data-horizontal-rail]');
-      const viewport = track.querySelector<HTMLElement>('[data-horizontal-viewport]');
-      if (!rail || !viewport) return;
-      const overflow = Math.max(0, rail.scrollWidth - viewport.clientWidth + 48);
-      track.dataset.maxShift = String(overflow);
-      const speed = Number(track.dataset.scrollSpeed ?? '1');
-      const runway = speed > 0 ? overflow / speed : overflow;
-      track.style.minHeight = overflow > 0 ? `${Math.round(window.innerHeight + runway)}px` : '';
-    });
-  };
-
   let lastY = -1;
 
   const updateScrollEffects = (force = false) => {
@@ -139,23 +85,6 @@ export function initFudaliMotion(): () => void {
     lastY = currentY;
 
     const vh = window.innerHeight || 1;
-
-    tracks.forEach((track) => {
-      const rect = track.getBoundingClientRect();
-      const total = Math.max(1, rect.height - vh);
-      const raw = Math.min(1, Math.max(0, -rect.top / total));
-      track.style.setProperty('--progress', raw.toFixed(4));
-
-      // Scrub hero columns on tablet, split-pane preview, and desktop (>= 768px)
-      if (isSplitLayout) {
-        heroColMeasurements.forEach((item) => {
-          if (item.track !== track) return;
-          const travel = Math.min(item.overflow, total * 1.25);
-          const y = item.dir === 'down' ? -travel * (1 - raw) : -travel * raw;
-          item.el.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0)`;
-        });
-      }
-    });
 
     if (!prefersReduced) {
       parallaxCols.forEach((col) => {
@@ -170,7 +99,6 @@ export function initFudaliMotion(): () => void {
     // Fudali #works rounded arch entry (80px -> 0px) & subtle card image settle
     worksCurtains.forEach((curtain) => {
       const rect = curtain.getBoundingClientRect();
-      // Progress goes 0 -> 1 as top edge travels from 92% of viewport height up to 8%
       const entry = Math.min(1, Math.max(0, (vh * 0.92 - rect.top) / (vh * 0.84)));
       const radius = prefersReduced ? 0 : (1 - entry) * 80;
       curtain.style.borderTopLeftRadius = `${radius.toFixed(1)}px`;
@@ -185,34 +113,17 @@ export function initFudaliMotion(): () => void {
         });
       }
     });
-
-    horizontalTracks.forEach((track) => {
-      const rect = track.getBoundingClientRect();
-      const total = Math.max(1, rect.height - vh);
-      const progress = Math.min(1, Math.max(0, -rect.top / total));
-      const maxShift = Number(track.dataset.maxShift ?? '0');
-      const rail = track.querySelector<HTMLElement>('[data-horizontal-rail]');
-      if (rail) {
-        rail.style.transform = `translate3d(${(-progress * maxShift).toFixed(2)}px, 0, 0)`;
-      }
-      track.style.setProperty('--h-progress', progress.toFixed(4));
-    });
   };
 
   const onScroll = () => updateScrollEffects(false);
-  const onResize = () => {
-    updateHeroMeasurements();
-    updateHorizontalMeasurements();
-    updateScrollEffects(true);
-  };
+  const onResize = () => updateScrollEffects(true);
 
   lenis?.on('scroll', onScroll);
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onResize, { passive: true });
-  window.addEventListener('load', onResize, { once: true });
 
   document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((anchor) => {
-    anchor.addEventListener('click', (e) => {
+    const onAnchorClick = (e: MouseEvent) => {
       const id = anchor.getAttribute('href');
       if (!id || id === '#') return;
       const target = document.querySelector<HTMLElement>(id);
@@ -224,18 +135,17 @@ export function initFudaliMotion(): () => void {
           target.scrollIntoView({ behavior: 'auto' });
         }
       }
-    });
+    };
+    anchor.addEventListener('click', onAnchorClick);
+    cleanups.push(() => anchor.removeEventListener('click', onAnchorClick));
   });
 
-  updateHeroMeasurements();
-  updateHorizontalMeasurements();
   updateScrollEffects(true);
 
   let rafId = 0;
   if (lenis) {
     const raf = (time: number) => {
       lenis.raf(time);
-      // Skip redundant DOM reads on idle frames
       updateScrollEffects(false);
       rafId = requestAnimationFrame(raf);
     };

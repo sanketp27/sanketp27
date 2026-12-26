@@ -79,5 +79,5 @@ import { withBase } from '../lib/paths';
   }
   updateClock();
   const clockTimer = window.setInterval(updateClock, 30000);
-  window.addEventListener('beforeunload', () => window.clearInterval(clockTimer), { once: true });
+  window.addEventListener('pagehide', () => window.clearInterval(clockTimer), { once: true });
 </script>
