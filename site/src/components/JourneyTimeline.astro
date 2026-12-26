@@ -32,7 +32,7 @@ const nodeStyle = (kind: JourneyEntry['kind']) => {
   data-wave-track
   class="relative bg-white text-black py-10 md:py-0"
 >
-  <div class="md:sticky md:top-0 md:h-[88vh] flex flex-col justify-center overflow-hidden">
+  <div class="md:sticky md:top-0 md:h-screen flex flex-col justify-center overflow-hidden pt-16 pb-6">
     <!-- Top progress indicator -->
     <div class="mx-auto w-full max-w-6xl px-6 md:px-10 mb-6 flex items-center justify-between gap-4">
       <p class="text-xs font-semibold uppercase tracking-[0.14em] text-accent-primary">
@@ -54,7 +54,7 @@ const nodeStyle = (kind: JourneyEntry['kind']) => {
       <div
         data-horizontal-rail
         data-wave-rail
-        class="relative flex items-center gap-6 sm:gap-8 w-max min-h-[460px] sm:min-h-[500px] pr-16 will-change-transform"
+        class="relative flex items-center gap-6 sm:gap-8 w-max min-h-[560px] pr-16 will-change-transform"
       >
         <!-- Horizontal winding S-curve wave SVG -->
         <svg
@@ -96,7 +96,7 @@ const nodeStyle = (kind: JourneyEntry['kind']) => {
               data-wave-item
               data-above={isAbove ? 'true' : 'false'}
               class="relative w-[270px] sm:w-[290px] shrink-0 flex flex-col items-center justify-center"
-              style="height: 460px;"
+              style="height: 540px;"
             >
               <!-- Center milestone node resting directly on wave crest/trough -->
               <span
@@ -116,7 +116,7 @@ const nodeStyle = (kind: JourneyEntry['kind']) => {
                 data-wave-card
                 class:list={[
                   'fudali-card bg-white p-4 sm:p-5 w-full absolute left-0 right-0 transition-all duration-400 ease-fudali',
-                  isAbove ? 'bottom-[calc(50%+56px)]' : 'top-[calc(50%+56px)]',
+                  isAbove ? 'bottom-[calc(50%+46px)]' : 'top-[calc(50%+46px)]',
                 ]}
               >
                 <div class="flex items-center justify-between gap-2">
