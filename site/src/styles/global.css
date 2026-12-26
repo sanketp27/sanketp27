@@ -163,6 +163,44 @@ html.lenis body {
   animation-play-state: paused;
 }
 
+/* Vertical infinite-scroll tile wall (Hero right column) */
+@keyframes wall-scroll-up {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, -50%, 0);
+  }
+}
+
+@keyframes wall-scroll-down {
+  from {
+    transform: translate3d(0, -50%, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.wall-track-up {
+  display: flex;
+  flex-direction: column;
+  animation: wall-scroll-up 28s linear infinite;
+  will-change: transform;
+}
+
+.wall-track-down {
+  display: flex;
+  flex-direction: column;
+  animation: wall-scroll-down 32s linear infinite;
+  will-change: transform;
+}
+
+.wall-viewport:hover .wall-track-up,
+.wall-viewport:hover .wall-track-down {
+  animation-play-state: paused;
+}
+
 /* Reduced-motion safety */
 @media (prefers-reduced-motion: reduce) {
   [data-appear],
@@ -179,7 +217,9 @@ html.lenis body {
   }
 
   .status-dot-live,
-  .marquee-track {
+  .marquee-track,
+  .wall-track-up,
+  .wall-track-down {
     animation: none !important;
   }
 }

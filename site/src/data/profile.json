@@ -21,22 +21,22 @@
   },
   "recognitions": [
     {
-      "count": "121×",
-      "badge": "MS",
-      "title": "Microsoft Learn badges",
-      "subtitle": "Azure AI & Agents track"
+      "count": "4×",
+      "badge": "G",
+      "title": "Google Cloud",
+      "subtitle": "Diamond · 23 Skill Badges"
     },
     {
       "count": "2×",
-      "badge": "AI",
-      "title": "Awards & Hackathons",
-      "subtitle": "L&T SuFin · Hack2skill"
+      "badge": "AZ · OR",
+      "title": "Azure & Oracle AI",
+      "subtitle": "AI-103 · OCI GenAI Pro"
     },
     {
-      "count": "7+",
-      "badge": "VC",
-      "title": "Verified Certifications",
-      "subtitle": "NVIDIA · Oracle · Google"
+      "count": "1×",
+      "badge": "NV",
+      "title": "NVIDIA",
+      "subtitle": "Agentic AI Professional"
     }
   ],
   "bio": "AI Engineer at L&T focused on Applied AI, AI Engineering, and AI / LLM Ops. I build production systems around language models, retrieval, and agents—with deep emphasis on evaluation, deployment, observability, and reliable data pipelines.",
