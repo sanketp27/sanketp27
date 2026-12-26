@@ -57,7 +57,9 @@ export function initFudaliMotion(): () => void {
       if (!rail || !viewport) return;
       const overflow = Math.max(0, rail.scrollWidth - viewport.clientWidth + 48);
       track.dataset.maxShift = String(overflow);
-      track.style.minHeight = overflow > 0 ? `${Math.round(window.innerHeight + overflow)}px` : '';
+      const speed = Number(track.dataset.scrollSpeed ?? '1');
+      const runway = speed > 0 ? overflow / speed : overflow;
+      track.style.minHeight = overflow > 0 ? `${Math.round(window.innerHeight + runway)}px` : '';
     });
   };
 

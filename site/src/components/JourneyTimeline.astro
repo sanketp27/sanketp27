@@ -30,6 +30,7 @@ const nodeStyle = (kind: JourneyEntry['kind']) => {
 <section
   data-horizontal-track
   data-wave-track
+  data-scroll-speed="2.2"
   class="relative bg-white text-black py-10 md:py-0"
 >
   <div class="md:sticky md:top-0 md:h-screen flex flex-col justify-center overflow-hidden pt-16 pb-6">
@@ -257,19 +258,31 @@ const nodeStyle = (kind: JourneyEntry['kind']) => {
       if (!viewport) return;
       const overflow = Math.max(0, rail.scrollWidth - viewport.clientWidth + 64);
       track.dataset.maxShift = String(overflow);
-      track.style.minHeight = overflow > 0 ? `${Math.round(window.innerHeight + overflow)}px` : '';
+      const speed = Number(track.dataset.scrollSpeed ?? '1');
+      const runway = speed > 0 ? overflow / speed : overflow;
+      track.style.minHeight = overflow > 0 ? `${Math.round(window.innerHeight + runway)}px` : '';
     };
 
-    // Also update progress smoothly when the user swipes horizontally on a Mac trackpad
+    // Keep native horizontal swipe cleanly synced without fighting vertical scroll transform
     const viewport = track.querySelector<HTMLElement>('[data-horizontal-viewport]');
     viewport?.addEventListener(
       'scroll',
       () => {
+        if (!viewport.scrollLeft) return;
         const maxNative = Math.max(1, rail.scrollWidth - viewport.clientWidth);
         const swipePct = Math.min(1, Math.max(0, viewport.scrollLeft / maxNative));
-        if (viewport.scrollLeft > 1) {
-          track.style.setProperty('--h-progress', swipePct.toFixed(4));
-          syncProgress();
+        track.style.setProperty('--h-progress', swipePct.toFixed(4));
+        syncProgress();
+      },
+      { passive: true }
+    );
+
+    // Clear leftover horizontal scrollLeft when vertical scroll resumes driving the rail
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (viewport && viewport.scrollLeft !== 0) {
+          viewport.scrollLeft = 0;
         }
       },
       { passive: true }
