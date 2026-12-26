@@ -37,9 +37,9 @@ describe('portfolio data & filters', () => {
     expect(filterProjects(projects, 'social')).toEqual([]);
   });
 
-  it('sorts and filters journey entries across job, hackathon, and certification', () => {
+  it('sorts and filters journey entries chronologically across job, hackathon, and certification', () => {
     const sorted = sortJourneyChronological(journey);
-    expect(sorted[0].sortDate >= sorted[sorted.length - 1].sortDate).toBe(true);
+    expect(sorted[0].sortDate <= sorted[sorted.length - 1].sortDate).toBe(true);
     expect(filterJourney(sorted, 'job').length).toBeGreaterThanOrEqual(1);
     expect(filterJourney(sorted, 'hackathon').length).toBeGreaterThanOrEqual(1);
     expect(filterJourney(sorted, 'certification').length).toBeGreaterThanOrEqual(6);

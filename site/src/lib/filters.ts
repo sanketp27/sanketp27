@@ -9,7 +9,7 @@ export function filterProjects(
 }
 
 export function sortJourneyChronological(entries: JourneyEntry[]): JourneyEntry[] {
-  return [...entries].sort((a, b) => b.sortDate.localeCompare(a.sortDate));
+  return [...entries].sort((a, b) => a.sortDate.localeCompare(b.sortDate));
 }
 
 export function filterJourney(
