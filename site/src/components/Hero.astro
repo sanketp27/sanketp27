@@ -66,9 +66,21 @@ const col3: Tile[] = [
 ];
 
 const columns = [
-  { items: col1, trackClass: 'wall-track-up', speed: '-0.35', duration: '28s', offset: '' },
-  { items: col2, trackClass: 'wall-track-down', speed: '0.35', duration: '32s', offset: '-mt-8' },
-  { items: col3, trackClass: 'wall-track-up', speed: '-0.25', duration: '34s', offset: '' },
+  {
+    items: col1,
+    transform: 'translate3d(0, calc(var(--progress, 0) * -44%), 0)',
+    offset: '',
+  },
+  {
+    items: col2,
+    transform: 'translate3d(0, calc(-34% + var(--progress, 0) * 34%), 0)',
+    offset: '',
+  },
+  {
+    items: col3,
+    transform: 'translate3d(0, calc(var(--progress, 0) * -38%), 0)',
+    offset: '',
+  },
 ];
 
 const recIcons: Record<string, { icon?: SimpleIcon; color: string; label: string }> = {
@@ -81,8 +93,9 @@ const recIcons: Record<string, { icon?: SimpleIcon; color: string; label: string
 <section
   id="top"
   data-scroll-track
-  class="relative bg-black text-white min-h-screen overflow-hidden"
+  class="relative bg-black text-white lg:min-h-[165vh]"
 >
+  <div class="lg:sticky lg:top-0 lg:h-screen overflow-hidden">
   <!-- Top corner bar: stacked wordmark (left) + white Let's Talk pill (right) -->
   <div class="pointer-events-none fixed top-0 left-0 right-0 z-40 flex items-start justify-between px-6 sm:px-10 pt-5">
     <a
@@ -185,16 +198,19 @@ const recIcons: Record<string, { icon?: SimpleIcon; color: string; label: string
       </div>
     </div>
 
-    <!-- Right Column: 3-Column Scrollable + Infinite Looping Official Icon Wall -->
+    <!-- Right Column: 3-Column Scroll-Scrubbed Official Icon Wall (driven by vertical scroll) -->
     <div class="wall-viewport lg:col-span-6 relative h-[64vh] sm:h-[74vh] lg:h-screen overflow-hidden px-4 sm:px-6 lg:pr-8 lg:pl-4">
       <div class="grid grid-cols-3 gap-3 sm:gap-4 h-full">
         {columns.map((col) => (
-          <div data-parallax-col data-parallax-speed={col.speed} class:list={['overflow-hidden', col.offset]}>
-            <div class={col.trackClass} style={`animation-duration: ${col.duration};`}>
-              {[...col.items, ...col.items].map((t) => (
+          <div class:list={['overflow-hidden h-full', col.offset]}>
+            <div
+              class="hero-scroll-col flex flex-col will-change-transform"
+              style={`transform: ${col.transform};`}
+            >
+              {[...col.items, ...col.items.slice(0, 2)].map((t) => (
                 <a
                   href={withBase('/journey')}
-                  class="group mb-3 sm:mb-4 flex aspect-square flex-col items-center justify-center rounded-[20px] border border-white/12 p-3 sm:p-4 text-center transition-all duration-300 hover:border-white/35 hover:scale-[1.03]"
+                  class="group mb-3 sm:mb-4 flex aspect-square flex-col items-center justify-center rounded-[20px] border border-white/12 p-3 sm:p-4 text-center transition-all duration-300 hover:border-white/35 hover:scale-[1.03] shrink-0"
                   style={`background: ${t.glow};`}
                 >
                   <svg
@@ -226,6 +242,7 @@ const recIcons: Record<string, { icon?: SimpleIcon; color: string; label: string
         class="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black via-black/60 to-transparent"
       ></div>
     </div>
+  </div>
   </div>
 </section>
 

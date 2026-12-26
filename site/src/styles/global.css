@@ -211,7 +211,8 @@ html.lenis body {
     will-change: auto !important;
   }
 
-  [data-parallax-col] {
+  [data-parallax-col],
+  .hero-scroll-col {
     transform: none !important;
     will-change: auto !important;
   }
