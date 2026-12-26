@@ -315,25 +315,31 @@ const recIcons: Record<string, { icon?: SimpleIcon; color: string }> = {
     const el = document.getElementById('rotating-word');
     if (!el || !Array.isArray(words) || words.length < 2) return;
     if (el.dataset.rotatingStarted === 'true') return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     el.dataset.rotatingStarted = 'true';
 
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let idx = 0;
     let swapTimer = 0;
 
     const timer = window.setInterval(() => {
       el.style.opacity = '0';
-      el.style.filter = 'blur(4px)';
-      el.style.transform = 'translateY(16px)';
+      if (!reduced) {
+        el.style.filter = 'blur(4px)';
+        el.style.transform = 'translateY(16px)';
+      }
 
       swapTimer = window.setTimeout(() => {
         idx = (idx + 1) % words.length;
         el.textContent = words[idx];
-        el.style.transform = 'translateY(-16px)';
+        if (!reduced) {
+          el.style.transform = 'translateY(-16px)';
+        }
         requestAnimationFrame(() => {
           el.style.opacity = '1';
-          el.style.filter = 'blur(0px)';
-          el.style.transform = 'translateY(0)';
+          if (!reduced) {
+            el.style.filter = 'blur(0px)';
+            el.style.transform = 'translateY(0)';
+          }
         });
       }, 280);
     }, 2000);

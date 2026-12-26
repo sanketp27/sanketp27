@@ -217,10 +217,16 @@ html.lenis body {
   }
 
   .status-dot-live,
-  .marquee-track,
-  .wall-track-up,
-  .wall-track-down {
+  .marquee-track {
     animation: none !important;
+  }
+
+  .wall-track-up {
+    animation-duration: 56s !important;
+  }
+
+  .wall-track-down {
+    animation-duration: 64s !important;
   }
 }
 
