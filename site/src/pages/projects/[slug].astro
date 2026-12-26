@@ -1,0 +1,159 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import projects from '../../data/projects.json';
+import type { Project } from '../../lib/types';
+import { withBase } from '../../lib/paths';
+
+export function getStaticPaths() {
+  const list = projects as Project[];
+  return list.map((project, index) => ({
+    params: { slug: project.slug },
+    props: {
+      project,
+      nextProject: list[(index + 1) % list.length],
+    },
+  }));
+}
+
+interface Props {
+  project: Project;
+  nextProject: Project;
+}
+
+const { project, nextProject } = Astro.props;
+const categoryLabel =
+  project.category === 'personal'
+    ? 'Personal Project'
+    : project.category === 'social'
+      ? 'Social Project'
+      : 'Professional Delivery';
+---
+
+<BaseLayout title={`${project.title} — Sanket Patil`} description={project.summary} activePath="/projects">
+  <article class="mx-auto max-w-6xl px-6 md:px-10 pt-14 md:pt-20">
+    <a
+      href={withBase('/projects')}
+      class="inline-flex items-center gap-2 text-sm font-medium text-muted hover:text-accent-primary transition-colors"
+    >
+      ← Back to all projects
+    </a>
+
+    <div class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      <div data-appear="hero-up" class="lg:col-span-7">
+        <div class="flex flex-wrap items-center gap-2 mb-5">
+          <span class="rounded-full bg-accent-tint px-3.5 py-1 text-xs font-semibold text-accent-ink uppercase tracking-wider">
+            {categoryLabel}
+          </span>
+          {project.status === 'coming-soon' && (
+            <span class="rounded-full bg-black px-3.5 py-1 text-xs font-semibold text-white uppercase tracking-wider">
+              Details Coming Soon
+            </span>
+          )}
+          {project.status === 'private' && (
+            <span class="rounded-full bg-accent-ink px-3.5 py-1 text-xs font-semibold text-white uppercase tracking-wider">
+              Private Project
+            </span>
+          )}
+        </div>
+
+        <h1 class="font-display text-4xl sm:text-6xl font-bold leading-[1.02] tracking-tight text-black">
+          {project.title}
+        </h1>
+        <p class="mt-4 text-xl text-muted leading-relaxed">{project.subtitle}</p>
+        <p class="mt-5 text-base text-black/80 leading-relaxed max-w-2xl">{project.summary}</p>
+
+        <!-- Metadata strip -->
+        <div class="mt-8 grid grid-cols-2 sm:grid-cols-3 gap-4 border-y border-borderSubtle py-5">
+          <div>
+            <p class="text-[11px] uppercase tracking-wider text-muted font-semibold">Role</p>
+            <p class="mt-1 text-sm font-medium text-black">{project.role}</p>
+          </div>
+          <div>
+            <p class="text-[11px] uppercase tracking-wider text-muted font-semibold">Year</p>
+            <p class="mt-1 text-sm font-medium text-black tabular-nums">{project.year}</p>
+          </div>
+          <div>
+            <p class="text-[11px] uppercase tracking-wider text-muted font-semibold">Highlight</p>
+            <p class="mt-1 text-sm font-semibold text-accent-primary">{project.metric.value} · {project.metric.label}</p>
+          </div>
+        </div>
+
+        <!-- Stack tags -->
+        <div class="mt-6 flex flex-wrap gap-2">
+          {project.stack.map((tech) => (
+            <span class="rounded-full border border-borderSubtle bg-[#f8f8fc] px-3 py-1 text-xs font-medium text-accent-ink">
+              {tech}
+            </span>
+          ))}
+        </div>
+
+        <!-- Action button -->
+        <div class="mt-8 flex flex-wrap gap-3">
+          {project.repoUrl ? (
+            <a
+              href={project.repoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 rounded-full bg-black px-6 py-3 text-sm font-medium text-white hover:bg-accent-primary transition-colors"
+            >
+              View Repository ↗
+            </a>
+          ) : (
+            <span class="inline-flex items-center gap-2 rounded-full border border-borderSubtle bg-[#f8f8fc] px-6 py-3 text-sm font-medium text-muted">
+              {project.status === 'coming-soon'
+                ? 'Case study details coming soon'
+                : 'Private repository'}
+            </span>
+          )}
+        </div>
+      </div>
+
+      <!-- Right portrait showcase image (exact 585/780 ratio) -->
+      <div data-appear="flank-right" class="lg:col-span-5">
+        <div class="overflow-hidden rounded-[24px] border border-borderSubtle shadow-[0_24px_60px_-28px_rgba(36,27,75,0.3)] aspect-[585/780]">
+          <img
+            src={withBase(project.image)}
+            alt={`${project.title} showcase`}
+            width="585"
+            height="780"
+            class="h-full w-full object-cover"
+          />
+        </div>
+      </div>
+    </div>
+
+    <!-- Problem / Approach / Outcomes -->
+    <div class="mt-16 grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div data-reveal class="fudali-card bg-white p-7">
+        <p class="text-xs font-semibold uppercase tracking-[0.14em] text-accent-primary">01 · Problem</p>
+        <p class="mt-3 text-sm md:text-base text-black/80 leading-relaxed">{project.problem}</p>
+      </div>
+      <div data-reveal class="fudali-card bg-white p-7">
+        <p class="text-xs font-semibold uppercase tracking-[0.14em] text-accent-primary">02 · Approach</p>
+        <p class="mt-3 text-sm md:text-base text-black/80 leading-relaxed">{project.approach}</p>
+      </div>
+      <div data-reveal class="fudali-card bg-white p-7">
+        <p class="text-xs font-semibold uppercase tracking-[0.14em] text-accent-primary">03 · Outcomes</p>
+        <ul class="mt-3 space-y-2 text-sm text-black/80 leading-relaxed list-disc list-inside">
+          {project.outcomes.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <!-- Next project -->
+    <div data-reveal class="mt-20 border-t border-borderSubtle pt-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-[0.14em] text-muted">Next Project</p>
+        <h2 class="mt-1 font-display text-3xl font-bold text-black">{nextProject.title}</h2>
+      </div>
+      <a
+        href={withBase(`/projects/${nextProject.slug}`)}
+        class="inline-flex items-center gap-2 rounded-full border border-borderSubtle px-6 py-3 text-sm font-medium text-black hover:border-accent-primary hover:text-accent-primary transition-colors self-start sm:self-auto"
+      >
+        Explore {nextProject.title} ↗
+      </a>
+    </div>
+  </article>
+</BaseLayout>
