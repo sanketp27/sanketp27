@@ -20,247 +20,228 @@ const kindLabel = (kind: JourneyEntry['kind']) => {
   return 'Certification';
 };
 
-const dotColor = (kind: JourneyEntry['kind']) => {
-  if (kind === 'job') return 'bg-accent-primary ring-accent-primary/30';
-  if (kind === 'hackathon') return 'bg-status-mint ring-status-mint/35';
-  return 'bg-accent-soft ring-accent-soft/30';
+const nodeStyle = (kind: JourneyEntry['kind']) => {
+  if (kind === 'job') return 'bg-accent-primary text-white';
+  if (kind === 'hackathon') return 'bg-status-mint text-[#0d3b22]';
+  return 'bg-white text-accent-ink border-2 border-accent-soft';
 };
 ---
 
-<div data-winding-journey class="relative py-6">
-  <!-- Winding S-curve SVG path generated dynamically in JS so it always connects every visible milestone accurately -->
-  <svg
-    data-winding-svg
-    aria-hidden="true"
-    class="pointer-events-none hidden lg:block absolute inset-0 w-full h-full overflow-visible"
-    preserveAspectRatio="none"
-  >
-    <defs>
-      <linearGradient id="journey-gradient" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#7163f1" />
-        <stop offset="50%" stop-color="#9188ec" />
-        <stop offset="100%" stop-color="#72e3a1" />
-      </linearGradient>
-    </defs>
-    <!-- Muted base road -->
-    <path
-      data-winding-base
-      fill="none"
-      stroke="#e2e4f0"
-      stroke-width="4"
-      stroke-linecap="round"
-      stroke-dasharray="10 10"
-    />
-    <!-- Live scroll-drawn glowing violet progress path -->
-    <path
-      data-winding-progress
-      fill="none"
-      stroke="url(#journey-gradient)"
-      stroke-width="4"
-      stroke-linecap="round"
-    />
-  </svg>
-
-  <!-- Mobile vertical line fallback -->
-  <div
-    aria-hidden="true"
-    class="lg:hidden absolute left-[19px] top-4 bottom-4 w-[3px] rounded-full bg-gradient-to-b from-accent-primary via-accent-soft to-status-mint"
-  ></div>
-
-  <!-- Milestones alternating left & right on desktop -->
-  <div class="relative flex flex-col gap-10 lg:gap-14">
-    {entries.map((entry, idx) => {
-      const isLeft = idx % 2 === 0;
-      const num = String(idx + 1).padStart(2, '0');
-      return (
+<section
+  data-horizontal-track
+  data-wave-track
+  class="relative bg-white text-black py-10 md:py-0"
+>
+  <div class="md:sticky md:top-0 md:h-[88vh] flex flex-col justify-center overflow-hidden">
+    <!-- Top progress indicator -->
+    <div class="mx-auto w-full max-w-6xl px-6 md:px-10 mb-6 flex items-center justify-between gap-4">
+      <p class="text-xs font-semibold uppercase tracking-[0.14em] text-accent-primary">
+        Scroll to ride the timeline →
+      </p>
+      <div class="w-40 h-1.5 rounded-full bg-borderSubtle/70 overflow-hidden">
         <div
-          data-journey-entry
-          data-kind={entry.kind}
-          data-milestone-row
-          data-side={isLeft ? 'left' : 'right'}
-          class:list={[
-            'relative grid grid-cols-1 lg:grid-cols-12 items-center',
-            'pl-12 lg:pl-0',
-          ]}
+          class="h-full w-full origin-left bg-gradient-to-r from-accent-primary via-accent-soft to-status-mint"
+          style="transform: scaleX(var(--h-progress, 0.06));"
+        ></div>
+      </div>
+    </div>
+
+    <!-- Horizontal scroll viewport (vertical scrub + two-finger Mac trackpad swipe) -->
+    <div
+      data-horizontal-viewport
+      class="w-full overflow-x-auto px-6 md:px-10 py-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+    >
+      <div
+        data-horizontal-rail
+        data-wave-rail
+        class="relative flex items-center gap-6 sm:gap-8 w-max min-h-[460px] sm:min-h-[500px] pr-16 will-change-transform"
+      >
+        <!-- Horizontal winding S-curve wave SVG -->
+        <svg
+          data-wave-svg
+          aria-hidden="true"
+          class="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 w-full h-[140px] overflow-visible"
         >
-          <!-- Mobile milestone dot -->
-          <span
-            aria-hidden="true"
-            class:list={[
-              'lg:hidden absolute left-[12px] top-7 h-4 w-4 rounded-full ring-4 border-2 border-white',
-              dotColor(entry.kind),
-            ]}
-          ></span>
+          <defs>
+            <linearGradient id="wave-gradient" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#7163f1" />
+              <stop offset="50%" stop-color="#9188ec" />
+              <stop offset="100%" stop-color="#72e3a1" />
+            </linearGradient>
+          </defs>
+          <path
+            data-wave-base
+            fill="none"
+            stroke="#e2e4f0"
+            stroke-width="3.5"
+            stroke-linecap="round"
+            stroke-dasharray="8 8"
+          />
+          <path
+            data-wave-progress
+            fill="none"
+            stroke="url(#wave-gradient)"
+            stroke-width="4"
+            stroke-linecap="round"
+          />
+        </svg>
 
-          <!-- Desktop milestone node centered on winding curve -->
-          <div
-            data-milestone-node
-            aria-hidden="true"
-            class:list={[
-              'hidden lg:flex items-center justify-center absolute top-1/2 -translate-x-1/2 -translate-y-1/2 z-10 h-11 w-11 rounded-full border-4 border-white shadow-[0_8px_24px_-6px_rgba(113,99,241,0.55)] font-display text-xs font-bold tabular-nums transition-all duration-500',
-              isLeft ? 'left-[calc(50%-28px)]' : 'left-[calc(50%+28px)]',
-              entry.kind === 'job'
-                ? 'bg-accent-primary text-white'
-                : entry.kind === 'hackathon'
-                  ? 'bg-status-mint text-[#0d3b22]'
-                  : 'bg-white text-accent-ink border-accent-soft/60',
-            ]}
-          >
-            {num}
-          </div>
-
-          <!-- Alternating Card Slot -->
-          <article
-            data-milestone-card
-            class:list={[
-              'fudali-card bg-white p-6 md:p-8 transition-all duration-700 ease-fudali',
-              isLeft
-                ? 'lg:col-span-5 lg:col-start-1 lg:mr-4'
-                : 'lg:col-span-5 lg:col-start-8 lg:ml-4',
-            ]}
-          >
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex flex-wrap items-center gap-2">
-                <span class:list={['rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-wider', badgeStyle(entry.kind)]}>
-                  {kindLabel(entry.kind)}
-                </span>
-                <span class="text-xs font-medium text-muted">{entry.organization}</span>
-              </div>
-              <span class="text-xs font-semibold text-accent-ink tabular-nums">
-                {entry.dateLabel}
+        {entries.map((entry, idx) => {
+          const isAbove = idx % 2 === 0;
+          const num = String(idx + 1).padStart(2, '0');
+          return (
+            <div
+              data-journey-entry
+              data-kind={entry.kind}
+              data-wave-item
+              data-above={isAbove ? 'true' : 'false'}
+              class="relative w-[270px] sm:w-[290px] shrink-0 flex flex-col items-center justify-center"
+              style="height: 460px;"
+            >
+              <!-- Center milestone node resting directly on wave crest/trough -->
+              <span
+                aria-hidden="true"
+                class:list={[
+                  'z-10 flex h-9 w-9 items-center justify-center rounded-full shadow-[0_6px_20px_-6px_rgba(113,99,241,0.55)] font-display text-[11px] font-bold tabular-nums',
+                  isAbove ? '-translate-y-[26px]' : 'translate-y-[26px]',
+                  nodeStyle(entry.kind),
+                ]}
+              >
+                {num}
               </span>
+
+              <!-- Card positioned cleanly above OR below the wave -->
+              <article
+                class:list={[
+                  'fudali-card bg-white p-4 sm:p-5 w-full absolute left-0 right-0',
+                  isAbove ? 'bottom-[calc(50%+56px)]' : 'top-[calc(50%+56px)]',
+                ]}
+              >
+                <div class="flex items-center justify-between gap-2">
+                  <span class:list={['rounded-full px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider', badgeStyle(entry.kind)]}>
+                    {kindLabel(entry.kind)}
+                  </span>
+                  <span class="text-[11px] font-semibold text-accent-ink tabular-nums">
+                    {entry.dateLabel}
+                  </span>
+                </div>
+
+                <h3 class="mt-2.5 font-display text-base sm:text-lg font-bold leading-snug text-black">
+                  {entry.title}
+                </h3>
+                <p class="mt-0.5 text-xs font-medium text-muted">{entry.organization}</p>
+                <p class="mt-2 text-xs text-black/75 leading-relaxed line-clamp-3">
+                  {entry.summary}
+                </p>
+
+                <div class="mt-3 flex flex-wrap items-center gap-2 text-[11px]">
+                  {entry.verifyUrl && (
+                    <a
+                      href={entry.verifyUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="font-semibold text-accent-primary hover:text-accent-deep transition-colors"
+                    >
+                      Verify ↗
+                    </a>
+                  )}
+                  {entry.relatedProjectSlugs?.slice(0, 1).map((slug) => (
+                    <a
+                      href={withBase(`/projects/${slug}`)}
+                      class="rounded-full bg-accent-tint/60 px-2 py-0.5 font-medium text-accent-ink hover:bg-accent-tint transition-colors"
+                    >
+                      {slug} ↗
+                    </a>
+                  ))}
+                </div>
+              </article>
             </div>
-
-            <h3 class="mt-3 font-display text-xl md:text-2xl font-bold text-black">
-              {entry.title}
-            </h3>
-            <p class="mt-2 text-sm text-muted leading-relaxed">{entry.summary}</p>
-
-            {entry.highlights.length > 0 && (
-              <ul class="mt-4 space-y-1.5 text-sm text-black/80 list-disc list-inside">
-                {entry.highlights.map((h) => (
-                  <li>{h}</li>
-                ))}
-              </ul>
-            )}
-
-            <div class="mt-5 flex flex-wrap items-center gap-3 text-xs">
-              {entry.credentialId && (
-                <span class="rounded-full border border-borderSubtle bg-[#f8f8fc] px-3 py-1 font-mono text-muted">
-                  ID: {entry.credentialId}
-                </span>
-              )}
-              {entry.verifyUrl && (
-                <a
-                  href={entry.verifyUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="inline-flex items-center gap-1 font-semibold text-accent-primary hover:text-accent-deep transition-colors"
-                >
-                  Verify credential ↗
-                </a>
-              )}
-              {entry.relatedProjectSlugs?.map((slug) => (
-                <a
-                  href={withBase(`/projects/${slug}`)}
-                  class="inline-flex items-center gap-1 rounded-full bg-accent-tint/60 px-3 py-1 font-medium text-accent-ink hover:bg-accent-tint transition-colors"
-                >
-                  Project: {slug} ↗
-                </a>
-              ))}
-            </div>
-          </article>
-        </div>
-      );
-    })}
+          );
+        })}
+      </div>
+    </div>
   </div>
-</div>
+</section>
 
 <script>
-  const container = document.querySelector<HTMLElement>('[data-winding-journey]');
-  const svg = container?.querySelector<SVGSVGElement>('[data-winding-svg]');
-  const basePath = container?.querySelector<SVGPathElement>('[data-winding-base]');
-  const progressPath = container?.querySelector<SVGPathElement>('[data-winding-progress]');
+  const track = document.querySelector<HTMLElement>('[data-wave-track]');
+  const rail = document.querySelector<HTMLElement>('[data-wave-rail]');
+  const svg = document.querySelector<SVGSVGElement>('[data-wave-svg]');
+  const basePath = document.querySelector<SVGPathElement>('[data-wave-base]');
+  const progressPath = document.querySelector<SVGPathElement>('[data-wave-progress]');
 
-  if (container && svg && basePath && progressPath) {
+  if (track && rail && svg && basePath && progressPath) {
     let totalLength = 0;
 
-    const buildPath = () => {
-      const rect = container.getBoundingClientRect();
-      const rows = Array.from(
-        container.querySelectorAll<HTMLElement>('[data-milestone-row]')
-      ).filter((el) => el.style.display !== 'none');
+    const buildWave = () => {
+      const items = Array.from(rail.querySelectorAll<HTMLElement>('[data-wave-item]')).filter(
+        (el) => el.style.display !== 'none'
+      );
 
-      svg.setAttribute('viewBox', `0 0 ${Math.max(1, rect.width)} ${Math.max(1, rect.height)}`);
+      const width = Math.max(1, rail.scrollWidth);
+      const h = 140;
+      const midY = h / 2;
+      svg.setAttribute('viewBox', `0 0 ${width} ${h}`);
+      svg.style.width = `${width}px`;
 
-      if (rows.length < 2) {
+      if (items.length < 2) {
         basePath.setAttribute('d', '');
         progressPath.setAttribute('d', '');
         totalLength = 0;
         return;
       }
 
-      const points = rows.map((row) => {
-        const r = row.getBoundingClientRect();
-        const cy = r.top - rect.top + r.height / 2;
-        const swing = row.dataset.side === 'left' ? -28 : 28;
-        const cx = rect.width / 2 + swing;
+      const railRect = rail.getBoundingClientRect();
+      const pts = items.map((item) => {
+        const r = item.getBoundingClientRect();
+        const cx = r.left - railRect.left + r.width / 2;
+        const cy = item.dataset.above === 'true' ? midY - 26 : midY + 26;
         return { x: cx, y: cy };
       });
 
-      let d = `M ${points[0].x.toFixed(1)} ${points[0].y.toFixed(1)}`;
-      for (let i = 1; i < points.length; i += 1) {
-        const prev = points[i - 1];
-        const curr = points[i];
-        const midY = (prev.y + curr.y) / 2;
-        d += ` C ${prev.x.toFixed(1)} ${midY.toFixed(1)}, ${curr.x.toFixed(1)} ${midY.toFixed(1)}, ${curr.x.toFixed(1)} ${curr.y.toFixed(1)}`;
+      let d = `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
+      for (let i = 1; i < pts.length; i += 1) {
+        const prev = pts[i - 1];
+        const curr = pts[i];
+        const midX = (prev.x + curr.x) / 2;
+        d += ` C ${midX.toFixed(1)} ${prev.y.toFixed(1)}, ${midX.toFixed(1)} ${curr.y.toFixed(1)}, ${curr.x.toFixed(1)} ${curr.y.toFixed(1)}`;
       }
 
       basePath.setAttribute('d', d);
       progressPath.setAttribute('d', d);
       totalLength = progressPath.getTotalLength();
       progressPath.style.strokeDasharray = `${totalLength}`;
-      updateProgress();
+      syncProgress();
     };
 
-    const updateProgress = () => {
+    const syncProgress = () => {
       if (!totalLength) return;
-      const rect = container.getBoundingClientRect();
-      const vh = window.innerHeight || 1;
-      const start = vh * 0.72;
-      const traveled = start - rect.top;
-      const pct = Math.min(1, Math.max(0, traveled / Math.max(1, rect.height)));
+      const raw = Number(track.style.getPropertyValue('--h-progress') || '0');
+      const pct = Math.min(1, Math.max(0.04, raw));
       progressPath.style.strokeDashoffset = `${(totalLength * (1 - pct)).toFixed(1)}`;
-
-      // Activate milestone cards & nodes one by one as we scroll down
-      const rows = Array.from(container.querySelectorAll<HTMLElement>('[data-milestone-row]'));
-      rows.forEach((row) => {
-        if (row.style.display === 'none') return;
-        const r = row.getBoundingClientRect();
-        const card = row.querySelector<HTMLElement>('[data-milestone-card]');
-        const node = row.querySelector<HTMLElement>('[data-milestone-node]');
-        const reached = r.top < vh * 0.82;
-        if (card) {
-          card.style.opacity = reached ? '1' : '0.18';
-          card.style.transform = reached ? 'translate3d(0, 0, 0)' : 'translate3d(0, 26px, 0)';
-        }
-        if (node) {
-          node.style.transform = reached
-            ? 'translate(-50%, -50%) scale(1)'
-            : 'translate(-50%, -50%) scale(0.75)';
-          node.style.opacity = reached ? '1' : '0.45';
-        }
-      });
     };
 
-    buildPath();
-    window.addEventListener('scroll', updateProgress, { passive: true });
-    window.addEventListener('resize', buildPath, { passive: true });
+    const updateHorizontalSize = () => {
+      const viewport = track.querySelector<HTMLElement>('[data-horizontal-viewport]');
+      if (!viewport) return;
+      const overflow = Math.max(0, rail.scrollWidth - viewport.clientWidth + 48);
+      track.dataset.maxShift = String(overflow);
+      track.style.minHeight = overflow > 0 ? `${Math.round(window.innerHeight + overflow)}px` : '';
+    };
 
-    // Rebuild path whenever filter pills change visibility
+    buildWave();
+    window.addEventListener('scroll', syncProgress, { passive: true });
+    window.addEventListener('resize', () => {
+      updateHorizontalSize();
+      buildWave();
+    }, { passive: true });
+
     document.querySelectorAll('[data-journey-filter]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        requestAnimationFrame(() => buildPath());
+        requestAnimationFrame(() => {
+          updateHorizontalSize();
+          buildWave();
+        });
       });
     });
   }
