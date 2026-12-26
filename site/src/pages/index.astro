@@ -25,11 +25,13 @@ const stats = [
 <BaseLayout title={`${profile.name} — AI Engineer Portfolio`} activePath="/" hideNav={true}>
   <Hero />
 
-  <SprintBand />
+  <div class="relative z-20 bg-black">
+    <SprintBand />
 
-  <HorizontalProjects projects={allProjects} />
+    <HorizontalProjects projects={allProjects} />
 
-  <ProcessBand />
+    <div class="bg-white pt-1 pb-1">
+      <ProcessBand />
 
   <!-- Metrics strip -->
   <section class="mx-auto max-w-6xl px-6 md:px-10 mt-24">
@@ -165,4 +167,6 @@ const stats = [
     </div>
     <FaqAccordion items={profile.faqs} />
   </section>
+    </div>
+  </div>
 </BaseLayout>
