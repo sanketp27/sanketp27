@@ -72,35 +72,6 @@ const categories = [
 </BaseLayout>
 
 <script>
-  const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-filter-btn]'));
-  const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-project-card]'));
-  const emptyState = document.getElementById('projects-empty');
-
-  buttons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const target = btn.dataset.filterBtn ?? 'all';
-
-      buttons.forEach((b) => {
-        const active = b === btn;
-        b.setAttribute('aria-selected', String(active));
-        b.className = active
-          ? 'rounded-full px-5 py-2.5 text-sm font-medium border transition-all duration-300 bg-black text-white border-black'
-          : 'rounded-full px-5 py-2.5 text-sm font-medium border transition-all duration-300 bg-white text-muted border-borderSubtle hover:border-accent-primary hover:text-black';
-      });
-
-      let visibleCount = 0;
-      cards.forEach((card) => {
-        const match = target === 'all' || card.dataset.category === target;
-        card.style.display = match ? '' : 'none';
-        if (match) {
-          card.classList.add('is-visible');
-          visibleCount += 1;
-        }
-      });
-
-      if (emptyState) {
-        emptyState.classList.toggle('hidden', visibleCount > 0);
-      }
-    });
-  });
+  import { initFilterPills } from '../../scripts/filters-ui';
+  initFilterPills('data-filter-btn', '[data-project-card]', 'data-category', 'projects-empty');
 </script>

@@ -77,5 +77,6 @@ import { withBase } from '../lib/paths';
     }
   }
   updateClock();
-  setInterval(updateClock, 30000);
+  const clockTimer = window.setInterval(updateClock, 30000);
+  window.addEventListener('beforeunload', () => window.clearInterval(clockTimer), { once: true });
 </script>
