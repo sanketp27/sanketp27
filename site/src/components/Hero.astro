@@ -66,9 +66,9 @@ const col3: Tile[] = [
 ];
 
 const columns = [
-  { items: col1, startPct: 0, endPct: -46 },
-  { items: col2, startPct: -36, endPct: 0 },
-  { items: col3, startPct: -8, endPct: -44 },
+  { items: col1, startPct: 0, endPct: -44, stagger: 'pt-6' },
+  { items: col2, startPct: -32, endPct: 0, stagger: 'pt-0' },
+  { items: col3, startPct: -6, endPct: -48, stagger: 'pt-14' },
 ];
 
 const recIcons: Record<string, { icon?: SimpleIcon; color: string; label: string }> = {
@@ -195,7 +195,7 @@ const recIcons: Record<string, { icon?: SimpleIcon; color: string; label: string
               data-hero-col
               data-start-pct={col.startPct}
               data-end-pct={col.endPct}
-              class="hero-scroll-col flex flex-col will-change-transform"
+              class:list={['hero-scroll-col flex flex-col will-change-transform', col.stagger]}
               style={`transform: translate3d(0, ${col.startPct}%, 0);`}
             >
               {[...col.items, ...col.items.slice(0, 3)].map((t) => (
