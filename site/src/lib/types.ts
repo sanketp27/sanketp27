@@ -72,6 +72,7 @@ export interface Profile {
   timezoneLabel: string;
   availabilityText: string;
   email: string;
+  resumePath: string;
   githubUrl: string;
   linkedinUrl: string;
   msLearnUrl: string;

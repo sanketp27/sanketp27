@@ -8,7 +8,8 @@
   "timezone": "Asia/Kolkata",
   "timezoneLabel": "GMT+5:30",
   "availabilityText": "Open to AI Engineering discussions",
-  "email": "contact@sanketp27.dev",
+  "email": "sanketv.patil4@gmail.com",
+  "resumePath": "resume/Sanket_Patil_Resume.pdf",
   "githubUrl": "https://github.com/sanketp27",
   "linkedinUrl": "https://www.linkedin.com/in/sanket-p27/",
   "msLearnUrl": "https://learn.microsoft.com/en-us/users/sanketp27/",
@@ -88,10 +89,6 @@
     {
       "question": "What kinds of AI systems do you focus on?",
       "answer": "Applied AI applications, multi-agent orchestration (ADK, LangGraph, MCP), retrieval-augmented generation, multilingual voice interfaces, and the evaluation/observability tooling needed to run them reliably."
-    },
-    {
-      "question": "Are tarmic-pharma and medlog live case studies yet?",
-      "answer": "They are currently listed as professional delivery placeholders. Full architecture write-ups, metrics, and permitted visuals will be added in the next content update."
     },
     {
       "question": "Can I book a consultation or project discussion?",

@@ -104,6 +104,55 @@ const stats = [
     </div>
   </section>
 
+  <!-- Resume Download Section -->
+  <section id="resume" class="mx-auto max-w-6xl px-6 md:px-10 mt-20">
+    <div
+      data-reveal
+      class="fudali-card bg-black text-white p-8 md:p-12 flex flex-col md:flex-row md:items-center justify-between gap-6 border-white/10"
+    >
+      <div class="max-w-xl">
+        <p class="text-xs font-semibold uppercase tracking-[0.14em] text-accent-soft">
+          Resume
+        </p>
+        <h2 class="mt-2 font-display text-3xl sm:text-4xl font-bold text-white">
+          Download my latest CV
+        </h2>
+        <p class="mt-2.5 text-sm md:text-base text-silver leading-relaxed">
+          A concise overview of my AI Engineering work at L&amp;T, selected projects, hackathons, and verified cloud &amp; Agentic AI certifications.
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-3 shrink-0">
+        <a
+          href={withBase(profile.resumePath)}
+          download
+          class="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-black hover:bg-accent-tint transition-colors duration-300"
+        >
+          <svg
+            class="h-4 w-4"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>Download Resume (PDF)</span>
+        </a>
+        <a
+          href={withBase('/journey')}
+          class="inline-flex items-center gap-1.5 rounded-full border border-white/20 px-5 py-3.5 text-sm font-medium text-white hover:border-accent-soft hover:text-accent-soft transition-colors duration-300"
+        >
+          View Journey ↗
+        </a>
+      </div>
+    </div>
+  </section>
+
   <!-- FAQ -->
   <section class="mx-auto max-w-4xl px-6 md:px-10 mt-24">
     <div data-reveal class="text-center mb-10">

@@ -50,6 +50,7 @@ import { withBase } from '../lib/paths';
         <a href={withBase('/projects')} class="hover:text-white transition-colors">Projects</a>
         <a href={withBase('/journey')} class="hover:text-white transition-colors">Journey</a>
         <a href={withBase('/services')} class="hover:text-white transition-colors">Services</a>
+        <a href={withBase(profile.resumePath)} download class="hover:text-white transition-colors">Resume</a>
       </div>
       <div class="flex items-center gap-2 tabular-nums">
         <span>Based in {profile.location}</span>
