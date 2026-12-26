@@ -1,110 +1,168 @@
 ---
 import profile from '../data/profile.json';
+import projects from '../data/projects.json';
+import type { Project } from '../lib/types';
 import { withBase } from '../lib/paths';
+
+const gallery = projects as Project[];
+const leftCol = [gallery[0], gallery[2], gallery[4]].filter(Boolean);
+const rightCol = [gallery[1], gallery[3], gallery[5] ?? gallery[0]].filter(Boolean);
+
+const badgeColors = [
+  'bg-accent-primary text-white',
+  'bg-status-mint text-[#0d3b22]',
+  'bg-white text-black',
+];
 ---
 
 <section
+  id="top"
   data-scroll-track
-  class="relative min-h-[125vh] -mt-[56px] pt-24 pb-12"
+  class="relative bg-black text-white min-h-screen overflow-hidden"
 >
-  <div class="sticky top-0 min-h-screen flex items-center overflow-hidden px-4 sm:px-8">
-    <!-- Subtle radial ambient violet glow (Fudali BG_animation feel) -->
-    <div
-      aria-hidden="true"
-      class="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
+  <!-- Top corner bar: stacked wordmark (left) + white Let's Talk pill (right) -->
+  <div class="pointer-events-none fixed top-0 left-0 right-0 z-40 flex items-start justify-between px-6 sm:px-10 pt-5">
+    <a
+      href={withBase('/')}
+      data-appear="nav"
+      class="pointer-events-auto font-display text-sm sm:text-[15px] font-medium uppercase leading-[1.08] tracking-[0.04em] text-white/95 hover:text-accent-soft transition-colors mix-blend-difference"
     >
-      <div
-        class="absolute left-1/2 top-[18%] h-[520px] w-[520px] -translate-x-1/2 rounded-full bg-accent-primary/20 blur-[110px]"
-        style="transform: translate3d(-50%, calc(var(--progress, 0) * -80px), 0) scale(calc(1 + var(--progress, 0) * 0.15));"
-      ></div>
-      <div
-        class="absolute right-[10%] bottom-[10%] h-[360px] w-[360px] rounded-full bg-accent-soft/20 blur-[100px]"
-      ></div>
+      <span class="block">SANKET</span>
+      <span class="flex items-center gap-2">
+        <span>PATIL</span>
+        <span class="text-[11px] opacity-75">©</span>
+      </span>
+    </a>
+
+    <div data-appear="nav" class="pointer-events-auto flex items-center gap-2">
+      <a
+        href={withBase('/journey')}
+        class="hidden sm:inline-flex items-center rounded-full border border-white/15 bg-black/60 backdrop-blur-md px-4 py-2 text-xs font-medium text-white/90 hover:border-accent-soft hover:text-white transition-colors"
+      >
+        Journey
+      </a>
+      <a
+        href="#contact"
+        class="inline-flex items-center gap-2.5 rounded-full bg-white pl-2.5 pr-4 py-1.5 text-sm font-semibold text-black shadow-[0_14px_34px_-12px_rgba(0,0,0,0.6)] hover:bg-accent-tint transition-colors duration-300"
+      >
+        <span class="relative flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-accent-primary to-accent-ink text-[11px] font-bold text-white">
+          SP
+          <span class="status-dot-live absolute -right-0.5 -bottom-0.5 h-2.5 w-2.5 rounded-full border-2 border-white" aria-hidden="true"></span>
+        </span>
+        <span>Let’s Talk</span>
+      </a>
     </div>
+  </div>
 
-    <div class="mx-auto w-full max-w-7xl grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center">
-      <!-- Left flanking showcase column (x: -126 -> 0, perspective 1200px, delay 0.5s) -->
-      <div
-        data-appear="flank-left"
-        class="hidden lg:flex lg:col-span-3 flex-col gap-4"
-        data-parallax-col
-        data-parallax-speed="-0.35"
-      >
-        <a
-          href={withBase('/projects/nischay')}
-          class="group block overflow-hidden rounded-[24px] border border-borderSubtle shadow-[0_24px_60px_-28px_rgba(36,27,75,0.35)] aspect-[585/780]"
-        >
-          <img
-            src={withBase('images/projects/nischay.png')}
-            alt="Nischay — multilingual coding interview voice coach"
-            width="585"
-            height="780"
-            class="h-full w-full object-cover transition-transform duration-700 ease-fudali group-hover:scale-105"
-          />
-        </a>
-      </div>
-
-      <!-- Center hero headline (y: 30 -> 0, spring 1.0s) -->
-      <div
-        data-appear="hero-up"
-        class="lg:col-span-6 text-center flex flex-col items-center px-2"
-      >
-        <div class="inline-flex items-center gap-2 rounded-full border border-borderSubtle bg-white/90 px-4 py-1.5 text-xs font-medium text-accent-ink mb-7 shadow-sm">
-          <span class="status-dot-live inline-block h-2 w-2 rounded-full" aria-hidden="true"></span>
-          <span>{profile.role} at {profile.company} · Applied AI &amp; LLM Ops</span>
-        </div>
-
-        <h1 class="font-display text-5xl sm:text-6xl xl:text-[74px] font-bold leading-[0.98] tracking-[-0.04em] text-black">
-          AI systems for teams ready to
-          <span class="block mt-2 relative h-[1.12em] overflow-hidden text-accent-primary">
+  <!-- 50/50 split matching Fudali Studio reference screenshot -->
+  <div class="grid grid-cols-1 lg:grid-cols-12 min-h-screen">
+    <!-- Left Column: Display headline + Awards & Recognition + subtle links -->
+    <div class="lg:col-span-6 flex flex-col justify-between px-6 sm:px-10 lg:px-12 pt-28 pb-10 lg:pb-12">
+      <div data-appear="hero-up" class="my-auto py-8 lg:py-0">
+        <h1 class="font-display text-[44px] sm:text-6xl xl:text-[74px] font-light uppercase leading-[0.96] tracking-[-0.03em] text-white">
+          <span class="block">AI Systems For</span>
+          <span class="block">Teams Ready To</span>
+          <span class="block mt-1 relative h-[1.06em] overflow-hidden text-accent-primary font-normal">
             <span id="rotating-word" class="inline-block transition-all duration-500 ease-fudali">
               {profile.rotatingWords[0]}
             </span>
           </span>
         </h1>
+      </div>
 
-        <p class="mt-6 max-w-xl text-base sm:text-lg text-muted leading-relaxed">
-          {profile.bio}
-        </p>
+      <!-- Bottom-left Awards & Recognition lockup -->
+      <div data-appear="fade" class="pt-8 border-t border-white/10">
+        <p class="text-xs font-medium text-silver/80 mb-5">Awards &amp; Recognition</p>
 
-        <div class="mt-9 flex flex-wrap items-center justify-center gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+          {profile.recognitions.map((item, idx) => (
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="font-display text-xl font-medium text-white tabular-nums">
+                  {item.count}
+                </span>
+                <span class:list={['inline-flex h-5 items-center justify-center rounded px-1.5 text-[10px] font-bold tracking-wider', badgeColors[idx % badgeColors.length]]}>
+                  {item.badge}
+                </span>
+              </div>
+              <p class="mt-2 text-xs font-semibold text-white/95">{item.title}</p>
+              <p class="mt-0.5 text-[11px] text-muted">{item.subtitle}</p>
+            </div>
+          ))}
+        </div>
+
+        <div class="mt-8 flex flex-wrap items-center gap-3 text-sm">
           <a
-            href={withBase('/projects')}
-            class="inline-flex items-center gap-2 rounded-full bg-black px-6 py-3.5 text-sm font-medium text-white hover:bg-accent-primary transition-colors duration-300 shadow-[0_14px_34px_-14px_rgba(113,99,241,0.75)]"
+            href="#projects"
+            class="underline underline-offset-4 decoration-white/60 text-white hover:text-accent-soft hover:decoration-accent-soft transition-colors"
           >
-            <span>Explore Work</span>
-            <span aria-hidden="true">↓</span>
+            View Projects
           </a>
+          <span class="text-muted">or</span>
           <a
-            href={withBase('/journey')}
-            class="inline-flex items-center gap-2 rounded-full border border-borderSubtle bg-white px-6 py-3.5 text-sm font-medium text-black hover:border-accent-primary hover:text-accent-primary transition-colors duration-300"
+            href={withBase('/services')}
+            class="inline-flex items-center gap-1.5 underline underline-offset-4 decoration-white/60 text-white hover:text-accent-soft hover:decoration-accent-soft transition-colors"
           >
-            <span>View Journey</span>
-            <span aria-hidden="true">↗</span>
+            <span>Explore Services</span>
+            <span class="text-accent-soft" aria-hidden="true">↳</span>
           </a>
         </div>
       </div>
+    </div>
 
-      <!-- Right flanking showcase column (x: +126 -> 0, perspective 1200px, delay 0.6s) -->
-      <div
-        data-appear="flank-right"
-        class="hidden lg:flex lg:col-span-3 flex-col gap-4"
-        data-parallax-col
-        data-parallax-speed="0.35"
-      >
-        <a
-          href={withBase('/projects/aiden')}
-          class="group block overflow-hidden rounded-[24px] border border-borderSubtle shadow-[0_24px_60px_-28px_rgba(36,27,75,0.35)] aspect-[585/780]"
+    <!-- Right Column: 2-column vertical staggered parallax showcase gallery -->
+    <div class="lg:col-span-6 relative h-[68vh] sm:h-[78vh] lg:h-screen overflow-hidden px-4 sm:px-6 lg:pr-6 lg:pl-2">
+      <div class="grid grid-cols-2 gap-4 h-full">
+        <div
+          data-appear="flank-left"
+          data-parallax-col
+          data-parallax-speed="-0.45"
+          class="flex flex-col gap-4 -mt-12"
         >
-          <img
-            src={withBase('images/projects/aiden.png')}
-            alt="AIDEN — multi-agent orchestration with OpenTelemetry tracing"
-            width="585"
-            height="780"
-            class="h-full w-full object-cover transition-transform duration-700 ease-fudali group-hover:scale-105"
-          />
-        </a>
+          {leftCol.map((project) => (
+            <a
+              href={withBase(`/projects/${project.slug}`)}
+              class="group block overflow-hidden rounded-[18px] border border-white/10 bg-[#0b0916] aspect-[585/780] shrink-0"
+            >
+              <img
+                src={withBase(project.image)}
+                alt={project.title}
+                width="585"
+                height="780"
+                class="h-full w-full object-cover transition-transform duration-700 ease-fudali group-hover:scale-105"
+              />
+            </a>
+          ))}
+        </div>
+
+        <div
+          data-appear="flank-right"
+          data-parallax-col
+          data-parallax-speed="0.45"
+          class="flex flex-col gap-4 -mt-28"
+        >
+          {rightCol.map((project) => (
+            <a
+              href={withBase(`/projects/${project.slug}`)}
+              class="group block overflow-hidden rounded-[18px] border border-white/10 bg-[#0b0916] aspect-[585/780] shrink-0"
+            >
+              <img
+                src={withBase(project.image)}
+                alt={project.title}
+                width="585"
+                height="780"
+                class="h-full w-full object-cover transition-transform duration-700 ease-fudali group-hover:scale-105"
+              />
+            </a>
+          ))}
+        </div>
       </div>
+
+      <!-- Subtle bottom vignette to blend into scroll transition -->
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black to-transparent"
+      ></div>
     </div>
   </div>
 </section>
@@ -114,10 +172,10 @@ import { withBase } from '../lib/paths';
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (el && !reduced && words.length > 1) {
     let idx = 0;
-    setInterval(() => {
+    const timer = window.setInterval(() => {
       el.style.opacity = '0';
       el.style.transform = 'translateY(14px)';
-      setTimeout(() => {
+      window.setTimeout(() => {
         idx = (idx + 1) % words.length;
         el.textContent = words[idx];
         el.style.transform = 'translateY(-14px)';
@@ -125,7 +183,8 @@ import { withBase } from '../lib/paths';
           el.style.opacity = '1';
           el.style.transform = 'translateY(0)';
         });
-      }, 260);
+      }, 240);
     }, 2400);
+    window.addEventListener('beforeunload', () => window.clearInterval(timer), { once: true });
   }
 </script>
