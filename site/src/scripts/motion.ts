@@ -37,7 +37,8 @@ export function initFudaliMotion(): () => void {
   const lenis = prefersReduced
     ? null
     : new Lenis({
-        lerp: 0.09,
+        lerp: 0.16,
+        wheelMultiplier: 1.15,
         smoothWheel: true,
         syncTouch: false,
       });
@@ -147,7 +148,8 @@ export function initFudaliMotion(): () => void {
   if (lenis) {
     const raf = (time: number) => {
       lenis.raf(time);
-      updateScrollEffects(false);
+      // Keep hero & horizontal rails synced to every ProMotion frame during smooth glide
+      updateScrollEffects(true);
       rafId = requestAnimationFrame(raf);
     };
     rafId = requestAnimationFrame(raf);
