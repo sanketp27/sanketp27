@@ -1,12 +1,42 @@
 ---
 import profile from '../data/profile.json';
-import projects from '../data/projects.json';
-import type { Project } from '../lib/types';
 import { withBase } from '../lib/paths';
 
-const gallery = projects as Project[];
-const leftCol = [gallery[0], gallery[2], gallery[4]].filter(Boolean);
-const rightCol = [gallery[1], gallery[3], gallery[5] ?? gallery[0]].filter(Boolean);
+const leftCol = [
+  {
+    src: 'images/skills/nvidia.png',
+    alt: 'NVIDIA Certified Professional — Agentic AI',
+    href: '/journey',
+  },
+  {
+    src: 'images/skills/google-cloud.png',
+    alt: 'Google Cloud — Vertex AI, Cloud Run & Diamond League Skills',
+    href: '/journey',
+  },
+  {
+    src: 'images/skills/applied-ai-stack.png',
+    alt: 'Applied AI Stack — ADK, MCP, LangGraph, RAG, Python, TypeScript',
+    href: '/journey',
+  },
+];
+
+const rightCol = [
+  {
+    src: 'images/skills/microsoft-azure.png',
+    alt: 'Microsoft Azure — AI-103, AI-900, DP-900 & 121 MS Learn Badges',
+    href: '/journey',
+  },
+  {
+    src: 'images/skills/oracle-oci.png',
+    alt: 'Oracle Cloud — OCI 2025 GenAI & AI Vector Search Professional',
+    href: '/journey',
+  },
+  {
+    src: 'images/skills/llm-ops.png',
+    alt: 'AI / LLM Ops — OpenTelemetry, Prometheus, Evals & Guardrails',
+    href: '/journey',
+  },
+];
 
 const badgeColors = [
   'bg-accent-primary text-white',
@@ -119,14 +149,14 @@ const badgeColors = [
           data-parallax-speed="-0.45"
           class="flex flex-col gap-4 -mt-12"
         >
-          {leftCol.map((project) => (
+          {leftCol.map((card) => (
             <a
-              href={withBase(`/projects/${project.slug}`)}
+              href={withBase(card.href)}
               class="group block overflow-hidden rounded-[18px] border border-white/10 bg-[#0b0916] aspect-[585/780] shrink-0"
             >
               <img
-                src={withBase(project.image)}
-                alt={project.title}
+                src={withBase(card.src)}
+                alt={card.alt}
                 width="585"
                 height="780"
                 class="h-full w-full object-cover transition-transform duration-700 ease-fudali group-hover:scale-105"
@@ -141,14 +171,14 @@ const badgeColors = [
           data-parallax-speed="0.45"
           class="flex flex-col gap-4 -mt-28"
         >
-          {rightCol.map((project) => (
+          {rightCol.map((card) => (
             <a
-              href={withBase(`/projects/${project.slug}`)}
+              href={withBase(card.href)}
               class="group block overflow-hidden rounded-[18px] border border-white/10 bg-[#0b0916] aspect-[585/780] shrink-0"
             >
               <img
-                src={withBase(project.image)}
-                alt={project.title}
+                src={withBase(card.src)}
+                alt={card.alt}
                 width="585"
                 height="780"
                 class="h-full w-full object-cover transition-transform duration-700 ease-fudali group-hover:scale-105"
