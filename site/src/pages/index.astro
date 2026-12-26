@@ -1,8 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
+import SprintBand from '../components/SprintBand.astro';
+import HorizontalProjects from '../components/HorizontalProjects.astro';
 import MetricsStrip from '../components/MetricsStrip.astro';
-import ProjectCard from '../components/ProjectCard.astro';
 import ProcessBand from '../components/ProcessBand.astro';
 import FaqAccordion from '../components/FaqAccordion.astro';
 import profile from '../data/profile.json';
@@ -11,47 +12,28 @@ import journey from '../data/journey.json';
 import type { Project, JourneyEntry } from '../lib/types';
 import { withBase } from '../lib/paths';
 
-const featuredProjects = (projects as Project[]).filter((p) => p.featured).slice(0, 4);
+const allProjects = projects as Project[];
 const certCount = (journey as JourneyEntry[]).filter((j) => j.kind === 'certification').length;
 
 const stats = [
-  { value: `${projects.length}`, label: 'Projects & upcoming deliveries' },
+  { value: `${allProjects.length}`, label: 'Projects & upcoming deliveries' },
   { value: `${certCount}+`, label: 'Verified cloud & AI certifications' },
-  { value: '121', label: 'Microsoft Learn badges' },
+  { value: `${profile.badgeCounts.msLearn}`, label: 'Microsoft Learn badges' },
   { value: '2025', label: 'L&T SuFin Newcomer of the Year' },
-];
-
-const marqueeItems = [
-  'Applied AI',
-  'ADK & MCP',
-  'Vertex AI',
-  'LangGraph',
-  'OpenTelemetry',
-  'Prometheus',
-  'RAG & Vector Search',
-  'Python & TypeScript',
-  'FastAPI',
-  'Cloud Run',
 ];
 ---
 
-<BaseLayout title={`${profile.name} — AI Engineer Portfolio`} activePath="/">
+<BaseLayout title={`${profile.name} — AI Engineer Portfolio`} activePath="/" hideNav={true}>
   <Hero />
 
-  <!-- Continuous marquee strip -->
-  <div class="border-y border-borderSubtle bg-white py-4 overflow-hidden">
-    <div class="marquee-track flex items-center gap-8 text-sm font-medium text-muted">
-      {[...marqueeItems, ...marqueeItems].map((item) => (
-        <span class="inline-flex items-center gap-8 whitespace-nowrap">
-          <span>{item}</span>
-          <span class="h-1.5 w-1.5 rounded-full bg-accent-primary" aria-hidden="true"></span>
-        </span>
-      ))}
-    </div>
-  </div>
+  <SprintBand />
+
+  <HorizontalProjects projects={allProjects} />
+
+  <ProcessBand />
 
   <!-- Metrics strip -->
-  <section class="mx-auto max-w-6xl px-6 md:px-10 mt-20">
+  <section class="mx-auto max-w-6xl px-6 md:px-10 mt-24">
     <MetricsStrip stats={stats} />
   </section>
 
@@ -96,34 +78,6 @@ const marqueeItems = [
       ))}
     </div>
   </section>
-
-  <!-- Selected Work -->
-  <section id="projects" class="mx-auto max-w-6xl px-6 md:px-10 mt-28">
-    <div data-reveal class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-      <div>
-        <p class="text-xs font-semibold uppercase tracking-[0.14em] text-accent-primary">
-          Selected Work
-        </p>
-        <h2 class="mt-2 font-display text-4xl sm:text-5xl font-bold leading-[1.05]">
-          Featured projects
-        </h2>
-      </div>
-      <a
-        href={withBase('/projects')}
-        class="inline-flex items-center gap-2 rounded-full border border-borderSubtle px-5 py-2.5 text-sm font-medium text-black hover:border-accent-primary hover:text-accent-primary transition-colors self-start sm:self-auto"
-      >
-        View all projects ↗
-      </a>
-    </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-      {featuredProjects.map((project, i) => (
-        <ProjectCard project={project} index={i} />
-      ))}
-    </div>
-  </section>
-
-  <ProcessBand />
 
   <!-- Recognition & Journey teaser -->
   <section class="mx-auto max-w-6xl px-6 md:px-10 mt-24">
