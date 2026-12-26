@@ -66,21 +66,9 @@ const col3: Tile[] = [
 ];
 
 const columns = [
-  {
-    items: col1,
-    transform: 'translate3d(0, calc(var(--progress, 0) * -44%), 0)',
-    offset: '',
-  },
-  {
-    items: col2,
-    transform: 'translate3d(0, calc(-34% + var(--progress, 0) * 34%), 0)',
-    offset: '',
-  },
-  {
-    items: col3,
-    transform: 'translate3d(0, calc(var(--progress, 0) * -38%), 0)',
-    offset: '',
-  },
+  { items: col1, startPct: 0, endPct: -46 },
+  { items: col2, startPct: -36, endPct: 0 },
+  { items: col3, startPct: -8, endPct: -44 },
 ];
 
 const recIcons: Record<string, { icon?: SimpleIcon; color: string; label: string }> = {
@@ -93,9 +81,9 @@ const recIcons: Record<string, { icon?: SimpleIcon; color: string; label: string
 <section
   id="top"
   data-scroll-track
-  class="relative bg-black text-white lg:min-h-[165vh]"
+  class="relative bg-black text-white min-h-[175vh]"
 >
-  <div class="lg:sticky lg:top-0 lg:h-screen overflow-hidden">
+  <div class="sticky top-0 h-screen overflow-hidden">
   <!-- Top corner bar: stacked wordmark (left) + white Let's Talk pill (right) -->
   <div class="pointer-events-none fixed top-0 left-0 right-0 z-40 flex items-start justify-between px-6 sm:px-10 pt-5">
     <a
@@ -202,12 +190,15 @@ const recIcons: Record<string, { icon?: SimpleIcon; color: string; label: string
     <div class="wall-viewport lg:col-span-6 relative h-[64vh] sm:h-[74vh] lg:h-screen overflow-hidden px-4 sm:px-6 lg:pr-8 lg:pl-4">
       <div class="grid grid-cols-3 gap-3 sm:gap-4 h-full">
         {columns.map((col) => (
-          <div class:list={['overflow-hidden h-full', col.offset]}>
+          <div class="overflow-hidden h-full">
             <div
+              data-hero-col
+              data-start-pct={col.startPct}
+              data-end-pct={col.endPct}
               class="hero-scroll-col flex flex-col will-change-transform"
-              style={`transform: ${col.transform};`}
+              style={`transform: translate3d(0, ${col.startPct}%, 0);`}
             >
-              {[...col.items, ...col.items.slice(0, 2)].map((t) => (
+              {[...col.items, ...col.items.slice(0, 3)].map((t) => (
                 <a
                   href={withBase('/journey')}
                   class="group mb-3 sm:mb-4 flex aspect-square flex-col items-center justify-center rounded-[20px] border border-white/12 p-3 sm:p-4 text-center transition-all duration-300 hover:border-white/35 hover:scale-[1.03] shrink-0"

@@ -26,7 +26,7 @@ export function initFudaliMotion(): () => void {
         }
       });
     },
-    { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+    { threshold: 0.1, rootMargin: '0px 0px -30px 0px' }
   );
   revealEls.forEach((el) => observer.observe(el));
 
@@ -37,6 +37,7 @@ export function initFudaliMotion(): () => void {
   });
 
   const tracks = Array.from(document.querySelectorAll<HTMLElement>('[data-scroll-track]'));
+  const heroScrollCols = Array.from(document.querySelectorAll<HTMLElement>('[data-hero-col]'));
   const parallaxCols = Array.from(document.querySelectorAll<HTMLElement>('[data-parallax-col]'));
   const horizontalTracks = Array.from(
     document.querySelectorAll<HTMLElement>('[data-horizontal-track]')
@@ -49,12 +50,17 @@ export function initFudaliMotion(): () => void {
       if (!rail || !viewport) return;
       const overflow = Math.max(0, rail.scrollWidth - viewport.clientWidth + 48);
       track.dataset.maxShift = String(overflow);
-      // Scale track height so vertical scroll feels smooth and proportional
       track.style.minHeight = overflow > 0 ? `${Math.round(window.innerHeight + overflow)}px` : '';
     });
   };
 
-  const updateScrollEffects = () => {
+  let lastY = -1;
+
+  const updateScrollEffects = (force = false) => {
+    const currentY = window.scrollY;
+    if (!force && Math.abs(currentY - lastY) < 0.1) return;
+    lastY = currentY;
+
     const vh = window.innerHeight || 1;
 
     tracks.forEach((track) => {
@@ -62,6 +68,15 @@ export function initFudaliMotion(): () => void {
       const total = Math.max(1, rect.height - vh);
       const raw = Math.min(1, Math.max(0, -rect.top / total));
       track.style.setProperty('--progress', raw.toFixed(4));
+
+      // Directly transform hero columns in JS so every browser repaints reliably
+      heroScrollCols.forEach((col) => {
+        if (!track.contains(col)) return;
+        const startPct = Number(col.dataset.startPct ?? '0');
+        const endPct = Number(col.dataset.endPct ?? '-40');
+        const pct = startPct + (endPct - startPct) * raw;
+        col.style.transform = `translate3d(0, ${pct.toFixed(2)}%, 0)`;
+      });
     });
 
     parallaxCols.forEach((col) => {
@@ -85,12 +100,16 @@ export function initFudaliMotion(): () => void {
     });
   };
 
-  // Drive scroll math only on actual Lenis scroll events + resize (no idle layout thrash)
-  lenis.on('scroll', updateScrollEffects);
-  window.addEventListener('resize', () => {
+  // Wire BOTH Lenis scroll AND native window scroll + resize for 100% reliability
+  const onScroll = () => updateScrollEffects(true);
+  const onResize = () => {
     updateHorizontalMeasurements();
-    updateScrollEffects();
-  });
+    updateScrollEffects(true);
+  };
+
+  lenis.on('scroll', onScroll);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onResize, { passive: true });
 
   // Smooth anchor scrolling for in-page #contact / #projects links
   document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((anchor) => {
@@ -106,17 +125,20 @@ export function initFudaliMotion(): () => void {
   });
 
   updateHorizontalMeasurements();
-  updateScrollEffects();
+  updateScrollEffects(true);
 
   let rafId = 0;
   const raf = (time: number) => {
     lenis.raf(time);
+    updateScrollEffects(false);
     rafId = requestAnimationFrame(raf);
   };
   rafId = requestAnimationFrame(raf);
 
   return () => {
     cancelAnimationFrame(rafId);
+    window.removeEventListener('scroll', onScroll);
+    window.removeEventListener('resize', onResize);
     observer.disconnect();
     lenis.destroy();
   };
