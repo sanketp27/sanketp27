@@ -1,0 +1,154 @@
+[
+  {
+    "id": "job-lt-sufin",
+    "kind": "job",
+    "title": "AI Engineer",
+    "organization": "L&T (L&T SuFin)",
+    "dateLabel": "Current · Award May 2025",
+    "sortDate": "2025-05",
+    "location": "India",
+    "summary": "Building Applied AI, AI Engineering, and AI / LLM Ops systems around language models, retrieval, agents, evaluation, and observability.",
+    "highlights": [
+      "Recipient of Newcomer of the Year at L&T SuFin (May 2025) for outstanding contribution and engineering performance.",
+      "Focus across language models, RAG pipelines, agent workflows, deployment, and reliable data pipelines."
+    ],
+    "relatedProjectSlugs": ["aiden", "data-quality-monitor"]
+  },
+  {
+    "id": "hack-agentic-ai-day",
+    "kind": "hackathon",
+    "title": "Agentic AI Day",
+    "organization": "Hack2skill",
+    "dateLabel": "Jul 2025",
+    "sortDate": "2025-07",
+    "summary": "Participated in Hack2skill's Agentic AI Day focused on designing practical autonomous agent workflows.",
+    "credentialId": "2025H2S06AID-F00690",
+    "highlights": [
+      "Explored multi-agent orchestration, tool calling, and grounded AI system design under hackathon timelines."
+    ],
+    "relatedProjectSlugs": ["aiden"]
+  },
+  {
+    "id": "cert-nvidia-agentic",
+    "kind": "certification",
+    "group": "NVIDIA",
+    "title": "NVIDIA Certified Professional – Agentic AI",
+    "organization": "NVIDIA",
+    "dateLabel": "Verified Credential",
+    "sortDate": "2025-09",
+    "summary": "Professional-level certification covering production agentic AI architectures, tool integration, and orchestration.",
+    "verifyUrl": "https://www.credly.com/badges/7f79a338-f030-4eb1-8078-7f8bf64e9561/public_url",
+    "highlights": ["Issued via Credly"]
+  },
+  {
+    "id": "cert-ms-ai103",
+    "kind": "certification",
+    "group": "Microsoft",
+    "title": "Azure AI Apps & Agents Developer Associate (AI-103)",
+    "organization": "Microsoft",
+    "dateLabel": "Verified Credential",
+    "sortDate": "2025-08",
+    "summary": "Developing production AI applications and agent workflows on Microsoft Azure.",
+    "verifyUrl": "https://learn.microsoft.com/api/credentials/share/en-in/sanketp27/9EB1BE018493B6BD?sharingId=A48F8501E6BCEC39",
+    "highlights": ["121 Badges and 35 Trophies on Microsoft Learn"]
+  },
+  {
+    "id": "cert-oracle-genai",
+    "kind": "certification",
+    "group": "Oracle",
+    "title": "OCI 2025 Certified Generative AI Professional",
+    "organization": "Oracle Cloud Infrastructure",
+    "dateLabel": "2025",
+    "sortDate": "2025-06",
+    "summary": "Building and deploying generative AI and LLM solutions on Oracle Cloud Infrastructure.",
+    "verifyUrl": "https://www.linkedin.com/in/sanket-p27/",
+    "highlights": ["Oracle Cloud Infrastructure 2025 track"]
+  },
+  {
+    "id": "cert-oracle-vector",
+    "kind": "certification",
+    "group": "Oracle",
+    "title": "Oracle AI Vector Search Professional",
+    "organization": "Oracle",
+    "dateLabel": "Verified Credential",
+    "sortDate": "2025-04",
+    "summary": "Designing embedding pipelines and semantic vector search workflows with Oracle AI Vector Search.",
+    "verifyUrl": "https://www.linkedin.com/in/sanket-p27/",
+    "highlights": ["Semantic search and RAG foundations"]
+  },
+  {
+    "id": "cert-ms-ai900",
+    "kind": "certification",
+    "group": "Microsoft",
+    "title": "Azure AI Fundamentals (AI-900)",
+    "organization": "Microsoft",
+    "dateLabel": "Verified Credential",
+    "sortDate": "2024-11",
+    "summary": "Core concepts of machine learning, computer vision, NLP, and generative AI workloads on Azure.",
+    "verifyUrl": "https://learn.microsoft.com/api/credentials/share/en-us/SanketPatil-9547/59FA92B832A6C33A?sharingId",
+    "highlights": ["Microsoft Certified Fundamentals"]
+  },
+  {
+    "id": "cert-ms-dp900",
+    "kind": "certification",
+    "group": "Microsoft",
+    "title": "Azure Data Fundamentals (DP-900)",
+    "organization": "Microsoft",
+    "dateLabel": "Verified Credential",
+    "sortDate": "2024-10",
+    "summary": "Core data concepts across relational, non-relational, and analytics workloads on Azure.",
+    "verifyUrl": "https://learn.microsoft.com/api/credentials/share/en-us/SanketPatil-9547/6176A037DD071C5C?sharingId",
+    "highlights": ["Microsoft Certified Fundamentals"]
+  },
+  {
+    "id": "cert-google-skills",
+    "kind": "certification",
+    "group": "Google Cloud",
+    "title": "Google Skills & Developer Profile (Diamond League)",
+    "organization": "Google Cloud",
+    "dateLabel": "Ongoing",
+    "sortDate": "2025-03",
+    "summary": "23 Skill Badges in Diamond League, 23 Developer Badges, Google Cloud Innovator, Gemini Agent Ready, and NVIDIA NIM on GKE.",
+    "verifyUrl": "https://www.skills.google/public_profiles/ee45022d-5ea3-4498-8486-f811f41f8346",
+    "highlights": [
+      "GCP Career Readiness Associate Cloud Engineer Track",
+      "Coursera: Google Cloud Big Data & ML Fundamentals"
+    ]
+  },
+  {
+    "id": "cert-aws-academy",
+    "kind": "certification",
+    "group": "AWS / Data",
+    "title": "AWS Academy ML & Cloud Foundations",
+    "organization": "AWS Academy",
+    "dateLabel": "Verified Credential",
+    "sortDate": "2024-06",
+    "summary": "Cloud infrastructure and machine learning foundations across AWS services.",
+    "verifyUrl": "https://www.credly.com/badges/593ae746-3488-4fb3-b528-da60a466cdac/linked_in_profile",
+    "highlights": ["Issued via Credly"]
+  },
+  {
+    "id": "cert-mongodb",
+    "kind": "certification",
+    "group": "AWS / Data",
+    "title": "MongoDB Atlas Search & Python",
+    "organization": "MongoDB University",
+    "dateLabel": "Verified Credential",
+    "sortDate": "2024-05",
+    "summary": "Building search-backed applications and Python integrations with MongoDB Atlas.",
+    "verifyUrl": "https://learn.mongodb.com/c/_qRmqq--ShSWdItI4kMOFw",
+    "highlights": ["Atlas Search & Python driver workflows"]
+  },
+  {
+    "id": "cert-alteryx",
+    "kind": "certification",
+    "group": "AWS / Data",
+    "title": "Alteryx Designer Core",
+    "organization": "Alteryx",
+    "dateLabel": "Verified Credential",
+    "sortDate": "2024-04",
+    "summary": "Core data preparation, blending, and repeatable analytics workflows.",
+    "verifyUrl": "https://www.credly.com/badges/cd255097-a51a-4afd-8b15-d52157f5c0b6/linked_in_profile",
+    "highlights": ["Issued via Credly"]
+  }
+]

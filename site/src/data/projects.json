@@ -1,0 +1,151 @@
+[
+  {
+    "slug": "nischay",
+    "title": "Nischay",
+    "subtitle": "Multilingual coding interview voice coach",
+    "summary": "Explain coding solutions in your own language, clarify reasoning, and practise interview-English delivery with spoken AI feedback.",
+    "category": "personal",
+    "status": "live",
+    "featured": true,
+    "year": "2025",
+    "role": "AI Engineer & Collaborator",
+    "image": "images/projects/nischay.png",
+    "wideImage": "images/projects/hero-featured-wide.png",
+    "stack": ["Gemini", "Sarvam", "Voice AI", "Multilingual NLP"],
+    "metric": { "value": "Voice", "label": "Multilingual coaching loop" },
+    "repoUrl": "https://github.com/vyavahareyash/nischay",
+    "problem": "Strong problem solvers often struggle to articulate technical reasoning clearly in English during timed coding interviews.",
+    "approach": "Built a spoken feedback workflow combining Gemini reasoning with Sarvam multilingual speech capabilities so learners can explain ideas naturally and refine interview-English delivery.",
+    "outcomes": [
+      "Supports explaining technical solutions in a learner's preferred language before refining English phrasing.",
+      "Delivers conversational, spoken feedback focused on clarity and structured reasoning."
+    ]
+  },
+  {
+    "slug": "aiden",
+    "title": "AIDEN",
+    "subtitle": "Multi-agent coordination with full observability",
+    "summary": "Coordinate tasks, calendars, notes, and files using specialized agents—streaming tool calls and tracing every handoff end to end.",
+    "category": "personal",
+    "status": "live",
+    "featured": true,
+    "year": "2025",
+    "role": "Creator & AI Engineer",
+    "image": "images/projects/aiden.png",
+    "wideImage": "images/projects/hero-featured-wide.png",
+    "stack": ["ADK", "Vertex AI", "MCP", "Cloud Run", "OpenTelemetry", "Prometheus"],
+    "metric": { "value": "100%", "label": "Traced agent handoffs" },
+    "repoUrl": "https://github.com/sanketp27/AIDEN",
+    "problem": "Multi-agent assistants frequently fail silently because tool calls and inter-agent handoffs lack streaming visibility and telemetry.",
+    "approach": "Architected an ADK + MCP agent network deployed on Vertex AI and Cloud Run with structured OpenTelemetry traces and Prometheus metrics.",
+    "outcomes": [
+      "Streams live tool calls across task, calendar, note, and file agents.",
+      "Instruments every handoff with OpenTelemetry traces and Prometheus monitoring."
+    ]
+  },
+  {
+    "slug": "fillwise",
+    "title": "Fillwise",
+    "subtitle": "Document-grounded job application assistant",
+    "summary": "Draft job application answers grounded in your own resume and documents—retrieve, draft, and review with semantic caching and local IndexedDB storage.",
+    "category": "personal",
+    "status": "private",
+    "featured": true,
+    "year": "2025",
+    "role": "Creator & Engineer",
+    "image": "images/projects/fillwise.png",
+    "wideImage": "images/projects/hero-featured-wide.png",
+    "stack": ["TypeScript", "IndexedDB", "Semantic Caching", "RAG"],
+    "metric": { "value": "Local", "label": "IndexedDB privacy-first store" },
+    "problem": "Generic AI form fillers hallucinate experience and repeatedly recompute similar answers across job applications.",
+    "approach": "Designed a retrieve-draft-review workflow grounded strictly in user documents with semantic caching and local-first IndexedDB persistence.",
+    "outcomes": [
+      "Keeps personal documents local inside browser IndexedDB storage.",
+      "Cuts redundant generation using semantic caching during repeated application prompts."
+    ]
+  },
+  {
+    "slug": "data-quality-monitor",
+    "title": "Data Quality Monitor",
+    "subtitle": "Multi-agent data quality pipeline",
+    "summary": "An automated multi-agent pipeline built with LangGraph and Claude to inspect, diagnose, and surface data quality issues reliably.",
+    "category": "personal",
+    "status": "live",
+    "featured": true,
+    "year": "2025",
+    "role": "Creator & Engineer",
+    "image": "images/projects/data-quality-monitor.png",
+    "wideImage": "images/projects/hero-featured-wide.png",
+    "stack": ["LangGraph", "Claude", "Python", "Data Pipelines"],
+    "metric": { "value": "Multi", "label": "Agentic QA workflow" },
+    "repoUrl": "https://github.com/sanketp27/data_quality_monitor",
+    "problem": "Static rule checks miss subtle schema drift and contextual anomalies across evolving data pipelines.",
+    "approach": "Orchestrated specialized LangGraph agents backed by Claude to profile datasets, explain anomalies, and organize remediation summaries.",
+    "outcomes": [
+      "Modular graph workflow separating validation checks from diagnostic reasoning.",
+      "Clear human-readable reports for faster pipeline triage."
+    ]
+  },
+  {
+    "slug": "cbir",
+    "title": "Content-Based Image Retrieval",
+    "subtitle": "Visual search, super-resolution & quality assessment",
+    "summary": "Explore computer vision workflows spanning similarity-based image search, super-resolution enhancement, and automated image quality assessment.",
+    "category": "personal",
+    "status": "live",
+    "featured": true,
+    "year": "2024",
+    "role": "Creator & ML Engineer",
+    "image": "images/projects/cbir.png",
+    "wideImage": "images/projects/hero-featured-wide.png",
+    "stack": ["Computer Vision", "Python", "Image Retrieval", "Super-Resolution"],
+    "metric": { "value": "CV", "label": "Search & quality suite" },
+    "repoUrl": "https://github.com/sanketp27/CONTENT_BASED_IMAGE_RETRIEVAL",
+    "problem": "Keyword tags alone fail to locate visually similar assets or evaluate image fidelity across large collections.",
+    "approach": "Combined visual feature extraction for content-based retrieval with super-resolution and objective image quality assessment.",
+    "outcomes": [
+      "Supports visual similarity lookup across image collections.",
+      "Pairs retrieval with super-resolution and quality evaluation utilities."
+    ]
+  },
+  {
+    "slug": "tarmic-pharma",
+    "title": "tarmic-pharma",
+    "subtitle": "Professional delivery project",
+    "summary": "Details coming soon. Case study notes, architecture overview, and delivery outcomes will be published once finalized.",
+    "category": "professional",
+    "status": "coming-soon",
+    "featured": false,
+    "year": "2026",
+    "role": "Delivery Engineer",
+    "image": "images/projects/tarmic-pharma.png",
+    "wideImage": "images/projects/hero-featured-wide.png",
+    "stack": ["Details Coming Soon"],
+    "metric": { "value": "Soon", "label": "Professional delivery" },
+    "problem": "Case study write-up is pending final project information.",
+    "approach": "Architecture details, implementation decisions, and delivery scope will be added in a future update.",
+    "outcomes": [
+      "Placeholder entry ready for full professional case study details."
+    ]
+  },
+  {
+    "slug": "medlog",
+    "title": "medlog",
+    "subtitle": "Professional delivery project",
+    "summary": "Details coming soon. Case study notes, architecture overview, and delivery outcomes will be published once finalized.",
+    "category": "professional",
+    "status": "coming-soon",
+    "featured": false,
+    "year": "2026",
+    "role": "Delivery Engineer",
+    "image": "images/projects/medlog.png",
+    "wideImage": "images/projects/hero-featured-wide.png",
+    "stack": ["Details Coming Soon"],
+    "metric": { "value": "Soon", "label": "Professional delivery" },
+    "problem": "Case study write-up is pending final project information.",
+    "approach": "Architecture details, implementation decisions, and delivery scope will be added in a future update.",
+    "outcomes": [
+      "Placeholder entry ready for full professional case study details."
+    ]
+  }
+]

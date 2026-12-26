@@ -1,0 +1,81 @@
+{
+  "name": "Sanket Patil",
+  "firstName": "Sanket",
+  "brandMark": "sanket.",
+  "role": "AI Engineer",
+  "company": "L&T",
+  "location": "India",
+  "timezone": "Asia/Kolkata",
+  "timezoneLabel": "GMT+5:30",
+  "availabilityText": "Open to AI Engineering discussions",
+  "email": "contact@sanketp27.dev",
+  "githubUrl": "https://github.com/sanketp27",
+  "linkedinUrl": "https://www.linkedin.com/in/sanket-p27/",
+  "msLearnUrl": "https://learn.microsoft.com/en-us/users/sanketp27/",
+  "googleSkillsUrl": "https://www.skills.google/public_profiles/ee45022d-5ea3-4498-8486-f811f41f8346",
+  "googleDevUrl": "https://g.dev/sanketp",
+  "rotatingWords": ["build", "evaluate", "deploy", "scale"],
+  "bio": "AI Engineer at L&T focused on Applied AI, AI Engineering, and AI / LLM Ops. I build production systems around language models, retrieval, and agents—with deep emphasis on evaluation, deployment, observability, and reliable data pipelines.",
+  "pillars": [
+    {
+      "title": "Applied AI",
+      "description": "Grounding language models in real documents, multilingual voice workflows, and domain retrieval that solve everyday problems.",
+      "tags": ["LLMs", "RAG", "Multilingual Voice", "Semantic Search"]
+    },
+    {
+      "title": "AI Engineering",
+      "description": "Designing modular agentic systems, tool-calling pipelines, and fast API backends built for predictable handoffs.",
+      "tags": ["Python", "TypeScript", "FastAPI", "ADK", "MCP", "LangGraph"]
+    },
+    {
+      "title": "AI / LLM Ops",
+      "description": "Shipping with automated evaluation, guardrails, distributed tracing, and cloud-native observability from day one.",
+      "tags": ["Vertex AI", "Cloud Run", "OpenTelemetry", "Prometheus"]
+    },
+    {
+      "title": "Data & Vision",
+      "description": "Automated data quality monitoring and computer vision pipelines spanning image retrieval, super-resolution, and quality scoring.",
+      "tags": ["Data Pipelines", "Vector Search", "CBIR", "Quality Checks"]
+    }
+  ],
+  "processSteps": [
+    {
+      "index": "01",
+      "title": "Discover & Frame",
+      "description": "Clarify the real user workflow, data readiness, failure modes, and measurable evaluation criteria before writing prompts or model code."
+    },
+    {
+      "index": "02",
+      "title": "Build & Ground",
+      "description": "Architect retrieval, tool calling, and agent handoffs with clean typed interfaces, local caching, and reproducible pipelines."
+    },
+    {
+      "index": "03",
+      "title": "Evaluate & Guard",
+      "description": "Benchmark output quality, latency, and grounding behavior with automated checks and resilient fallback paths."
+    },
+    {
+      "index": "04",
+      "title": "Deploy & Observe",
+      "description": "Containerize and ship to cloud infrastructure with OpenTelemetry traces, Prometheus metrics, and clear operational dashboards."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What kinds of AI systems do you focus on?",
+      "answer": "Applied AI applications, multi-agent orchestration (ADK, LangGraph, MCP), retrieval-augmented generation, multilingual voice interfaces, and the evaluation/observability tooling needed to run them reliably."
+    },
+    {
+      "question": "Are tarmic-pharma and medlog live case studies yet?",
+      "answer": "They are currently listed as professional delivery placeholders. Full architecture write-ups, metrics, and permitted visuals will be added in the next content update."
+    },
+    {
+      "question": "Can I book a consultation or project discussion?",
+      "answer": "Consultation offerings (Project Consultation, AI Consultation, and AI Adoption Consultation) are pre-configured in Phase 2. Calendar booking links will go live soon—until then, feel free to copy the email address below or connect on LinkedIn."
+    },
+    {
+      "question": "Where can I see your verified certifications and awards?",
+      "answer": "Head over to the dedicated Professional Journey page (/journey) for a filterable timeline of roles, hackathons, and verified credentials from Microsoft, NVIDIA, Oracle, Google Cloud, AWS, MongoDB, and Alteryx."
+    }
+  ]
+}
