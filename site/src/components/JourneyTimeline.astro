@@ -27,160 +27,178 @@ const nodeStyle = (kind: JourneyEntry['kind']) => {
 };
 ---
 
-<section
-  data-horizontal-track
-  data-wave-track
-  data-scroll-speed="2.2"
-  class="relative bg-white text-black py-10 md:py-0"
->
-  <div class="md:sticky md:top-0 md:h-screen flex flex-col justify-center overflow-hidden pt-16 pb-6">
-    <!-- Top progress indicator -->
-    <div class="mx-auto w-full max-w-6xl px-6 md:px-10 mb-6 flex items-center justify-between gap-4">
-      <p class="text-xs font-semibold uppercase tracking-[0.14em] text-accent-primary">
-        Scroll to ride the timeline →
-      </p>
-      <div class="w-40 h-1.5 rounded-full bg-borderSubtle/70 overflow-hidden">
+<section data-wave-section class="relative bg-white text-black py-12">
+  <!-- Header + arrow controls + progress bar -->
+  <div class="mx-auto w-full max-w-6xl px-6 md:px-10 mb-4 flex flex-wrap items-center justify-between gap-4">
+    <p class="text-xs font-semibold uppercase tracking-[0.14em] text-accent-primary">
+      Swipe or use arrows to explore milestones
+    </p>
+
+    <div class="flex items-center gap-3">
+      <div class="hidden sm:block w-36 h-1.5 rounded-full bg-borderSubtle/70 overflow-hidden">
         <div
-          class="h-full w-full origin-left bg-gradient-to-r from-accent-primary via-accent-soft to-status-mint"
-          style="transform: scaleX(var(--h-progress, 0.06));"
+          data-wave-bar
+          class="h-full w-full origin-left bg-gradient-to-r from-accent-primary via-accent-soft to-status-mint transition-transform duration-150"
+          style="transform: scaleX(0.08);"
         ></div>
       </div>
-    </div>
 
-    <!-- Horizontal scroll viewport (vertical scrub + two-finger Mac trackpad swipe) -->
-    <div
-      data-horizontal-viewport
-      class="w-full overflow-x-auto px-6 md:px-10 py-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-    >
-      <div
-        data-horizontal-rail
-        data-wave-rail
-        class="relative flex items-center gap-6 sm:gap-8 w-max min-h-[560px] pr-16 will-change-transform"
+      <button
+        type="button"
+        data-wave-prev
+        aria-label="Scroll journey left"
+        class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-borderSubtle bg-white text-black hover:border-accent-primary hover:text-accent-primary transition-colors"
       >
-        <!-- Horizontal winding S-curve wave SVG -->
-        <svg
-          data-wave-svg
-          aria-hidden="true"
-          class="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 w-full h-[140px] overflow-visible"
-        >
-          <defs>
-            <linearGradient id="wave-gradient" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stop-color="#7163f1" />
-              <stop offset="50%" stop-color="#9188ec" />
-              <stop offset="100%" stop-color="#72e3a1" />
-            </linearGradient>
-          </defs>
-          <path
-            data-wave-base
-            fill="none"
-            stroke="#e2e4f0"
-            stroke-width="3.5"
-            stroke-linecap="round"
-            stroke-dasharray="8 8"
-          />
-          <path
-            data-wave-progress
-            fill="none"
-            stroke="url(#wave-gradient)"
-            stroke-width="4"
-            stroke-linecap="round"
-          />
-        </svg>
+        ←
+      </button>
+      <button
+        type="button"
+        data-wave-next
+        aria-label="Scroll journey right"
+        class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-borderSubtle bg-white text-black hover:border-accent-primary hover:text-accent-primary transition-colors"
+      >
+        →
+      </button>
+    </div>
+  </div>
 
-        {entries.map((entry, idx) => {
-          const isAbove = idx % 2 === 0;
-          const num = String(idx + 1).padStart(2, '0');
-          return (
-            <div
-              data-journey-entry
-              data-kind={entry.kind}
-              data-wave-item
-              data-above={isAbove ? 'true' : 'false'}
-              class="relative w-[270px] sm:w-[290px] shrink-0 flex flex-col items-center justify-center"
-              style="height: 540px;"
+  <!-- Pure native horizontal scroll container (zero sticky vertical trap!) -->
+  <div
+    data-wave-viewport
+    class="w-full overflow-x-auto px-6 md:px-10 py-6 cursor-grab active:cursor-grabbing scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+  >
+    <div
+      data-wave-rail
+      class="relative flex items-center gap-6 sm:gap-8 w-max min-h-[540px] pr-16 select-none"
+    >
+      <!-- Horizontal winding S-curve wave SVG -->
+      <svg
+        data-wave-svg
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 w-full h-[140px] overflow-visible"
+      >
+        <defs>
+          <linearGradient id="wave-gradient" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#7163f1" />
+            <stop offset="50%" stop-color="#9188ec" />
+            <stop offset="100%" stop-color="#72e3a1" />
+          </linearGradient>
+        </defs>
+        <path
+          data-wave-base
+          fill="none"
+          stroke="#e2e4f0"
+          stroke-width="3.5"
+          stroke-linecap="round"
+          stroke-dasharray="8 8"
+        />
+        <path
+          data-wave-progress
+          fill="none"
+          stroke="url(#wave-gradient)"
+          stroke-width="4"
+          stroke-linecap="round"
+        />
+      </svg>
+
+      {entries.map((entry, idx) => {
+        const isAbove = idx % 2 === 0;
+        const num = String(idx + 1).padStart(2, '0');
+        return (
+          <div
+            data-journey-entry
+            data-kind={entry.kind}
+            data-wave-item
+            data-above={isAbove ? 'true' : 'false'}
+            class="relative w-[270px] sm:w-[290px] shrink-0 flex flex-col items-center justify-center"
+            style="height: 520px;"
+          >
+            <!-- Milestone node resting directly on the wave crest/trough -->
+            <span
+              data-wave-node
+              aria-hidden="true"
+              class:list={[
+                'z-10 flex h-9 w-9 items-center justify-center rounded-full shadow-[0_6px_20px_-6px_rgba(113,99,241,0.55)] font-display text-[11px] font-bold tabular-nums transition-all duration-300 ease-fudali',
+                isAbove ? '-translate-y-[26px]' : 'translate-y-[26px]',
+                nodeStyle(entry.kind),
+              ]}
             >
-              <!-- Center milestone node resting directly on wave crest/trough -->
-              <span
-                data-wave-node
-                aria-hidden="true"
-                class:list={[
-                  'z-10 flex h-9 w-9 items-center justify-center rounded-full shadow-[0_6px_20px_-6px_rgba(113,99,241,0.55)] font-display text-[11px] font-bold tabular-nums transition-all duration-300 ease-fudali',
-                  isAbove ? '-translate-y-[26px]' : 'translate-y-[26px]',
-                  nodeStyle(entry.kind),
-                ]}
-              >
-                {num}
-              </span>
+              {num}
+            </span>
 
-              <!-- Card positioned cleanly above OR below the wave -->
-              <article
-                data-wave-card
-                class:list={[
-                  'fudali-card bg-white p-4 sm:p-5 w-full absolute left-0 right-0 transition-all duration-400 ease-fudali',
-                  isAbove ? 'bottom-[calc(50%+46px)]' : 'top-[calc(50%+46px)]',
-                ]}
-              >
-                <div class="flex items-center justify-between gap-2">
-                  <span class:list={['rounded-full px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider', badgeStyle(entry.kind)]}>
-                    {kindLabel(entry.kind)}
-                  </span>
-                  <span class="text-[11px] font-semibold text-accent-ink tabular-nums">
-                    {entry.dateLabel}
-                  </span>
-                </div>
+            <!-- Card positioned cleanly above OR below the wave -->
+            <article
+              data-wave-card
+              class:list={[
+                'fudali-card bg-white p-4 sm:p-5 w-full absolute left-0 right-0 transition-all duration-300 ease-fudali',
+                isAbove ? 'bottom-[calc(50%+46px)]' : 'top-[calc(50%+46px)]',
+              ]}
+            >
+              <div class="flex items-center justify-between gap-2">
+                <span class:list={['rounded-full px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider', badgeStyle(entry.kind)]}>
+                  {kindLabel(entry.kind)}
+                </span>
+                <span class="text-[11px] font-semibold text-accent-ink tabular-nums">
+                  {entry.dateLabel}
+                </span>
+              </div>
 
-                <h3 class="mt-2.5 font-display text-base sm:text-lg font-bold leading-snug text-black">
-                  {entry.title}
-                </h3>
-                <p class="mt-0.5 text-xs font-medium text-muted">{entry.organization}</p>
-                <p class="mt-2 text-xs text-black/75 leading-relaxed line-clamp-3">
-                  {entry.summary}
-                </p>
+              <h3 class="mt-2.5 font-display text-base sm:text-lg font-bold leading-snug text-black">
+                {entry.title}
+              </h3>
+              <p class="mt-0.5 text-xs font-medium text-muted">{entry.organization}</p>
+              <p class="mt-2 text-xs text-black/75 leading-relaxed line-clamp-3">
+                {entry.summary}
+              </p>
 
-                <div class="mt-3 flex flex-wrap items-center gap-2 text-[11px]">
-                  {entry.verifyUrl && (
-                    <a
-                      href={entry.verifyUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="font-semibold text-accent-primary hover:text-accent-deep transition-colors"
-                    >
-                      Verify ↗
-                    </a>
-                  )}
-                  {entry.relatedProjectSlugs?.slice(0, 1).map((slug) => (
-                    <a
-                      href={withBase(`/projects/${slug}`)}
-                      class="rounded-full bg-accent-tint/60 px-2 py-0.5 font-medium text-accent-ink hover:bg-accent-tint transition-colors"
-                    >
-                      {slug} ↗
-                    </a>
-                  ))}
-                </div>
-              </article>
-            </div>
-          );
-        })}
-      </div>
+              <div class="mt-3 flex flex-wrap items-center gap-2 text-[11px]">
+                {entry.verifyUrl && (
+                  <a
+                    href={entry.verifyUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="font-semibold text-accent-primary hover:text-accent-deep transition-colors"
+                  >
+                    Verify ↗
+                  </a>
+                )}
+                {entry.relatedProjectSlugs?.slice(0, 1).map((slug) => (
+                  <a
+                    href={withBase(`/projects/${slug}`)}
+                    class="rounded-full bg-accent-tint/60 px-2 py-0.5 font-medium text-accent-ink hover:bg-accent-tint transition-colors"
+                  >
+                    {slug} ↗
+                  </a>
+                ))}
+              </div>
+            </article>
+          </div>
+        );
+      })}
     </div>
   </div>
 </section>
 
 <script>
-  const track = document.querySelector<HTMLElement>('[data-wave-track]');
+  const viewport = document.querySelector<HTMLElement>('[data-wave-viewport]');
   const rail = document.querySelector<HTMLElement>('[data-wave-rail]');
   const svg = document.querySelector<SVGSVGElement>('[data-wave-svg]');
   const basePath = document.querySelector<SVGPathElement>('[data-wave-base]');
   const progressPath = document.querySelector<SVGPathElement>('[data-wave-progress]');
+  const bar = document.querySelector<HTMLElement>('[data-wave-bar]');
+  const prevBtn = document.querySelector<HTMLButtonElement>('[data-wave-prev]');
+  const nextBtn = document.querySelector<HTMLButtonElement>('[data-wave-next]');
 
-  if (track && rail && svg && basePath && progressPath) {
+  if (viewport && rail && svg && basePath && progressPath) {
     let totalLength = 0;
 
-    const buildWave = () => {
-      const items = Array.from(rail.querySelectorAll<HTMLElement>('[data-wave-item]')).filter(
+    const getVisibleItems = () =>
+      Array.from(rail.querySelectorAll<HTMLElement>('[data-wave-item]')).filter(
         (el) => el.style.display !== 'none'
       );
 
+    const buildWave = () => {
+      const items = getVisibleItems();
       const width = Math.max(1, rail.scrollWidth);
       const h = 140;
       const midY = h / 2;
@@ -191,6 +209,7 @@ const nodeStyle = (kind: JourneyEntry['kind']) => {
         basePath.setAttribute('d', '');
         progressPath.setAttribute('d', '');
         totalLength = 0;
+        syncProgress();
         return;
       }
 
@@ -218,95 +237,78 @@ const nodeStyle = (kind: JourneyEntry['kind']) => {
     };
 
     const syncProgress = () => {
-      const items = Array.from(rail.querySelectorAll<HTMLElement>('[data-wave-item]')).filter(
-        (el) => el.style.display !== 'none'
-      );
-      const raw = Number(track.style.getPropertyValue('--h-progress') || '0');
-      const pct = Math.min(1, Math.max(0, raw));
+      const items = getVisibleItems();
+      const vpRect = viewport.getBoundingClientRect();
+      const revealEdge = vpRect.left + vpRect.width * 0.78;
+      const maxScroll = Math.max(1, rail.scrollWidth - viewport.clientWidth);
+      const pct = Math.min(1, Math.max(0, viewport.scrollLeft / maxScroll));
 
       if (totalLength) {
-        const drawn = Math.max(0.06, pct);
+        const drawn = Math.max(0.12, pct);
         progressPath.style.strokeDashoffset = `${(totalLength * (1 - drawn)).toFixed(1)}`;
       }
+      if (bar) {
+        bar.style.transform = `scaleX(${Math.max(0.08, pct).toFixed(4)})`;
+      }
 
-      // Fade unreached milestones; light up each card & node one by one as wave sweeps past
-      const denom = Math.max(1, items.length - 1);
+      // Fade cards outside the visible sweep; light them up as you swipe/arrow across
       items.forEach((item, idx) => {
-        const threshold = idx === 0 ? 0 : idx / denom - 0.08;
-        const reached = pct >= threshold;
+        const r = item.getBoundingClientRect();
+        const reached = idx <= 1 || r.left + r.width * 0.35 <= revealEdge;
         const card = item.querySelector<HTMLElement>('[data-wave-card]');
         const node = item.querySelector<HTMLElement>('[data-wave-node]');
         const above = item.dataset.above === 'true';
 
         if (card) {
-          card.style.opacity = reached ? '1' : '0.26';
-          card.style.transform = reached ? 'translate3d(0, 0, 0) scale(1)' : 'translate3d(0, 12px, 0) scale(0.96)';
+          card.style.opacity = reached ? '1' : '0.28';
+          card.style.transform = reached ? 'translate3d(0, 0, 0) scale(1)' : 'translate3d(0, 10px, 0) scale(0.96)';
           card.style.borderColor = reached ? 'var(--accent-soft)' : 'var(--border-subtle)';
         }
         if (node) {
-          node.style.opacity = reached ? '1' : '0.35';
+          node.style.opacity = reached ? '1' : '0.38';
           const yShift = above ? -26 : 26;
           node.style.transform = reached
-            ? `translate3d(0, ${yShift}px, 0) scale(1.06)`
-            : `translate3d(0, ${yShift}px, 0) scale(0.86)`;
+            ? `translate3d(0, ${yShift}px, 0) scale(1.05)`
+            : `translate3d(0, ${yShift}px, 0) scale(0.88)`;
         }
       });
     };
 
-    const updateHorizontalSize = () => {
-      const viewport = track.querySelector<HTMLElement>('[data-horizontal-viewport]');
-      if (!viewport) return;
-      const overflow = Math.max(0, rail.scrollWidth - viewport.clientWidth + 64);
-      track.dataset.maxShift = String(overflow);
-      const speed = Number(track.dataset.scrollSpeed ?? '1');
-      const runway = speed > 0 ? overflow / speed : overflow;
-      track.style.minHeight = overflow > 0 ? `${Math.round(window.innerHeight + runway)}px` : '';
-    };
+    prevBtn?.addEventListener('click', () => {
+      viewport.scrollBy({ left: -340, behavior: 'smooth' });
+    });
+    nextBtn?.addEventListener('click', () => {
+      viewport.scrollBy({ left: 340, behavior: 'smooth' });
+    });
 
-    // Keep native horizontal swipe cleanly synced without fighting vertical scroll transform
-    const viewport = track.querySelector<HTMLElement>('[data-horizontal-viewport]');
-    viewport?.addEventListener(
-      'scroll',
-      () => {
-        if (!viewport.scrollLeft) return;
-        const maxNative = Math.max(1, rail.scrollWidth - viewport.clientWidth);
-        const swipePct = Math.min(1, Math.max(0, viewport.scrollLeft / maxNative));
-        track.style.setProperty('--h-progress', swipePct.toFixed(4));
-        syncProgress();
-      },
-      { passive: true }
-    );
+    // Click-and-drag support for desktop mouse users
+    let isDown = false;
+    let startX = 0;
+    let startScroll = 0;
+    viewport.addEventListener('pointerdown', (e) => {
+      if ((e.target as HTMLElement).closest('a, button')) return;
+      isDown = true;
+      startX = e.clientX;
+      startScroll = viewport.scrollLeft;
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (!isDown) return;
+      viewport.scrollLeft = startScroll - (e.clientX - startX);
+    });
+    window.addEventListener('pointerup', () => {
+      isDown = false;
+    });
 
-    // Clear leftover horizontal scrollLeft when vertical scroll resumes driving the rail
-    window.addEventListener(
-      'scroll',
-      () => {
-        if (viewport && viewport.scrollLeft !== 0) {
-          viewport.scrollLeft = 0;
-        }
-      },
-      { passive: true }
-    );
-
-    // Watch --h-progress mutations triggered by motion.ts during vertical scroll
-    const styleObserver = new MutationObserver(() => syncProgress());
-    styleObserver.observe(track, { attributes: true, attributeFilter: ['style'] });
-
-    updateHorizontalSize();
-    buildWave();
-    window.addEventListener('scroll', syncProgress, { passive: true });
-    window.addEventListener('resize', () => {
-      updateHorizontalSize();
-      buildWave();
-    }, { passive: true });
+    viewport.addEventListener('scroll', syncProgress, { passive: true });
+    window.addEventListener('resize', buildWave, { passive: true });
 
     document.querySelectorAll('[data-journey-filter]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        requestAnimationFrame(() => {
-          updateHorizontalSize();
-          buildWave();
-        });
+        viewport.scrollTo({ left: 0, behavior: 'auto' });
+        requestAnimationFrame(() => buildWave());
       });
     });
+
+    buildWave();
   }
 </script>
