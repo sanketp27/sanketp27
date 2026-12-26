@@ -10,6 +10,12 @@ import {
   siHuggingface,
   siRedis,
   siPostgresql,
+  siAnthropic,
+  siStreamlit,
+  siJupyter,
+  siNumpy,
+  siPandas,
+  siScikitlearn,
   siClaudecode,
   siDeepseek,
   siModelcontextprotocol,
@@ -20,6 +26,12 @@ import {
   siPrometheus,
   siGrafana,
   siGithub,
+  siElasticsearch,
+  siApachekafka,
+  siSupabase,
+  siFirebase,
+  siTerraform,
+  siNginx,
   siLangchain,
   siNvidia,
   siOllama,
@@ -30,6 +42,12 @@ import {
   siLinux,
   siTensorflow,
   siWeightsandbiases,
+  siGit,
+  siGo,
+  siRust,
+  siNextdotjs,
+  siNodedotjs,
+  siReact,
   siGoogle,
   type SimpleIcon,
 } from 'simple-icons';
@@ -61,6 +79,12 @@ const col1: Tile[] = [
   tile('Hugging Face', siHuggingface, '#ffd21e', '255, 210, 30'),
   tile('Redis', siRedis, '#f87171', '220, 56, 45'),
   tile('PostgreSQL', siPostgresql, '#60a5fa', '65, 105, 225'),
+  tile('Anthropic', siAnthropic, '#f5d0b5', '217, 119, 87'),
+  tile('Streamlit', siStreamlit, '#ff6b6b', '255, 75, 75'),
+  tile('Jupyter', siJupyter, '#fb923c', '243, 118, 38'),
+  tile('NumPy', siNumpy, '#60a5fa', '77, 171, 207'),
+  tile('Pandas', siPandas, '#a78bfa', '19, 7, 84'),
+  tile('Scikit-learn', siScikitlearn, '#fb923c', '247, 147, 30'),
 ];
 
 const col2: Tile[] = [
@@ -74,6 +98,12 @@ const col2: Tile[] = [
   tile('Prometheus', siPrometheus, '#fb923c', '230, 82, 44'),
   tile('Grafana', siGrafana, '#fb923c', '244, 104, 0'),
   tile('GitHub', siGithub, '#f1f5f9', '148, 163, 184'),
+  tile('Elasticsearch', siElasticsearch, '#2dd4bf', '0, 191, 179'),
+  tile('Apache Kafka', siApachekafka, '#e2e8f0', '148, 163, 184'),
+  tile('Supabase', siSupabase, '#3ecf8e', '62, 207, 142'),
+  tile('Firebase', siFirebase, '#facc15', '255, 202, 40'),
+  tile('Terraform', siTerraform, '#a78bfa', '123, 66, 188'),
+  tile('Nginx', siNginx, '#4ade80', '0, 150, 57'),
 ];
 
 const col3: Tile[] = [
@@ -87,6 +117,12 @@ const col3: Tile[] = [
   tile('Linux', siLinux, '#fde047', '252, 198, 36'),
   tile('TensorFlow', siTensorflow, '#fb923c', '255, 111, 0'),
   tile('Weights & Biases', siWeightsandbiases, '#facc15', '255, 190, 0'),
+  tile('Git', siGit, '#fb7185', '240, 80, 50'),
+  tile('Go', siGo, '#38bdf8', '0, 173, 216'),
+  tile('Rust', siRust, '#f1f5f9', '148, 163, 184'),
+  tile('Next.js', siNextdotjs, '#ffffff', '148, 163, 184'),
+  tile('Node.js', siNodedotjs, '#4ade80', '51, 153, 51'),
+  tile('React', siReact, '#38bdf8', '97, 218, 251'),
 ];
 
 // Staggered alternate vertical offsets so the 3 columns never line up on a flat break
@@ -106,7 +142,7 @@ const recIcons: Record<string, { icon?: SimpleIcon; color: string }> = {
 <section
   id="top"
   data-scroll-track
-  class="relative bg-black text-white md:min-h-[220vh]"
+  class="relative bg-black text-white md:min-h-[260vh]"
 >
   <div class="relative md:sticky md:top-0 md:h-screen md:overflow-hidden">
     <!-- Top corner bar: pinned inside Hero so it never turns invisible over white sections -->
@@ -211,7 +247,7 @@ const recIcons: Record<string, { icon?: SimpleIcon; color: string }> = {
         </div>
       </div>
 
-      <!-- Right Column: 3-Column Scroll-Scrubbed Official Icon Wall (30 unique icons) -->
+      <!-- Right Column: 3-Column Scroll-Scrubbed Official Icon Wall (48 unique icons) -->
       <div class="wall-viewport md:col-span-6 relative h-[64vh] sm:h-[74vh] md:h-screen overflow-hidden px-4 sm:px-6 lg:pr-8 lg:pl-4">
         <div class="grid grid-cols-3 gap-3 sm:gap-4 h-full">
           {columns.map((col) => (
@@ -236,7 +272,7 @@ const recIcons: Record<string, { icon?: SimpleIcon; color: string }> = {
                     >
                       <path d={t.icon.path} />
                     </svg>
-                    <span class="mt-3 text-[10px] sm:text-xs font-medium text-white/85 leading-tight">
+                    <span class="mt-2.5 text-[10px] sm:text-xs font-medium text-white/85 leading-tight">
                       {t.name}
                     </span>
                   </a>
