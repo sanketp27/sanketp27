@@ -5,36 +5,42 @@ export function initFudaliMotion(): () => void {
   const appearEls = Array.from(document.querySelectorAll<HTMLElement>('[data-appear]'));
   const revealEls = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
 
+  let observer: IntersectionObserver | null = null;
+
   if (prefersReduced) {
+    // Show elements immediately with no fade/slide delay
     appearEls.forEach((el) => el.classList.add('is-visible'));
     revealEls.forEach((el) => el.classList.add('is-visible'));
-    return () => {};
+  } else {
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        appearEls.forEach((el) => el.classList.add('is-visible'));
+      });
+    });
+
+    observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer?.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.1, rootMargin: '0px 0px -30px 0px' }
+    );
+    revealEls.forEach((el) => observer?.observe(el));
   }
 
-  requestAnimationFrame(() => {
-    requestAnimationFrame(() => {
-      appearEls.forEach((el) => el.classList.add('is-visible'));
-    });
-  });
-
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          observer.unobserve(entry.target);
-        }
+  // Only enable Lenis smooth-wheel hijacking when motion isn't reduced;
+  // ALWAYS keep core scroll-linked navigation (hero icon wall & horizontal projects) working!
+  const lenis = prefersReduced
+    ? null
+    : new Lenis({
+        lerp: 0.09,
+        smoothWheel: true,
+        syncTouch: false,
       });
-    },
-    { threshold: 0.1, rootMargin: '0px 0px -30px 0px' }
-  );
-  revealEls.forEach((el) => observer.observe(el));
-
-  const lenis = new Lenis({
-    lerp: 0.09,
-    smoothWheel: true,
-    syncTouch: false,
-  });
 
   const tracks = Array.from(document.querySelectorAll<HTMLElement>('[data-scroll-track]'));
   const heroScrollCols = Array.from(document.querySelectorAll<HTMLElement>('[data-hero-col]'));
@@ -69,7 +75,7 @@ export function initFudaliMotion(): () => void {
       const raw = Math.min(1, Math.max(0, -rect.top / total));
       track.style.setProperty('--progress', raw.toFixed(4));
 
-      // Directly transform hero columns by their actual pixel overflow so every column fills cleanly
+      // Directly transform hero columns by their actual pixel overflow
       heroScrollCols.forEach((col) => {
         if (!track.contains(col)) return;
         const parent = col.parentElement;
@@ -80,13 +86,15 @@ export function initFudaliMotion(): () => void {
       });
     });
 
-    parallaxCols.forEach((col) => {
-      const speed = Number(col.dataset.parallaxSpeed ?? '0');
-      const rect = col.getBoundingClientRect();
-      const centerOffset = (rect.top + rect.height / 2 - vh / 2) / vh;
-      const y = centerOffset * speed * 140;
-      col.style.setProperty('--parallax-y', `${y.toFixed(2)}px`);
-    });
+    if (!prefersReduced) {
+      parallaxCols.forEach((col) => {
+        const speed = Number(col.dataset.parallaxSpeed ?? '0');
+        const rect = col.getBoundingClientRect();
+        const centerOffset = (rect.top + rect.height / 2 - vh / 2) / vh;
+        const y = centerOffset * speed * 140;
+        col.style.setProperty('--parallax-y', `${y.toFixed(2)}px`);
+      });
+    }
 
     horizontalTracks.forEach((track) => {
       const rect = track.getBoundingClientRect();
@@ -101,18 +109,16 @@ export function initFudaliMotion(): () => void {
     });
   };
 
-  // Wire BOTH Lenis scroll AND native window scroll + resize for 100% reliability
   const onScroll = () => updateScrollEffects(true);
   const onResize = () => {
     updateHorizontalMeasurements();
     updateScrollEffects(true);
   };
 
-  lenis.on('scroll', onScroll);
+  lenis?.on('scroll', onScroll);
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onResize, { passive: true });
 
-  // Smooth anchor scrolling for in-page #contact / #projects links
   document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((anchor) => {
     anchor.addEventListener('click', (e) => {
       const id = anchor.getAttribute('href');
@@ -120,7 +126,11 @@ export function initFudaliMotion(): () => void {
       const target = document.querySelector<HTMLElement>(id);
       if (target) {
         e.preventDefault();
-        lenis.scrollTo(target, { duration: 1.1 });
+        if (lenis) {
+          lenis.scrollTo(target, { duration: 1.1 });
+        } else {
+          target.scrollIntoView({ behavior: 'auto' });
+        }
       }
     });
   });
@@ -129,18 +139,20 @@ export function initFudaliMotion(): () => void {
   updateScrollEffects(true);
 
   let rafId = 0;
-  const raf = (time: number) => {
-    lenis.raf(time);
-    updateScrollEffects(false);
+  if (lenis) {
+    const raf = (time: number) => {
+      lenis.raf(time);
+      updateScrollEffects(false);
+      rafId = requestAnimationFrame(raf);
+    };
     rafId = requestAnimationFrame(raf);
-  };
-  rafId = requestAnimationFrame(raf);
+  }
 
   return () => {
-    cancelAnimationFrame(rafId);
+    if (rafId) cancelAnimationFrame(rafId);
     window.removeEventListener('scroll', onScroll);
     window.removeEventListener('resize', onResize);
-    observer.disconnect();
-    lenis.destroy();
+    observer?.disconnect();
+    lenis?.destroy();
   };
 }
