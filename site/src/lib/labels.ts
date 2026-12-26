@@ -13,16 +13,19 @@ export const PROJECT_CATEGORY_LONG: Record<ProjectCategory, string> = {
 };
 
 export const PROJECT_STATUS_META: Partial<
-  Record<ProjectStatus, { pill: string; detailPill: string; className: string }>
+  Record<ProjectStatus, { pill: string; detailPill: string; className: string; showOnCard?: boolean }>
 > = {
   'coming-soon': {
     pill: 'Coming Soon',
     detailPill: 'Details Coming Soon',
-    className: 'bg-black/80 text-accent-tint',
+    className: 'bg-[#0b0916] text-[#e0e3ff]',
+    // Card artwork already renders a subtle COMING SOON pill; avoid duplicating it
+    showOnCard: false,
   },
   private: {
     pill: 'Private',
     detailPill: 'Private Project',
-    className: 'bg-accent-ink/85 text-white',
+    className: 'bg-[#241b4b] text-white',
+    showOnCard: true,
   },
 };

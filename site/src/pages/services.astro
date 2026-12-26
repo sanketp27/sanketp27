@@ -47,16 +47,18 @@ import profile from '../data/profile.json';
           </div>
 
           <div class="mt-8 pt-4 border-t border-borderSubtle/70">
-            <p class="text-xs font-medium text-muted mb-3">{offering.durationLabel}</p>
             {services.enabled && offering.bookingUrl ? (
-              <a
-                href={offering.bookingUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex w-full items-center justify-center gap-2 rounded-full bg-black px-5 py-3 text-sm font-medium text-white hover:bg-accent-primary transition-colors"
-              >
-                Book via Google Calendar ↗
-              </a>
+              <>
+                <p class="text-xs font-medium text-muted mb-3">{offering.durationLabel}</p>
+                <a
+                  href={offering.bookingUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex w-full items-center justify-center gap-2 rounded-full bg-black px-5 py-3 text-sm font-medium text-white hover:bg-accent-primary transition-colors"
+                >
+                  Book via Google Calendar ↗
+                </a>
+              </>
             ) : (
               <span class="inline-flex w-full items-center justify-center rounded-full border border-borderSubtle bg-[#f8f8fc] px-5 py-3 text-sm font-medium text-accent-ink">
                 Calendar link coming soon

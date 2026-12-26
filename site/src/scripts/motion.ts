@@ -75,9 +75,14 @@ export function initFudaliMotion(): () => void {
       const raw = Math.min(1, Math.max(0, -rect.top / total));
       track.style.setProperty('--progress', raw.toFixed(4));
 
-      // Directly transform hero columns by their actual pixel overflow
+      // Only scrub hero columns inside the pinned desktop sticky layout (>= 1024px)
+      const isDesktop = window.innerWidth >= 1024;
       heroScrollCols.forEach((col) => {
         if (!track.contains(col)) return;
+        if (!isDesktop) {
+          col.style.transform = '';
+          return;
+        }
         const parent = col.parentElement;
         const overflow = Math.max(0, col.scrollHeight - (parent?.clientHeight ?? vh));
         const dir = col.dataset.dir ?? 'up';

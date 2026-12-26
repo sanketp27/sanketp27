@@ -71,8 +71,8 @@ const { projects } = Astro.props;
                     <span class="rounded-full bg-white/90 backdrop-blur px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-accent-ink">
                       {categoryLabel}
                     </span>
-                    {statusMeta && (
-                      <span class:list={['rounded-full backdrop-blur px-3 py-1 text-[10px] font-semibold uppercase tracking-wider', statusMeta.className]}>
+                    {statusMeta?.showOnCard && (
+                      <span class:list={['rounded-full px-3 py-1 text-[10px] font-semibold uppercase tracking-wider shadow-sm', statusMeta.className]}>
                         {statusMeta.pill}
                       </span>
                     )}

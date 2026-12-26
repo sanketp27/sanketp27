@@ -9,9 +9,9 @@ export function initFilterPills(
   const emptyState = emptyStateId ? document.getElementById(emptyStateId) : null;
 
   const activeClasses =
-    'rounded-full px-5 py-2.5 text-sm font-medium border transition-all duration-300 bg-black text-white border-black';
+    'rounded-full px-5 py-2.5 text-sm font-medium border transition-colors duration-150 bg-black text-white border-black';
   const inactiveClasses =
-    'rounded-full px-5 py-2.5 text-sm font-medium border transition-all duration-300 bg-white text-muted border-borderSubtle hover:border-accent-primary hover:text-black';
+    'rounded-full px-5 py-2.5 text-sm font-medium border transition-colors duration-150 bg-white text-muted border-borderSubtle hover:border-accent-primary hover:text-black';
 
   buttons.forEach((btn) => {
     btn.addEventListener('click', () => {
