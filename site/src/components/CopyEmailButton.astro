@@ -1,0 +1,59 @@
+---
+import profile from '../data/profile.json';
+
+interface Props {
+  variant?: 'light' | 'dark';
+  label?: string;
+}
+
+const { variant = 'dark', label } = Astro.props;
+const displayLabel = label ?? profile.email;
+---
+
+<button
+  type="button"
+  data-copy-email={profile.email}
+  class:list={[
+    'group inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-medium transition-all duration-300 ease-fudali',
+    variant === 'dark'
+      ? 'bg-white text-black hover:bg-accent-tint hover:text-accent-ink'
+      : 'border border-borderSubtle bg-white text-black hover:border-accent-primary hover:text-accent-primary',
+  ]}
+>
+  <svg
+    class="h-4 w-4 shrink-0 opacity-75"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+  >
+    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+  </svg>
+  <span data-copy-label>{displayLabel}</span>
+</button>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copy-email]').forEach((btn) => {
+    const email = btn.dataset.copyEmail ?? '';
+    const labelEl = btn.querySelector<HTMLElement>('[data-copy-label]');
+    const originalText = labelEl?.textContent ?? email;
+
+    btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(email);
+        if (labelEl) {
+          labelEl.textContent = 'Copied to clipboard';
+          setTimeout(() => {
+            labelEl.textContent = originalText;
+          }, 2000);
+        }
+      } catch {
+        window.location.href = `mailto:${email}`;
+      }
+    });
+  });
+</script>

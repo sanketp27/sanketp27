@@ -1,0 +1,62 @@
+---
+import profile from '../data/profile.json';
+import { withBase } from '../lib/paths';
+
+interface Props {
+  activePath?: string;
+}
+
+const { activePath = '/' } = Astro.props;
+const navItems = [
+  { label: 'Home', href: '/' },
+  { label: 'Projects', href: '/projects' },
+  { label: 'Journey', href: '/journey' },
+  { label: 'Services', href: '/services' },
+];
+---
+
+<header class="sticky top-[6px] z-40 px-4 pt-2 flex justify-center pointer-events-none">
+  <nav
+    data-appear="nav"
+    aria-label="Primary"
+    class="pointer-events-auto flex items-center gap-1 sm:gap-2 rounded-full border border-borderSubtle/80 bg-white/85 backdrop-blur-md px-2 py-1.5 shadow-[0_12px_36px_-18px_rgba(36,27,75,0.28)]"
+  >
+    <a
+      href={withBase('/')}
+      class="flex items-center gap-2 rounded-full px-3 py-1.5 text-sm font-semibold tracking-tight text-black hover:text-accent-primary transition-colors"
+    >
+      <span class="status-dot-live inline-block h-2 w-2 rounded-full" aria-hidden="true"></span>
+      <span class="font-display font-bold">{profile.brandMark}</span>
+    </a>
+
+    <div class="hidden sm:flex items-center gap-0.5">
+      {navItems.map((item) => {
+        const isActive =
+          item.href === '/'
+            ? activePath === '/' || activePath === ''
+            : activePath.startsWith(item.href);
+        return (
+          <a
+            href={withBase(item.href)}
+            class:list={[
+              'rounded-full px-3.5 py-1.5 text-xs font-medium transition-all duration-300',
+              isActive
+                ? 'bg-accent-tint text-accent-ink'
+                : 'text-muted hover:text-black hover:bg-black/5',
+            ]}
+          >
+            {item.label}
+          </a>
+        );
+      })}
+    </div>
+
+    <a
+      href={withBase('/journey')}
+      class="ml-1 inline-flex items-center gap-1.5 rounded-full bg-black px-3.5 py-1.5 text-xs font-medium text-white hover:bg-accent-primary transition-colors duration-300"
+    >
+      <span>Journey</span>
+      <span aria-hidden="true">↗</span>
+    </a>
+  </nav>
+</header>
