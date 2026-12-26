@@ -1,0 +1,131 @@
+---
+import profile from '../data/profile.json';
+import { withBase } from '../lib/paths';
+---
+
+<section
+  data-scroll-track
+  class="relative min-h-[125vh] -mt-[56px] pt-24 pb-12"
+>
+  <div class="sticky top-0 min-h-screen flex items-center overflow-hidden px-4 sm:px-8">
+    <!-- Subtle radial ambient violet glow (Fudali BG_animation feel) -->
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
+    >
+      <div
+        class="absolute left-1/2 top-[18%] h-[520px] w-[520px] -translate-x-1/2 rounded-full bg-accent-primary/20 blur-[110px]"
+        style="transform: translate3d(-50%, calc(var(--progress, 0) * -80px), 0) scale(calc(1 + var(--progress, 0) * 0.15));"
+      ></div>
+      <div
+        class="absolute right-[10%] bottom-[10%] h-[360px] w-[360px] rounded-full bg-accent-soft/20 blur-[100px]"
+      ></div>
+    </div>
+
+    <div class="mx-auto w-full max-w-7xl grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center">
+      <!-- Left flanking showcase column (x: -126 -> 0, perspective 1200px, delay 0.5s) -->
+      <div
+        data-appear="flank-left"
+        class="hidden lg:flex lg:col-span-3 flex-col gap-4"
+        data-parallax-col
+        data-parallax-speed="-0.35"
+      >
+        <a
+          href={withBase('/projects/nischay')}
+          class="group block overflow-hidden rounded-[24px] border border-borderSubtle shadow-[0_24px_60px_-28px_rgba(36,27,75,0.35)] aspect-[585/780]"
+        >
+          <img
+            src={withBase('images/projects/nischay.png')}
+            alt="Nischay — multilingual coding interview voice coach"
+            width="585"
+            height="780"
+            class="h-full w-full object-cover transition-transform duration-700 ease-fudali group-hover:scale-105"
+          />
+        </a>
+      </div>
+
+      <!-- Center hero headline (y: 30 -> 0, spring 1.0s) -->
+      <div
+        data-appear="hero-up"
+        class="lg:col-span-6 text-center flex flex-col items-center px-2"
+      >
+        <div class="inline-flex items-center gap-2 rounded-full border border-borderSubtle bg-white/90 px-4 py-1.5 text-xs font-medium text-accent-ink mb-7 shadow-sm">
+          <span class="status-dot-live inline-block h-2 w-2 rounded-full" aria-hidden="true"></span>
+          <span>{profile.role} at {profile.company} · Applied AI &amp; LLM Ops</span>
+        </div>
+
+        <h1 class="font-display text-5xl sm:text-6xl xl:text-[74px] font-bold leading-[0.98] tracking-[-0.04em] text-black">
+          AI systems for teams ready to
+          <span class="block mt-2 relative h-[1.12em] overflow-hidden text-accent-primary">
+            <span id="rotating-word" class="inline-block transition-all duration-500 ease-fudali">
+              {profile.rotatingWords[0]}
+            </span>
+          </span>
+        </h1>
+
+        <p class="mt-6 max-w-xl text-base sm:text-lg text-muted leading-relaxed">
+          {profile.bio}
+        </p>
+
+        <div class="mt-9 flex flex-wrap items-center justify-center gap-3">
+          <a
+            href={withBase('/projects')}
+            class="inline-flex items-center gap-2 rounded-full bg-black px-6 py-3.5 text-sm font-medium text-white hover:bg-accent-primary transition-colors duration-300 shadow-[0_14px_34px_-14px_rgba(113,99,241,0.75)]"
+          >
+            <span>Explore Work</span>
+            <span aria-hidden="true">↓</span>
+          </a>
+          <a
+            href={withBase('/journey')}
+            class="inline-flex items-center gap-2 rounded-full border border-borderSubtle bg-white px-6 py-3.5 text-sm font-medium text-black hover:border-accent-primary hover:text-accent-primary transition-colors duration-300"
+          >
+            <span>View Journey</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right flanking showcase column (x: +126 -> 0, perspective 1200px, delay 0.6s) -->
+      <div
+        data-appear="flank-right"
+        class="hidden lg:flex lg:col-span-3 flex-col gap-4"
+        data-parallax-col
+        data-parallax-speed="0.35"
+      >
+        <a
+          href={withBase('/projects/aiden')}
+          class="group block overflow-hidden rounded-[24px] border border-borderSubtle shadow-[0_24px_60px_-28px_rgba(36,27,75,0.35)] aspect-[585/780]"
+        >
+          <img
+            src={withBase('images/projects/aiden.png')}
+            alt="AIDEN — multi-agent orchestration with OpenTelemetry tracing"
+            width="585"
+            height="780"
+            class="h-full w-full object-cover transition-transform duration-700 ease-fudali group-hover:scale-105"
+          />
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script define:vars={{ words: profile.rotatingWords }}>
+  const el = document.getElementById('rotating-word');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (el && !reduced && words.length > 1) {
+    let idx = 0;
+    setInterval(() => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(14px)';
+      setTimeout(() => {
+        idx = (idx + 1) % words.length;
+        el.textContent = words[idx];
+        el.style.transform = 'translateY(-14px)';
+        requestAnimationFrame(() => {
+          el.style.opacity = '1';
+          el.style.transform = 'translateY(0)';
+        });
+      }, 260);
+    }, 2400);
+  }
+</script>
