@@ -185,14 +185,14 @@ html.lenis body {
 .wall-track-up {
   display: flex;
   flex-direction: column;
-  animation: wall-scroll-up 28s linear infinite;
+  animation: wall-scroll-up 26s linear infinite;
   will-change: transform;
 }
 
 .wall-track-down {
   display: flex;
   flex-direction: column;
-  animation: wall-scroll-down 32s linear infinite;
+  animation: wall-scroll-down 30s linear infinite;
   will-change: transform;
 }
 
@@ -217,10 +217,16 @@ html.lenis body {
   }
 
   .status-dot-live,
-  .marquee-track,
-  .wall-track-up,
-  .wall-track-down {
+  .marquee-track {
     animation: none !important;
+  }
+
+  .wall-track-up {
+    animation-duration: 60s !important;
+  }
+
+  .wall-track-down {
+    animation-duration: 68s !important;
   }
 }
 

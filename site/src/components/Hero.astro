@@ -1,53 +1,47 @@
 ---
 import {
-  siGooglegemini,
-  siQwen,
+  siModelcontextprotocol,
+  siLangchain,
   siLanggraph,
-  siMongodb,
-  siMlflow,
-  siOpentelemetry,
+  siGooglegemini,
+  siMistralai,
+  siClaude,
+  siCrewai,
+  siVllm,
+  siNvidia,
   siPython,
-  siHuggingface,
-  siRedis,
+  siOpenjdk,
+  siJavascript,
+  siGo,
   siPostgresql,
-  siAnthropic,
-  siStreamlit,
-  siJupyter,
+  siMongodb,
+  siRedis,
+  siSqlite,
+  siTensorflow,
+  siPytorch,
+  siKeras,
+  siScikitlearn,
+  siApachespark,
   siNumpy,
   siPandas,
-  siScikitlearn,
-  siClaudecode,
-  siDeepseek,
-  siModelcontextprotocol,
+  siPydantic,
+  siUv,
+  siElasticsearch,
+  siSpringboot,
+  siFastapi,
+  siFlask,
+  siAngular,
+  siReact,
+  siGooglecloud,
   siDocker,
   siKubernetes,
-  siGooglecloud,
-  siFastapi,
-  siPrometheus,
-  siGrafana,
-  siGithub,
-  siElasticsearch,
-  siApachekafka,
-  siSupabase,
-  siFirebase,
-  siTerraform,
-  siNginx,
-  siLangchain,
-  siNvidia,
-  siOllama,
-  siPytorch,
-  siTypescript,
-  siCloudflare,
-  siVercel,
   siLinux,
-  siTensorflow,
-  siWeightsandbiases,
+  siMlflow,
+  siOpentelemetry,
+  siGithub,
   siGit,
-  siGo,
-  siRust,
-  siNextdotjs,
-  siNodedotjs,
-  siReact,
+  siGithubactions,
+  siNotion,
   siGoogle,
   type SimpleIcon,
 } from 'simple-icons';
@@ -68,68 +62,82 @@ const tile = (name: string, icon: SimpleIcon, color: string, rgb: string): Tile 
   glow: `radial-gradient(circle at 50% 38%, rgba(${rgb}, 0.30), rgba(14, 15, 22, 0.94) 72%)`,
 });
 
-const col1: Tile[] = [
-  tile('Gemini AI', siGooglegemini, '#a78bfa', '142, 117, 178'),
-  tile('Qwen', siQwen, '#9b8aff', '105, 80, 239'),
+// Exact skills from Sanket Patil's resume + Go (42 icons = 3 columns × 14)
+const allTiles: Tile[] = [
+  // LLM & GenAI + Agentic
+  tile('MCP', siModelcontextprotocol, '#e0e3ff', '113, 99, 241'),
   tile('LangGraph', siLanggraph, '#7fc8ff', '127, 200, 255'),
-  tile('MongoDB', siMongodb, '#4ade80', '71, 162, 72'),
-  tile('MLflow', siMlflow, '#38bdf8', '1, 148, 226'),
-  tile('OpenTelemetry', siOpentelemetry, '#e2e8f0', '148, 163, 184'),
+  tile('LangChain', siLangchain, '#7fc8ff', '127, 200, 255'),
+  tile('Google Gemini', siGooglegemini, '#a78bfa', '142, 117, 178'),
+  tile('Mistral', siMistralai, '#fb923c', '250, 82, 15'),
+  tile('Claude', siClaude, '#d97757', '217, 119, 87'),
+  tile('CrewAI', siCrewai, '#ff6b4a', '255, 90, 80'),
+  tile('vLLM', siVllm, '#facc15', '253, 181, 21'),
+  tile('NVIDIA Agentic AI', siNvidia, '#76b900', '118, 185, 0'),
+  // Programming (+ extra Go)
   tile('Python', siPython, '#60a5fa', '55, 118, 171'),
-  tile('Hugging Face', siHuggingface, '#ffd21e', '255, 210, 30'),
-  tile('Redis', siRedis, '#f87171', '220, 56, 45'),
+  tile('Go', siGo, '#38bdf8', '0, 173, 216'),
+  tile('Java', siOpenjdk, '#fb923c', '237, 139, 0'),
+  tile('JavaScript', siJavascript, '#facc15', '247, 223, 30'),
+  // Data
   tile('PostgreSQL', siPostgresql, '#60a5fa', '65, 105, 225'),
-  tile('Anthropic', siAnthropic, '#f5d0b5', '217, 119, 87'),
-  tile('Streamlit', siStreamlit, '#ff6b6b', '255, 75, 75'),
-  tile('Jupyter', siJupyter, '#fb923c', '243, 118, 38'),
+  tile('MongoDB', siMongodb, '#4ade80', '71, 162, 72'),
+  tile('Redis', siRedis, '#f87171', '220, 56, 45'),
+  tile('SQLite', siSqlite, '#38bdf8', '0, 59, 87'),
+  // ML
+  tile('PyTorch', siPytorch, '#ff6b4a', '238, 76, 44'),
+  tile('TensorFlow', siTensorflow, '#fb923c', '255, 111, 0'),
+  tile('Keras', siKeras, '#f87171', '208, 0, 0'),
+  tile('Scikit-Learn', siScikitlearn, '#fb923c', '247, 147, 30'),
+  tile('PySpark', siApachespark, '#fb923c', '226, 90, 28'),
   tile('NumPy', siNumpy, '#60a5fa', '77, 171, 207'),
   tile('Pandas', siPandas, '#a78bfa', '19, 7, 84'),
-  tile('Scikit-learn', siScikitlearn, '#fb923c', '247, 147, 30'),
-];
-
-const col2: Tile[] = [
-  tile('Claude Code', siClaudecode, '#d97757', '217, 119, 87'),
-  tile('DeepSeek', siDeepseek, '#60a5fa', '87, 134, 254'),
-  tile('MCP Protocol', siModelcontextprotocol, '#e0e3ff', '113, 99, 241'),
+  tile('Pydantic', siPydantic, '#f472b6', '233, 32, 99'),
+  tile('uv', siUv, '#c084fc', '222, 95, 233'),
+  // Search & Vector DBs
+  tile('Elasticsearch', siElasticsearch, '#2dd4bf', '0, 191, 179'),
+  // Web Frameworks
+  tile('FastAPI', siFastapi, '#2dd4bf', '0, 150, 136'),
+  tile('Spring Boot', siSpringboot, '#4ade80', '109, 179, 63'),
+  tile('Flask', siFlask, '#e2e8f0', '148, 163, 184'),
+  tile('AngularJS', siAngular, '#fb7185', '221, 0, 49'),
+  tile('React', siReact, '#38bdf8', '97, 218, 251'),
+  // Cloud & DevOps
+  tile('Google Cloud', siGooglecloud, '#60a5fa', '66, 133, 244'),
   tile('Docker', siDocker, '#38bdf8', '36, 150, 237'),
   tile('Kubernetes', siKubernetes, '#60a5fa', '50, 108, 229'),
-  tile('Google Cloud', siGooglecloud, '#60a5fa', '66, 133, 244'),
-  tile('FastAPI', siFastapi, '#2dd4bf', '0, 150, 136'),
-  tile('Prometheus', siPrometheus, '#fb923c', '230, 82, 44'),
-  tile('Grafana', siGrafana, '#fb923c', '244, 104, 0'),
-  tile('GitHub', siGithub, '#f1f5f9', '148, 163, 184'),
-  tile('Elasticsearch', siElasticsearch, '#2dd4bf', '0, 191, 179'),
-  tile('Apache Kafka', siApachekafka, '#e2e8f0', '148, 163, 184'),
-  tile('Supabase', siSupabase, '#3ecf8e', '62, 207, 142'),
-  tile('Firebase', siFirebase, '#facc15', '255, 202, 40'),
-  tile('Terraform', siTerraform, '#a78bfa', '123, 66, 188'),
-  tile('Nginx', siNginx, '#4ade80', '0, 150, 57'),
-];
-
-const col3: Tile[] = [
-  tile('LangChain', siLangchain, '#7fc8ff', '127, 200, 255'),
-  tile('NVIDIA Agentic AI', siNvidia, '#76b900', '118, 185, 0'),
-  tile('Ollama', siOllama, '#f1f5f9', '148, 163, 184'),
-  tile('PyTorch', siPytorch, '#ff6b4a', '238, 76, 44'),
-  tile('TypeScript', siTypescript, '#60a5fa', '49, 120, 198'),
-  tile('Cloudflare', siCloudflare, '#fb923c', '243, 128, 32'),
-  tile('Vercel', siVercel, '#ffffff', '148, 163, 184'),
   tile('Linux', siLinux, '#fde047', '252, 198, 36'),
-  tile('TensorFlow', siTensorflow, '#fb923c', '255, 111, 0'),
-  tile('Weights & Biases', siWeightsandbiases, '#facc15', '255, 190, 0'),
+  // LLMOps / MLOps & Tools
+  tile('MLflow', siMlflow, '#38bdf8', '1, 148, 226'),
+  tile('OpenTelemetry', siOpentelemetry, '#e2e8f0', '148, 163, 184'),
+  tile('GitHub', siGithub, '#f1f5f9', '148, 163, 184'),
   tile('Git', siGit, '#fb7185', '240, 80, 50'),
-  tile('Go', siGo, '#38bdf8', '0, 173, 216'),
-  tile('Rust', siRust, '#f1f5f9', '148, 163, 184'),
-  tile('Next.js', siNextdotjs, '#ffffff', '148, 163, 184'),
-  tile('Node.js', siNodedotjs, '#4ade80', '51, 153, 51'),
-  tile('React', siReact, '#38bdf8', '97, 218, 251'),
+  tile('CI/CD', siGithubactions, '#60a5fa', '32, 136, 255'),
+  tile('Notion', siNotion, '#f1f5f9', '148, 163, 184'),
 ];
 
-// Staggered alternate vertical offsets so the 3 columns never line up on a flat break
 const columns = [
-  { items: col1, dir: 'up', stagger: 'pt-6' },
-  { items: col2, dir: 'down', stagger: 'pt-0' },
-  { items: col3, dir: 'up', stagger: 'pt-14' },
+  {
+    items: allTiles.filter((_, i) => i % 3 === 0),
+    trackClass: 'wall-track-up',
+    offsetClass: 'mt-0',
+    trackStyle: 'animation-delay: 0s;',
+    parallaxSpeed: '-0.35',
+  },
+  {
+    items: allTiles.filter((_, i) => i % 3 === 1),
+    trackClass: 'wall-track-down',
+    offsetClass: '-mt-[96px]',
+    trackStyle: 'animation-delay: -8s;',
+    parallaxSpeed: '0.35',
+  },
+  {
+    items: allTiles.filter((_, i) => i % 3 === 2),
+    trackClass: 'wall-track-up',
+    offsetClass: '-mt-[48px]',
+    trackStyle: 'animation-delay: -16s;',
+    parallaxSpeed: '-0.25',
+  },
 ];
 
 const recIcons: Record<string, { icon?: SimpleIcon; color: string }> = {
@@ -142,15 +150,15 @@ const recIcons: Record<string, { icon?: SimpleIcon; color: string }> = {
 <section
   id="top"
   data-scroll-track
-  class="relative bg-black text-white md:min-h-[190vh]"
+  class="relative bg-black text-white md:min-h-[225vh]"
 >
-  <div class="relative md:sticky md:top-0 md:h-screen md:overflow-hidden">
-    <!-- Top corner bar: pinned inside Hero so it never turns invisible over white sections -->
-    <div class="pointer-events-none absolute top-0 left-0 right-0 z-30 flex items-start justify-between px-6 sm:px-10 pt-5">
+  <div class="relative md:sticky md:top-0 md:h-screen md:overflow-hidden md:z-10">
+    <!-- Top corner bar: pinned fixed like reference video, mix-blend-difference keeps wordmark legible over light & dark sections -->
+    <div class="pointer-events-none fixed top-0 left-0 right-0 z-50 flex items-start justify-between px-6 sm:px-10 pt-5">
       <a
         href={withBase('/')}
         data-appear="nav"
-        class="pointer-events-auto font-display text-sm sm:text-[15px] font-medium uppercase leading-[1.08] tracking-[0.04em] text-white/95 hover:text-accent-soft transition-colors"
+        class="pointer-events-auto font-display text-sm sm:text-[15px] font-medium uppercase leading-[1.08] tracking-[0.04em] text-white mix-blend-difference hover:opacity-75 transition-opacity"
       >
         <span class="block">SANKET</span>
         <span class="flex items-center gap-2">
@@ -185,11 +193,14 @@ const recIcons: Record<string, { icon?: SimpleIcon; color: string }> = {
       <div class="md:col-span-6 flex flex-col justify-between px-6 sm:px-8 lg:px-12 pt-28 pb-10 lg:pb-12">
         <div data-appear="hero-up" class="my-auto py-8 lg:py-0">
           <h1 class="font-display text-[40px] sm:text-5xl md:text-[40px] lg:text-[56px] xl:text-[72px] font-light uppercase leading-[0.96] tracking-[-0.03em] text-white">
-            <span class="block">AI Architecture</span>
-            <span class="block">For Companies</span>
-            <span class="block">Ready To</span>
-            <span class="block mt-1 relative h-[1.06em] overflow-hidden text-accent-primary font-normal">
-              <span id="rotating-word" class="inline-block transition-all duration-500 ease-fudali">
+            <span class="block">Building AI</span>
+            <span class="block">Systems</span>
+            <span class="block">Built For</span>
+            <span class="block mt-1 relative h-[1.18em] overflow-hidden text-accent-primary font-normal">
+              <span
+                id="rotating-word"
+                class="inline-block will-change-transform transition-all duration-500 ease-fudali"
+              >
                 {profile.rotatingWords[0]}
               </span>
             </span>
@@ -247,35 +258,56 @@ const recIcons: Record<string, { icon?: SimpleIcon; color: string }> = {
         </div>
       </div>
 
-      <!-- Right Column: 3-Column Scroll-Scrubbed Official Icon Wall (48 unique icons) -->
-      <div class="wall-viewport md:col-span-6 relative h-[64vh] sm:h-[74vh] md:h-screen overflow-hidden px-4 sm:px-6 lg:pr-8 lg:pl-4">
+      <!-- Right Column: 3-Column Larger Auto-Scrolling Official Icon Wall (alternating up/down/up + scroll parallax) -->
+      <div class="wall-viewport md:col-span-6 relative h-[68vh] sm:h-[76vh] md:h-screen overflow-hidden px-4 sm:px-6 lg:pr-8 lg:pl-4">
         <div class="grid grid-cols-3 gap-3 sm:gap-4 h-full">
           {columns.map((col) => (
             <div class="overflow-hidden h-full">
               <div
-                data-hero-col
-                data-dir={col.dir}
-                class:list={['hero-scroll-col flex flex-col will-change-transform', col.stagger]}
+                data-parallax-col
+                data-parallax-speed={col.parallaxSpeed}
+                class:list={['will-change-transform', col.offsetClass]}
               >
-                {col.items.map((t) => (
-                  <div
-                    class="group mb-3 sm:mb-4 flex aspect-square flex-col items-center justify-center rounded-[20px] border border-white/12 p-3 sm:p-4 text-center transition-all duration-300 hover:border-white/35 hover:scale-[1.03] shrink-0 select-none"
-                    style={`background: ${t.glow};`}
-                  >
-                    <svg
-                      viewBox="0 0 24 24"
-                      class="h-8 w-8 sm:h-10 sm:w-10 transition-transform duration-300 group-hover:-translate-y-0.5"
-                      fill={t.color}
-                      role="img"
-                      aria-label={t.name}
+                <div class={col.trackClass} style={col.trackStyle}>
+                  {col.items.map((t) => (
+                    <div
+                      class="group mb-3 sm:mb-4 flex aspect-square flex-col items-center justify-center rounded-[22px] border border-white/12 p-3 sm:p-4 lg:p-5 text-center transition-all duration-300 hover:border-white/35 hover:scale-[1.03] shrink-0 select-none"
+                      style={`background: ${t.glow};`}
                     >
-                      <path d={t.icon.path} />
-                    </svg>
-                    <span class="mt-2.5 text-[10px] sm:text-xs font-medium text-white/85 leading-tight">
-                      {t.name}
-                    </span>
-                  </div>
-                ))}
+                      <svg
+                        viewBox="0 0 24 24"
+                        class="h-10 w-10 sm:h-12 sm:w-12 lg:h-[52px] lg:w-[52px] transition-transform duration-300 group-hover:-translate-y-0.5"
+                        fill={t.color}
+                        role="img"
+                        aria-label={t.name}
+                      >
+                        <path d={t.icon.path} />
+                      </svg>
+                      <span class="mt-2.5 text-[11px] sm:text-xs font-medium text-white/90 leading-tight">
+                        {t.name}
+                      </span>
+                    </div>
+                  ))}
+                  {/* Seamless loop duplicate */}
+                  {col.items.map((t) => (
+                    <div
+                      aria-hidden="true"
+                      class="group mb-3 sm:mb-4 flex aspect-square flex-col items-center justify-center rounded-[22px] border border-white/12 p-3 sm:p-4 lg:p-5 text-center transition-all duration-300 hover:border-white/35 hover:scale-[1.03] shrink-0 select-none"
+                      style={`background: ${t.glow};`}
+                    >
+                      <svg
+                        viewBox="0 0 24 24"
+                        class="h-10 w-10 sm:h-12 sm:w-12 lg:h-[52px] lg:w-[52px] transition-transform duration-300 group-hover:-translate-y-0.5"
+                        fill={t.color}
+                      >
+                        <path d={t.icon.path} />
+                      </svg>
+                      <span class="mt-2.5 text-[11px] sm:text-xs font-medium text-white/90 leading-tight">
+                        {t.name}
+                      </span>
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
           ))}
@@ -296,23 +328,44 @@ const recIcons: Record<string, { icon?: SimpleIcon; color: string }> = {
 </section>
 
 <script define:vars={{ words: profile.rotatingWords }}>
-  const el = document.getElementById('rotating-word');
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (el && !reduced && words.length > 1) {
+  function startRotatingWord() {
+    const el = document.getElementById('rotating-word');
+    if (!el || !Array.isArray(words) || words.length < 2) return;
+    if (el.dataset.rotatingStarted === 'true') return;
+    el.dataset.rotatingStarted = 'true';
+
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let idx = 0;
+
     const timer = window.setInterval(() => {
       el.style.opacity = '0';
-      el.style.transform = 'translateY(14px)';
+      if (!reduced) {
+        el.style.filter = 'blur(4px)';
+        el.style.transform = 'translateY(16px)';
+      }
+
       window.setTimeout(() => {
         idx = (idx + 1) % words.length;
         el.textContent = words[idx];
-        el.style.transform = 'translateY(-14px)';
+        if (!reduced) {
+          el.style.transform = 'translateY(-16px)';
+        }
         requestAnimationFrame(() => {
           el.style.opacity = '1';
-          el.style.transform = 'translateY(0)';
+          if (!reduced) {
+            el.style.filter = 'blur(0px)';
+            el.style.transform = 'translateY(0)';
+          }
         });
-      }, 240);
-    }, 2400);
+      }, 280);
+    }, 2000);
+
     window.addEventListener('beforeunload', () => window.clearInterval(timer), { once: true });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', startRotatingWord, { once: true });
+  } else {
+    startRotatingWord();
   }
 </script>
