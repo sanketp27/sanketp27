@@ -75,11 +75,11 @@ export function initFudaliMotion(): () => void {
       const raw = Math.min(1, Math.max(0, -rect.top / total));
       track.style.setProperty('--progress', raw.toFixed(4));
 
-      // Only scrub hero columns inside the pinned desktop sticky layout (>= 1024px)
-      const isDesktop = window.innerWidth >= 1024;
+      // Scrub hero columns on tablet, split-pane preview, and desktop (>= 768px)
+      const isSplitLayout = window.innerWidth >= 768;
       heroScrollCols.forEach((col) => {
         if (!track.contains(col)) return;
-        if (!isDesktop) {
+        if (!isSplitLayout) {
           col.style.transform = '';
           return;
         }
