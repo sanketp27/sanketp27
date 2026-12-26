@@ -1,0 +1,141 @@
+---
+import type { Project } from '../lib/types';
+import { withBase } from '../lib/paths';
+import { PROJECT_CATEGORY_SHORT, PROJECT_STATUS_META } from '../lib/labels';
+
+interface Props {
+  projects: Project[];
+}
+
+const { projects } = Astro.props;
+---
+
+<section
+  id="projects"
+  data-works-curtain
+  class="relative z-20 bg-[#d1d3dd] text-black py-16 md:py-24 overflow-x-clip will-change-[border-radius]"
+  style="border-top-left-radius: 80px; border-top-right-radius: 80px;"
+>
+  <div class="flex flex-col justify-center">
+    <!-- Header row -->
+    <div class="mx-auto w-full max-w-7xl px-6 md:px-10 mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-[0.14em] text-accent-primary">
+          Selected Work
+        </p>
+        <h2 class="mt-2 font-display text-4xl sm:text-5xl md:text-6xl font-light tracking-[-0.03em] leading-[1.02]">
+          Scroll through the builds
+        </h2>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <!-- Arrow controls matching Fudali Studio #works -->
+        <div class="flex items-center gap-2" aria-label="Scroll projects">
+          <button
+            type="button"
+            data-works-prev
+            aria-label="Previous project"
+            class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-black/15 bg-white/70 text-black backdrop-blur hover:bg-white hover:border-black/40 disabled:opacity-35 disabled:cursor-not-allowed transition-all"
+          >
+            <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 12H5" />
+              <path d="m12 19-7-7 7-7" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            data-works-next
+            aria-label="Next project"
+            class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-black/15 bg-white/70 text-black backdrop-blur hover:bg-white hover:border-black/40 disabled:opacity-35 disabled:cursor-not-allowed transition-all"
+          >
+            <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+
+        <a
+          href={withBase('/projects')}
+          class="inline-flex items-center gap-2 rounded-full border border-black/15 bg-white/70 px-4 py-2.5 text-xs font-semibold text-black hover:border-accent-primary hover:text-accent-primary transition-colors"
+        >
+          All Projects ↗
+        </a>
+      </div>
+    </div>
+
+    <!-- Normal horizontal swipe/arrow carousel (no vertical scroll-jacking, matching Fudali #works) -->
+    <div
+      data-works-viewport
+      class="w-full overflow-x-auto scroll-smooth px-6 md:px-10 pb-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+    >
+      <div class="flex gap-6 w-max">
+        {projects.map((project) => {
+          const categoryLabel = PROJECT_CATEGORY_SHORT[project.category];
+          const statusMeta = PROJECT_STATUS_META[project.status];
+          return (
+            <article class="group fudali-card bg-white overflow-hidden flex flex-col w-[290px] sm:w-[330px] lg:w-[360px] shrink-0">
+              <a href={withBase(`/projects/${project.slug}`)} class="flex flex-col h-full">
+                <div class="relative aspect-[585/780] w-full overflow-hidden bg-[#0b0916]">
+                  <img
+                    data-works-img
+                    src={withBase(project.image)}
+                    alt={`${project.title} — ${project.subtitle}`}
+                    width="585"
+                    height="780"
+                    loading="lazy"
+                    class="h-full w-full object-cover will-change-transform transition-transform duration-700 ease-fudali group-hover:scale-[1.06]"
+                    style="transform: translate3d(0, -10px, 0) scale(1.04);"
+                  />
+                  <div class="absolute left-4 top-4 flex flex-wrap gap-2">
+                    <span class="rounded-full bg-white/90 backdrop-blur px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-accent-ink">
+                      {categoryLabel}
+                    </span>
+                    {statusMeta?.showOnCard && (
+                      <span class:list={['rounded-full px-3 py-1 text-[10px] font-semibold uppercase tracking-wider shadow-sm', statusMeta.className]}>
+                        {statusMeta.pill}
+                      </span>
+                    )}
+                  </div>
+                </div>
+                <div class="p-5 flex-1 flex flex-col justify-between">
+                  <div>
+                    <div class="flex items-start justify-between gap-2">
+                      <h3 class="font-display text-xl font-bold text-black group-hover:text-accent-primary transition-colors">
+                        {project.title}
+                      </h3>
+                      <span class="shrink-0 rounded-full bg-accent-tint px-2.5 py-0.5 text-[11px] font-semibold text-accent-ink tabular-nums">
+                        {project.metric.value}
+                      </span>
+                    </div>
+                    <p class="mt-1.5 text-xs text-muted leading-relaxed">{project.subtitle}</p>
+                  </div>
+                  <div class="mt-4 pt-3 border-t border-borderSubtle/70 flex items-center justify-between text-xs font-semibold text-black group-hover:text-accent-primary">
+                    <span>{project.stack[0]}</span>
+                    <span>View ↗</span>
+                  </div>
+                </div>
+              </a>
+            </article>
+          );
+        })}
+
+        <!-- Final CTA card -->
+        <a
+          href={withBase('/projects')}
+          class="group flex flex-col items-center justify-center text-center w-[280px] sm:w-[300px] shrink-0 rounded-[24px] border border-dashed border-black/20 bg-white/55 hover:bg-white p-8 transition-colors"
+        >
+          <span class="flex h-12 w-12 items-center justify-center rounded-full bg-accent-primary text-white text-xl transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1">
+            ↗
+          </span>
+          <span class="mt-5 font-display text-2xl font-bold text-black">
+            Filter all projects
+          </span>
+          <span class="mt-2 text-sm text-muted">
+            Personal · Social · Professional
+          </span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

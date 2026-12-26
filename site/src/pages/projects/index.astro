@@ -1,0 +1,77 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import projects from '../../data/projects.json';
+import type { Project } from '../../lib/types';
+
+const allProjects = projects as Project[];
+const categories = [
+  { key: 'all', label: 'All' },
+  { key: 'personal', label: 'Personal' },
+  { key: 'social', label: 'Social' },
+  { key: 'professional', label: 'Professional' },
+];
+---
+
+<BaseLayout title="Projects — Sanket Patil" activePath="/projects">
+  <section class="mx-auto max-w-6xl px-6 md:px-10 pt-16 md:pt-20">
+    <div data-appear="hero-up" class="max-w-3xl">
+      <p class="text-xs font-semibold uppercase tracking-[0.14em] text-accent-primary">
+        Project Catalog
+      </p>
+      <h1 class="mt-3 font-display text-5xl sm:text-6xl font-bold leading-[1.0] tracking-tight">
+        Selected work across <span class="text-accent-primary">AI &amp; delivery.</span>
+      </h1>
+      <p class="mt-5 text-base md:text-lg text-muted leading-relaxed">
+        Personal engineering builds, upcoming social initiatives, and professional delivery projects including placeholders for <strong>tarmic-pharma</strong> and <strong>medlog</strong>.
+      </p>
+    </div>
+
+    <!-- Filter pills -->
+    <div
+      role="tablist"
+      aria-label="Filter projects by category"
+      class="mt-10 flex flex-wrap items-center gap-2"
+    >
+      {categories.map((cat, idx) => (
+        <button
+          type="button"
+          role="tab"
+          aria-selected={idx === 0 ? 'true' : 'false'}
+          data-filter-btn={cat.key}
+          class:list={[
+            'rounded-full px-5 py-2.5 text-sm font-medium border transition-all duration-300',
+            idx === 0
+              ? 'bg-black text-white border-black'
+              : 'bg-white text-muted border-borderSubtle hover:border-accent-primary hover:text-black',
+          ]}
+        >
+          {cat.label}
+        </button>
+      ))}
+    </div>
+
+    <!-- Projects grid -->
+    <div id="projects-grid" class="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {allProjects.map((project, i) => (
+        <ProjectCard project={project} index={i} />
+      ))}
+    </div>
+
+    <!-- Empty state (shown when a filter such as Social has no entries yet) -->
+    <div
+      id="projects-empty"
+      class="hidden mt-10 rounded-[24px] border border-dashed border-borderSubtle bg-[#f8f8fc] p-12 text-center"
+    >
+      <p class="font-display text-2xl font-bold text-black">Coming soon in this category</p>
+      <p class="mt-2 text-sm text-muted max-w-md mx-auto">
+        No projects are published here yet. Social and community builds will be added in an upcoming update.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { initFilterPills } from '../../scripts/filters-ui';
+  initFilterPills('data-filter-btn', '[data-project-card]', 'data-category', 'projects-empty');
+</script>

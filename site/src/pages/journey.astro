@@ -1,0 +1,130 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import MetricsStrip from '../components/MetricsStrip.astro';
+import JourneyTimeline from '../components/JourneyTimeline.astro';
+import journey from '../data/journey.json';
+import profile from '../data/profile.json';
+import { sortJourneyChronological } from '../lib/filters';
+import type { JourneyEntry } from '../lib/types';
+
+const sorted = sortJourneyChronological(journey as JourneyEntry[]);
+const jobsCount = sorted.filter((e) => e.kind === 'job').length;
+const hackathonsCount = sorted.filter((e) => e.kind === 'hackathon').length;
+const certsCount = sorted.filter((e) => e.kind === 'certification').length;
+
+const stats = [
+  { value: `${jobsCount}`, label: 'Professional roles' },
+  { value: `${hackathonsCount}`, label: 'Hackathons featured' },
+  { value: `${certsCount}`, label: 'Verified certifications' },
+  { value: `${profile.badgeCounts.googleCombined}`, label: 'Combined MS Learn & Google badges' },
+];
+
+const certGroups = Array.from(
+  sorted
+    .filter((e) => e.kind === 'certification')
+    .reduce((map, entry) => {
+      const key = entry.group ?? entry.organization;
+      const list = map.get(key) ?? [];
+      list.push(entry);
+      map.set(key, list);
+      return map;
+    }, new Map<string, JourneyEntry[]>())
+);
+
+const filters = [
+  { key: 'all', label: 'All Milestones' },
+  { key: 'job', label: 'Jobs' },
+  { key: 'hackathon', label: 'Hackathons' },
+  { key: 'certification', label: 'Certifications' },
+];
+---
+
+<BaseLayout title="Professional Journey — Sanket Patil" activePath="/journey">
+  <section class="mx-auto max-w-6xl px-6 md:px-10 pt-16 md:pt-20">
+    <div data-appear="hero-up" class="max-w-3xl">
+      <p class="text-xs font-semibold uppercase tracking-[0.14em] text-accent-primary">
+        Professional Journey
+      </p>
+      <h1 class="mt-3 font-display text-5xl sm:text-6xl font-bold leading-[1.0] tracking-tight">
+        Roles, hackathons &amp; <span class="text-accent-primary">certifications.</span>
+      </h1>
+      <p class="mt-5 text-base md:text-lg text-muted leading-relaxed">
+        A chronological view of my engineering path—combining full-time AI engineering at {profile.company}, hackathon sprints, and verified cloud &amp; Agentic AI credentials.
+      </p>
+    </div>
+
+    <div class="mt-10">
+      <MetricsStrip stats={stats} />
+    </div>
+
+    <!-- Filter bar -->
+    <div class="mt-14 flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter journey entries">
+      {filters.map((f, idx) => (
+        <button
+          type="button"
+          role="tab"
+          aria-selected={idx === 0 ? 'true' : 'false'}
+          data-journey-filter={f.key}
+          class:list={[
+            'rounded-full px-5 py-2.5 text-sm font-medium border transition-all duration-300',
+            idx === 0
+              ? 'bg-black text-white border-black'
+              : 'bg-white text-muted border-borderSubtle hover:border-accent-primary hover:text-black',
+          ]}
+        >
+          {f.label}
+        </button>
+      ))}
+    </div>
+
+    <div class="mt-10">
+      <!-- Placeholder closes section so JourneyTimeline spans full viewport width -->
+    </div>
+  </section>
+
+  <JourneyTimeline entries={sorted} />
+
+  <!-- Grouped certifications showcase -->
+  <section class="bg-black text-white mt-24 py-20 px-6 md:px-10">
+    <div class="mx-auto max-w-6xl">
+      <div data-reveal class="mb-12">
+        <p class="text-xs font-semibold uppercase tracking-[0.14em] text-accent-soft">
+          Verified Profiles
+        </p>
+        <h2 class="mt-2 font-display text-4xl sm:text-5xl font-bold">
+          Certifications by issuer
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        {certGroups.map(([group, items]) => (
+          <div data-reveal class="fudali-card-dark p-6">
+            <h3 class="font-display text-xl font-bold text-white">{group}</h3>
+            <ul class="mt-4 space-y-3">
+              {items.map((cert) => (
+                <li class="border-t border-white/10 pt-3 first:border-t-0 first:pt-0">
+                  <p class="text-sm font-medium text-white/95">{cert.title}</p>
+                  {cert.verifyUrl && (
+                    <a
+                      href={cert.verifyUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="mt-1 inline-block text-xs text-accent-soft hover:text-white transition-colors"
+                    >
+                      View credential ↗
+                    </a>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { initFilterPills } from '../scripts/filters-ui';
+  initFilterPills('data-journey-filter', '[data-journey-entry]', 'data-kind');
+</script>

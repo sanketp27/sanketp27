@@ -1,0 +1,45 @@
+{
+  "enabled": false,
+  "statusNote": "Phase 2 booking links coming soon — open for discussion via email or LinkedIn today.",
+  "offerings": [
+    {
+      "id": "project-consultation",
+      "title": "Project Consultation",
+      "tagline": "Scope, architecture & delivery review",
+      "description": "Focused technical discussions to validate architecture, unblock delivery bottlenecks, and map out reliable build milestones.",
+      "topics": [
+        "System architecture & stack choices",
+        "MVP scoping & milestone breakdown",
+        "Codebase & pipeline review"
+      ],
+      "durationLabel": "Discussion · Calendar link coming soon",
+      "bookingUrl": ""
+    },
+    {
+      "id": "ai-consultation",
+      "title": "AI Consultation",
+      "tagline": "Applied AI, RAG & agent engineering",
+      "description": "Hands-on guidance on designing grounded language model workflows, multi-agent systems, evaluation harnesses, and observability.",
+      "topics": [
+        "RAG & semantic retrieval design",
+        "Agent orchestration (ADK, MCP, LangGraph)",
+        "Evaluation, guardrails & OpenTelemetry tracing"
+      ],
+      "durationLabel": "Discussion · Calendar link coming soon",
+      "bookingUrl": ""
+    },
+    {
+      "id": "ai-adoption-consultation",
+      "title": "AI Adoption Consultation",
+      "tagline": "Practical roadmaps for teams",
+      "description": "Pragmatic strategy for teams moving from experiments to dependable AI workflows—prioritizing ROI, data readiness, and operational safety.",
+      "topics": [
+        "Use-case discovery & prioritization",
+        "Data readiness & LLM Ops foundations",
+        "Team enablement & safe rollout planning"
+      ],
+      "durationLabel": "Discussion · Calendar link coming soon",
+      "bookingUrl": ""
+    }
+  ]
+}

@@ -1,0 +1,362 @@
+---
+import {
+  siModelcontextprotocol,
+  siLangchain,
+  siLanggraph,
+  siGooglegemini,
+  siMistralai,
+  siClaude,
+  siCrewai,
+  siVllm,
+  siNvidia,
+  siPython,
+  siOpenjdk,
+  siJavascript,
+  siGo,
+  siPostgresql,
+  siMongodb,
+  siRedis,
+  siSqlite,
+  siTensorflow,
+  siPytorch,
+  siKeras,
+  siScikitlearn,
+  siApachespark,
+  siNumpy,
+  siPandas,
+  siPydantic,
+  siUv,
+  siElasticsearch,
+  siSpringboot,
+  siFastapi,
+  siFlask,
+  siAngular,
+  siReact,
+  siGooglecloud,
+  siDocker,
+  siKubernetes,
+  siLinux,
+  siMlflow,
+  siOpentelemetry,
+  siGithub,
+  siGit,
+  siGithubactions,
+  siNotion,
+  siGoogle,
+  type SimpleIcon,
+} from 'simple-icons';
+import profile from '../data/profile.json';
+import { withBase } from '../lib/paths';
+
+interface Tile {
+  name: string;
+  icon: SimpleIcon;
+  color: string;
+  glow: string;
+}
+
+const tile = (name: string, icon: SimpleIcon, color: string, rgb: string): Tile => ({
+  name,
+  icon,
+  color,
+  glow: `radial-gradient(circle at 50% 38%, rgba(${rgb}, 0.30), rgba(14, 15, 22, 0.94) 72%)`,
+});
+
+// Exact skills from Sanket Patil's resume + Go (42 icons = 3 columns × 14)
+const allTiles: Tile[] = [
+  // LLM & GenAI + Agentic
+  tile('MCP', siModelcontextprotocol, '#e0e3ff', '113, 99, 241'),
+  tile('LangGraph', siLanggraph, '#7fc8ff', '127, 200, 255'),
+  tile('LangChain', siLangchain, '#7fc8ff', '127, 200, 255'),
+  tile('Google Gemini', siGooglegemini, '#a78bfa', '142, 117, 178'),
+  tile('Mistral', siMistralai, '#fb923c', '250, 82, 15'),
+  tile('Claude', siClaude, '#d97757', '217, 119, 87'),
+  tile('CrewAI', siCrewai, '#ff6b4a', '255, 90, 80'),
+  tile('vLLM', siVllm, '#facc15', '253, 181, 21'),
+  tile('NVIDIA Agentic AI', siNvidia, '#76b900', '118, 185, 0'),
+  // Programming (+ extra Go)
+  tile('Python', siPython, '#60a5fa', '55, 118, 171'),
+  tile('Go', siGo, '#38bdf8', '0, 173, 216'),
+  tile('Java', siOpenjdk, '#fb923c', '237, 139, 0'),
+  tile('JavaScript', siJavascript, '#facc15', '247, 223, 30'),
+  // Data
+  tile('PostgreSQL', siPostgresql, '#60a5fa', '65, 105, 225'),
+  tile('MongoDB', siMongodb, '#4ade80', '71, 162, 72'),
+  tile('Redis', siRedis, '#f87171', '220, 56, 45'),
+  tile('SQLite', siSqlite, '#38bdf8', '0, 59, 87'),
+  // ML
+  tile('PyTorch', siPytorch, '#ff6b4a', '238, 76, 44'),
+  tile('TensorFlow', siTensorflow, '#fb923c', '255, 111, 0'),
+  tile('Keras', siKeras, '#f87171', '208, 0, 0'),
+  tile('Scikit-Learn', siScikitlearn, '#fb923c', '247, 147, 30'),
+  tile('PySpark', siApachespark, '#fb923c', '226, 90, 28'),
+  tile('NumPy', siNumpy, '#60a5fa', '77, 171, 207'),
+  tile('Pandas', siPandas, '#a78bfa', '19, 7, 84'),
+  tile('Pydantic', siPydantic, '#f472b6', '233, 32, 99'),
+  tile('uv', siUv, '#c084fc', '222, 95, 233'),
+  // Search & Vector DBs
+  tile('Elasticsearch', siElasticsearch, '#2dd4bf', '0, 191, 179'),
+  // Web Frameworks
+  tile('FastAPI', siFastapi, '#2dd4bf', '0, 150, 136'),
+  tile('Spring Boot', siSpringboot, '#4ade80', '109, 179, 63'),
+  tile('Flask', siFlask, '#e2e8f0', '148, 163, 184'),
+  tile('AngularJS', siAngular, '#fb7185', '221, 0, 49'),
+  tile('React', siReact, '#38bdf8', '97, 218, 251'),
+  // Cloud & DevOps
+  tile('Google Cloud', siGooglecloud, '#60a5fa', '66, 133, 244'),
+  tile('Docker', siDocker, '#38bdf8', '36, 150, 237'),
+  tile('Kubernetes', siKubernetes, '#60a5fa', '50, 108, 229'),
+  tile('Linux', siLinux, '#fde047', '252, 198, 36'),
+  // LLMOps / MLOps & Tools
+  tile('MLflow', siMlflow, '#38bdf8', '1, 148, 226'),
+  tile('OpenTelemetry', siOpentelemetry, '#e2e8f0', '148, 163, 184'),
+  tile('GitHub', siGithub, '#f1f5f9', '148, 163, 184'),
+  tile('Git', siGit, '#fb7185', '240, 80, 50'),
+  tile('CI/CD', siGithubactions, '#60a5fa', '32, 136, 255'),
+  tile('Notion', siNotion, '#f1f5f9', '148, 163, 184'),
+];
+
+const columns = [
+  {
+    items: allTiles.filter((_, i) => i % 3 === 0),
+    trackClass: 'wall-track-up',
+    offsetClass: 'mt-0',
+    trackStyle: 'animation-delay: 0s;',
+    parallaxSpeed: '-0.35',
+  },
+  {
+    items: allTiles.filter((_, i) => i % 3 === 1),
+    trackClass: 'wall-track-down',
+    offsetClass: '-mt-[96px]',
+    trackStyle: 'animation-delay: -8s;',
+    parallaxSpeed: '0.35',
+  },
+  {
+    items: allTiles.filter((_, i) => i % 3 === 2),
+    trackClass: 'wall-track-up',
+    offsetClass: '-mt-[48px]',
+    trackStyle: 'animation-delay: -16s;',
+    parallaxSpeed: '-0.25',
+  },
+];
+
+const recIcons: Record<string, { icon?: SimpleIcon; color: string }> = {
+  G: { icon: siGoogle, color: '#60a5fa' },
+  'AZ · OR': { color: '#7dd3fc' },
+  NV: { icon: siNvidia, color: '#76b900' },
+};
+---
+
+<section
+  id="top"
+  class="relative md:sticky md:top-0 z-10 bg-black text-white md:h-screen md:overflow-hidden"
+>
+  <div class="relative md:h-full">
+    <!-- Top corner bar: pinned fixed like reference video, mix-blend-difference keeps wordmark legible over light & dark sections -->
+    <div class="pointer-events-none fixed top-0 left-0 right-0 z-50 flex items-start justify-between px-6 sm:px-10 pt-5">
+      <a
+        href={withBase('/')}
+        data-appear="nav"
+        class="pointer-events-auto font-display text-sm sm:text-[15px] font-medium uppercase leading-[1.08] tracking-[0.04em] text-white mix-blend-difference hover:opacity-75 transition-opacity"
+      >
+        <span class="block">SANKET</span>
+        <span class="flex items-center gap-2">
+          <span>PATIL</span>
+          <span class="text-[11px] opacity-75">©</span>
+        </span>
+      </a>
+
+      <div data-appear="nav" class="pointer-events-auto flex items-center gap-2">
+        <a
+          href={withBase('/journey')}
+          class="inline-flex items-center rounded-full border border-white/15 bg-black/70 backdrop-blur-md px-3.5 sm:px-4 py-2 text-xs font-medium text-white/90 hover:border-accent-soft hover:text-white transition-colors"
+        >
+          Journey
+        </a>
+        <a
+          href="#contact"
+          class="inline-flex items-center gap-2.5 rounded-full bg-white pl-2.5 pr-4 py-1.5 text-sm font-semibold text-black shadow-[0_14px_34px_-12px_rgba(0,0,0,0.6)] hover:bg-accent-tint transition-colors duration-300"
+        >
+          <span class="relative flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-accent-primary to-accent-ink text-[11px] font-bold text-white">
+            SP
+            <span class="status-dot-live absolute -right-0.5 -bottom-0.5 h-2.5 w-2.5 rounded-full border-2 border-white" aria-hidden="true"></span>
+          </span>
+          <span>Let’s Talk</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Split Hero: Left Headline/Recognition + Right 3-Column Scroll-Scrubbed Icon Wall -->
+    <div class="grid grid-cols-1 md:grid-cols-12 md:min-h-screen md:h-full">
+      <!-- Left Column -->
+      <div class="md:col-span-6 flex flex-col justify-between px-6 sm:px-8 lg:px-12 pt-28 pb-10 lg:pb-12">
+        <div data-appear="hero-up" class="my-auto py-8 lg:py-0">
+          <h1 class="font-display text-[40px] sm:text-5xl md:text-[40px] lg:text-[56px] xl:text-[72px] font-light uppercase leading-[0.96] tracking-[-0.03em] text-white">
+            <span class="block">Building AI</span>
+            <span class="block">Systems</span>
+            <span class="block">Built For</span>
+            <span class="block mt-1 relative h-[1.18em] overflow-hidden text-accent-primary font-normal">
+              <span
+                id="rotating-word"
+                class="inline-block will-change-transform transition-all duration-500 ease-fudali"
+              >
+                {profile.rotatingWords[0]}
+              </span>
+            </span>
+          </h1>
+        </div>
+
+        <!-- Bottom-left Awards & Recognition lockup -->
+        <div data-appear="fade" class="pt-8 border-t border-white/10">
+          <p class="text-xs font-medium text-silver/80 mb-5">Awards &amp; Recognition</p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+            {profile.recognitions.map((item) => {
+              const meta = recIcons[item.badge];
+              return (
+                <div>
+                  <div class="flex items-center gap-2">
+                    <span class="font-display text-xl font-medium text-white tabular-nums">
+                      {item.count}
+                    </span>
+                    {meta?.icon ? (
+                      <span class="inline-flex h-5 w-5 items-center justify-center rounded bg-white/10 p-1">
+                        <svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill={meta.color} aria-hidden="true">
+                          <path d={meta.icon.path} />
+                        </svg>
+                      </span>
+                    ) : (
+                      <span class="inline-flex h-5 items-center justify-center rounded border border-white/20 bg-white/10 px-1.5 text-[9px] font-bold tracking-wider text-sky-300">
+                        {item.badge}
+                      </span>
+                    )}
+                  </div>
+                  <p class="mt-2 text-xs font-semibold text-white/95">{item.title}</p>
+                  <p class="mt-0.5 text-[11px] text-muted">{item.subtitle}</p>
+                </div>
+              );
+            })}
+          </div>
+
+          <div class="mt-8 flex flex-wrap items-center gap-3 text-sm">
+            <a
+              href="#projects"
+              class="underline underline-offset-4 decoration-white/60 text-white hover:text-accent-soft hover:decoration-accent-soft transition-colors"
+            >
+              View Projects
+            </a>
+            <span class="text-muted">or</span>
+            <a
+              href={withBase('/services')}
+              class="inline-flex items-center gap-1.5 underline underline-offset-4 decoration-white/60 text-white hover:text-accent-soft hover:decoration-accent-soft transition-colors"
+            >
+              <span>Explore Services</span>
+              <span class="text-accent-soft" aria-hidden="true">↳</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: 3-Column Larger Auto-Scrolling Official Icon Wall (alternating up/down/up + scroll parallax) -->
+      <div class="wall-viewport md:col-span-6 relative h-[68vh] sm:h-[76vh] md:h-screen overflow-hidden px-4 sm:px-6 lg:pr-8 lg:pl-4">
+        <div class="grid grid-cols-3 gap-3 sm:gap-4 h-full">
+          {columns.map((col) => (
+            <div class="overflow-hidden h-full">
+              <div
+                data-parallax-col
+                data-parallax-speed={col.parallaxSpeed}
+                class:list={['will-change-transform', col.offsetClass]}
+              >
+                <div class={col.trackClass} style={col.trackStyle}>
+                  {[false, true].map((isClone) =>
+                    col.items.map((t) => (
+                      <div
+                        aria-hidden={isClone ? 'true' : undefined}
+                        class="group mb-3 sm:mb-4 flex aspect-square flex-col items-center justify-center rounded-[22px] border border-white/12 p-3 sm:p-4 lg:p-5 text-center transition-all duration-300 hover:border-white/35 hover:scale-[1.03] shrink-0 select-none"
+                        style={`background: ${t.glow};`}
+                      >
+                        <svg
+                          viewBox="0 0 24 24"
+                          class="h-10 w-10 sm:h-12 sm:w-12 lg:h-[52px] lg:w-[52px] transition-transform duration-300 group-hover:-translate-y-0.5"
+                          fill={t.color}
+                          role={isClone ? undefined : 'img'}
+                          aria-label={isClone ? undefined : t.name}
+                        >
+                          <path d={t.icon.path} />
+                        </svg>
+                        <span class="mt-2.5 text-[11px] sm:text-xs font-medium text-white/90 leading-tight">
+                          {t.name}
+                        </span>
+                      </div>
+                    ))
+                  )}
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <!-- Top & bottom black vignette fades -->
+        <div
+          aria-hidden="true"
+          class="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-black via-black/50 to-transparent"
+        ></div>
+        <div
+          aria-hidden="true"
+          class="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black via-black/60 to-transparent"
+        ></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script define:vars={{ words: profile.rotatingWords }}>
+  function startRotatingWord() {
+    const el = document.getElementById('rotating-word');
+    if (!el || !Array.isArray(words) || words.length < 2) return;
+    if (el.dataset.rotatingStarted === 'true') return;
+    el.dataset.rotatingStarted = 'true';
+
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let idx = 0;
+    let swapTimer = 0;
+
+    const timer = window.setInterval(() => {
+      el.style.opacity = '0';
+      if (!reduced) {
+        el.style.filter = 'blur(4px)';
+        el.style.transform = 'translateY(16px)';
+      }
+
+      swapTimer = window.setTimeout(() => {
+        idx = (idx + 1) % words.length;
+        el.textContent = words[idx];
+        if (!reduced) {
+          el.style.transform = 'translateY(-16px)';
+        }
+        requestAnimationFrame(() => {
+          el.style.opacity = '1';
+          if (!reduced) {
+            el.style.filter = 'blur(0px)';
+            el.style.transform = 'translateY(0)';
+          }
+        });
+      }, 280);
+    }, 2000);
+
+    window.addEventListener(
+      'pagehide',
+      () => {
+        window.clearInterval(timer);
+        if (swapTimer) window.clearTimeout(swapTimer);
+      },
+      { once: true }
+    );
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', startRotatingWord, { once: true });
+  } else {
+    startRotatingWord();
+  }
+</script>

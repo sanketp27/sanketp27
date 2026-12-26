@@ -1,0 +1,35 @@
+/* Design tokens extracted from Fudali Studio reference HTML */
+:root {
+  /* Primary electric-violet scale */
+  --accent-soft: #9188ec;
+  --accent-bright: #8481f8;
+  --accent-primary: #7163f1;
+  --accent-deep: #4d3dd9;
+  --accent-royal: #3c30a3;
+  --accent-ink: #241b4b;
+  --accent-ink-70: #241b4bb3;
+  --accent-tint: #e0e3ff;
+
+  /* Neutrals */
+  --bg-light: #ffffff;
+  --bg-dark: #000000;
+  --surface-dark: #18181b;
+  --surface-soft: #f6f6fa;
+  --border-subtle: #d1d3dd;
+  --text-muted: #85838e;
+  --text-silver: #bbbac0;
+
+  /* Semantic status */
+  --status-live: #12e110;
+  --status-mint: #72e3a1;
+
+  /* Typography — drop-in slot for licensed Nohemi later */
+  --font-display: 'Plus Jakarta Sans', 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Mona Sans', 'Inter', system-ui, -apple-system, sans-serif;
+
+  /* Exact Fudali Studio easing & radii */
+  --ease-fudali: cubic-bezier(0.44, 0, 0, 1);
+  --radius-card: 24px;
+  --radius-pill: 9999px;
+  --nav-offset: 6px;
+}
