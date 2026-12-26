@@ -1,0 +1,10 @@
+{
+  "updatedAt": null,
+  "timezone": "Asia/Kolkata",
+  "bookingLinks": {
+    "project-consultation": "",
+    "ai-consultation": "",
+    "ai-adoption-consultation": ""
+  },
+  "note": "Populated in Phase 2 via GitHub Actions with Google Calendar Appointment Schedule URLs."
+}

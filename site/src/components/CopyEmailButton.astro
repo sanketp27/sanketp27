@@ -41,13 +41,15 @@ const displayLabel = label ?? profile.email;
     const email = btn.dataset.copyEmail ?? '';
     const labelEl = btn.querySelector<HTMLElement>('[data-copy-label]');
     const originalText = labelEl?.textContent ?? email;
+    let timer = 0;
 
     btn.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(email);
         if (labelEl) {
           labelEl.textContent = 'Copied to clipboard';
-          setTimeout(() => {
+          window.clearTimeout(timer);
+          timer = window.setTimeout(() => {
             labelEl.textContent = originalText;
           }, 2000);
         }

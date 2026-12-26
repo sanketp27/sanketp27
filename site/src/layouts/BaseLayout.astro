@@ -8,12 +8,14 @@ interface Props {
   title: string;
   description?: string;
   activePath?: string;
+  hideNav?: boolean;
 }
 
 const {
   title,
   description = 'Sanket Patil — AI Engineer focused on Applied AI, AI Engineering, and AI / LLM Ops.',
   activePath = '/',
+  hideNav = false,
 } = Astro.props;
 ---
 
@@ -33,7 +35,7 @@ const {
     />
   </head>
   <body class="min-h-screen bg-white text-black font-body">
-    <Nav activePath={activePath} />
+    <Nav activePath={activePath} hideOnHome={hideNav} />
     <main>
       <slot />
     </main>

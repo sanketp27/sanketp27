@@ -14,7 +14,31 @@
   "msLearnUrl": "https://learn.microsoft.com/en-us/users/sanketp27/",
   "googleSkillsUrl": "https://www.skills.google/public_profiles/ee45022d-5ea3-4498-8486-f811f41f8346",
   "googleDevUrl": "https://g.dev/sanketp",
-  "rotatingWords": ["build", "evaluate", "deploy", "scale"],
+  "rotatingWords": ["start up", "build", "deploy", "scale"],
+  "badgeCounts": {
+    "msLearn": 121,
+    "googleCombined": 144
+  },
+  "recognitions": [
+    {
+      "count": "121×",
+      "badge": "MS",
+      "title": "Microsoft Learn badges",
+      "subtitle": "Azure AI & Agents track"
+    },
+    {
+      "count": "2×",
+      "badge": "AI",
+      "title": "Awards & Hackathons",
+      "subtitle": "L&T SuFin · Hack2skill"
+    },
+    {
+      "count": "7+",
+      "badge": "VC",
+      "title": "Verified Certifications",
+      "subtitle": "NVIDIA · Oracle · Google"
+    }
+  ],
   "bio": "AI Engineer at L&T focused on Applied AI, AI Engineering, and AI / LLM Ops. I build production systems around language models, retrieval, and agents—with deep emphasis on evaluation, deployment, observability, and reliable data pipelines.",
   "pillars": [
     {

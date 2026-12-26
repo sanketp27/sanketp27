@@ -1,6 +1,7 @@
 ---
 import type { Project } from '../lib/types';
 import { withBase } from '../lib/paths';
+import { PROJECT_CATEGORY_SHORT, PROJECT_STATUS_META } from '../lib/labels';
 
 interface Props {
   project: Project;
@@ -8,12 +9,8 @@ interface Props {
 }
 
 const { project, index = 0 } = Astro.props;
-const categoryLabel =
-  project.category === 'personal'
-    ? 'Personal'
-    : project.category === 'social'
-      ? 'Social'
-      : 'Professional';
+const categoryLabel = PROJECT_CATEGORY_SHORT[project.category];
+const statusMeta = PROJECT_STATUS_META[project.status];
 ---
 
 <article
@@ -37,14 +34,9 @@ const categoryLabel =
         <span class="rounded-full bg-white/90 backdrop-blur px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-accent-ink">
           {categoryLabel}
         </span>
-        {project.status === 'coming-soon' && (
-          <span class="rounded-full bg-black/80 backdrop-blur px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-accent-tint">
-            Coming Soon
-          </span>
-        )}
-        {project.status === 'private' && (
-          <span class="rounded-full bg-accent-ink/85 backdrop-blur px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-white">
-            Private
+        {statusMeta && (
+          <span class:list={['rounded-full backdrop-blur px-3 py-1 text-[11px] font-semibold uppercase tracking-wider', statusMeta.className]}>
+            {statusMeta.pill}
           </span>
         )}
       </div>

@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import projects from '../../data/projects.json';
 import type { Project } from '../../lib/types';
 import { withBase } from '../../lib/paths';
+import { PROJECT_CATEGORY_LONG, PROJECT_STATUS_META } from '../../lib/labels';
 
 export function getStaticPaths() {
   const list = projects as Project[];
@@ -21,12 +22,8 @@ interface Props {
 }
 
 const { project, nextProject } = Astro.props;
-const categoryLabel =
-  project.category === 'personal'
-    ? 'Personal Project'
-    : project.category === 'social'
-      ? 'Social Project'
-      : 'Professional Delivery';
+const categoryLabel = PROJECT_CATEGORY_LONG[project.category];
+const statusMeta = PROJECT_STATUS_META[project.status];
 ---
 
 <BaseLayout title={`${project.title} — Sanket Patil`} description={project.summary} activePath="/projects">
@@ -44,14 +41,9 @@ const categoryLabel =
           <span class="rounded-full bg-accent-tint px-3.5 py-1 text-xs font-semibold text-accent-ink uppercase tracking-wider">
             {categoryLabel}
           </span>
-          {project.status === 'coming-soon' && (
-            <span class="rounded-full bg-black px-3.5 py-1 text-xs font-semibold text-white uppercase tracking-wider">
-              Details Coming Soon
-            </span>
-          )}
-          {project.status === 'private' && (
-            <span class="rounded-full bg-accent-ink px-3.5 py-1 text-xs font-semibold text-white uppercase tracking-wider">
-              Private Project
+          {statusMeta && (
+            <span class:list={['rounded-full px-3.5 py-1 text-xs font-semibold uppercase tracking-wider', statusMeta.className]}>
+              {statusMeta.detailPill}
             </span>
           )}
         </div>

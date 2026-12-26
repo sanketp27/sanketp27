@@ -1,8 +1,12 @@
 import { describe, it, expect } from 'vitest';
-import projects from '../src/data/projects.json';
-import journey from '../src/data/journey.json';
+import projectsData from '../src/data/projects.json';
+import journeyData from '../src/data/journey.json';
 import services from '../src/data/services.json';
+import type { JourneyEntry, Project } from '../src/lib/types';
 import { filterProjects, filterJourney, sortJourneyChronological } from '../src/lib/filters';
+
+const projects = projectsData as Project[];
+const journey = journeyData as JourneyEntry[];
 
 describe('portfolio data & filters', () => {
   it('contains personal projects and coming-soon professional placeholders', () => {
@@ -27,14 +31,14 @@ describe('portfolio data & filters', () => {
   });
 
   it('filters projects by category and returns empty array for social until added', () => {
-    expect(filterProjects(projects as any, 'all').length).toBe(projects.length);
-    expect(filterProjects(projects as any, 'personal').length).toBeGreaterThanOrEqual(5);
-    expect(filterProjects(projects as any, 'professional').length).toBe(2);
-    expect(filterProjects(projects as any, 'social')).toEqual([]);
+    expect(filterProjects(projects, 'all').length).toBe(projects.length);
+    expect(filterProjects(projects, 'personal').length).toBeGreaterThanOrEqual(5);
+    expect(filterProjects(projects, 'professional').length).toBe(2);
+    expect(filterProjects(projects, 'social')).toEqual([]);
   });
 
   it('sorts and filters journey entries across job, hackathon, and certification', () => {
-    const sorted = sortJourneyChronological(journey as any);
+    const sorted = sortJourneyChronological(journey);
     expect(sorted[0].sortDate >= sorted[sorted.length - 1].sortDate).toBe(true);
     expect(filterJourney(sorted, 'job').length).toBeGreaterThanOrEqual(1);
     expect(filterJourney(sorted, 'hackathon').length).toBeGreaterThanOrEqual(1);
