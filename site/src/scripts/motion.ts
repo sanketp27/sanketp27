@@ -69,13 +69,14 @@ export function initFudaliMotion(): () => void {
       const raw = Math.min(1, Math.max(0, -rect.top / total));
       track.style.setProperty('--progress', raw.toFixed(4));
 
-      // Directly transform hero columns in JS so every browser repaints reliably
+      // Directly transform hero columns by their actual pixel overflow so every column fills cleanly
       heroScrollCols.forEach((col) => {
         if (!track.contains(col)) return;
-        const startPct = Number(col.dataset.startPct ?? '0');
-        const endPct = Number(col.dataset.endPct ?? '-40');
-        const pct = startPct + (endPct - startPct) * raw;
-        col.style.transform = `translate3d(0, ${pct.toFixed(2)}%, 0)`;
+        const parent = col.parentElement;
+        const overflow = Math.max(0, col.scrollHeight - (parent?.clientHeight ?? vh));
+        const dir = col.dataset.dir ?? 'up';
+        const y = dir === 'down' ? -overflow * (1 - raw) : -overflow * raw;
+        col.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0)`;
       });
     });
 
