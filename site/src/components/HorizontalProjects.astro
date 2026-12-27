@@ -13,10 +13,18 @@ const { projects } = Astro.props;
 <section
   id="projects"
   data-works-curtain
-  class="relative z-20 bg-[#d1d3dd] text-black py-16 md:py-24 overflow-x-clip will-change-[border-radius]"
-  style="border-top-left-radius: 80px; border-top-right-radius: 80px;"
+  class="relative z-20 text-black py-16 md:py-24 overflow-hidden will-change-[border-radius,transform] origin-center"
+  style="border-radius: 0px;"
 >
-  <div class="flex flex-col justify-center">
+  <!-- Apple-style frosted background layer (stays light & soft, never turns black) -->
+  <div
+    data-works-bg
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-0 bg-[#dfe1ea] will-change-[filter,background-color]"
+    style="background: radial-gradient(900px circle at 15% 20%, rgba(145, 136, 236, 0.22), transparent 55%), radial-gradient(800px circle at 85% 80%, rgba(255, 255, 255, 0.55), transparent 60%), #dfe1ea;"
+  ></div>
+
+  <div class="relative z-10 flex flex-col justify-center">
     <!-- Header row -->
     <div class="mx-auto w-full max-w-7xl px-6 md:px-10 mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
       <div>
@@ -67,14 +75,18 @@ const { projects } = Astro.props;
     <!-- Normal horizontal swipe/arrow/drag carousel (no vertical scroll-jacking, matching Fudali #works) -->
     <div
       data-works-viewport
-      class="w-full overflow-x-auto scroll-smooth px-6 md:px-10 pb-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:cursor-grab md:active:cursor-grabbing select-none"
+      class="w-full overflow-x-auto scroll-smooth px-6 md:px-10 pt-4 pb-8 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:cursor-grab md:active:cursor-grabbing select-none"
     >
       <div class="flex gap-6 w-max">
-        {projects.map((project) => {
+        {projects.map((project, idx) => {
           const categoryLabel = PROJECT_CATEGORY_SHORT[project.category];
           const statusMeta = PROJECT_STATUS_META[project.status];
           return (
-            <article class="group fudali-card bg-white overflow-hidden flex flex-col w-[290px] sm:w-[330px] lg:w-[360px] shrink-0">
+            <article
+              data-works-card
+              data-card-idx={idx}
+              class="group fudali-card bg-white overflow-hidden flex flex-col w-[290px] sm:w-[330px] lg:w-[360px] shrink-0 will-change-transform"
+            >
               <a href={withBase(`/projects/${project.slug}`)} draggable="false" class="flex flex-col h-full">
                 <div data-works-img-wrap class="relative aspect-[585/780] w-full overflow-hidden bg-[#0b0916]">
                   <img
