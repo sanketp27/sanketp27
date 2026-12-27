@@ -11,7 +11,7 @@ interface Props {
 const { items } = Astro.props;
 ---
 
-<div class="flex flex-col gap-3">
+<div class="flex flex-col gap-3" data-faq-accordion>
   {items.map((item) => (
     <details
       data-reveal
@@ -21,14 +21,93 @@ const { items } = Astro.props;
         <span>{item.question}</span>
         <span
           aria-hidden="true"
-          class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-borderSubtle text-lg leading-none transition-transform duration-300 ease-fudali group-open:rotate-45 group-open:border-accent-primary group-open:text-accent-primary"
+          class="faq-plus flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-borderSubtle text-lg leading-none transition-transform duration-300 ease-fudali group-open:rotate-45 group-open:border-accent-primary group-open:text-accent-primary"
         >
           +
         </span>
       </summary>
-      <p class="mt-4 text-sm md:text-base text-muted leading-relaxed pr-8">
-        {item.answer}
-      </p>
+      <div data-faq-panel class="overflow-hidden">
+        <p class="pt-4 text-sm md:text-base text-muted leading-relaxed pr-8">
+          {item.answer}
+        </p>
+      </div>
     </details>
   ))}
 </div>
+
+<style>
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .faq-plus {
+      transition: none !important;
+    }
+  }
+</style>
+
+<script>
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const accordions = document.querySelectorAll<HTMLElement>('[data-faq-accordion]');
+
+  accordions.forEach((root) => {
+    root.querySelectorAll<HTMLDetailsElement>('details').forEach((details) => {
+      const summary = details.querySelector<HTMLElement>('summary');
+      const panel = details.querySelector<HTMLElement>('[data-faq-panel]');
+      if (!summary || !panel || reduced) return;
+
+      let anim: Animation | null = null;
+      let isClosing = false;
+      let isExpanding = false;
+
+      summary.addEventListener('click', (e) => {
+        e.preventDefault();
+        panel.style.overflow = 'hidden';
+
+        if (isClosing || !details.open) {
+          // Open
+          if (anim) anim.cancel();
+          isClosing = false;
+          isExpanding = true;
+          const startHeight = details.open ? panel.offsetHeight : 0;
+          details.open = true;
+          const endHeight = panel.scrollHeight;
+
+          anim = panel.animate(
+            [{ height: `${startHeight}px` }, { height: `${endHeight}px` }],
+            { duration: 340, easing: 'cubic-bezier(0.44, 0, 0, 1)' }
+          );
+          anim.onfinish = () => {
+            anim = null;
+            isExpanding = false;
+            panel.style.height = '';
+          };
+          anim.oncancel = () => {
+            isExpanding = false;
+          };
+        } else if (isExpanding || details.open) {
+          // Close
+          if (anim) anim.cancel();
+          isExpanding = false;
+          isClosing = true;
+          const startHeight = panel.offsetHeight;
+
+          anim = panel.animate(
+            [{ height: `${startHeight}px` }, { height: '0px' }],
+            { duration: 280, easing: 'cubic-bezier(0.44, 0, 0, 1)' }
+          );
+          anim.onfinish = () => {
+            anim = null;
+            isClosing = false;
+            details.open = false;
+            panel.style.height = '';
+          };
+          anim.oncancel = () => {
+            isClosing = false;
+          };
+        }
+      });
+    });
+  });
+</script>

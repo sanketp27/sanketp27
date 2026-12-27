@@ -187,18 +187,19 @@ const recIcons: Record<string, { icon?: SimpleIcon; color: string }> = {
     </div>
 
     <!-- Split Hero: Left Headline/Recognition + Right 3-Column Scroll-Scrubbed Icon Wall -->
-    <div class="grid grid-cols-1 md:grid-cols-12 md:min-h-screen md:h-full">
+    <div data-hero-content class="grid grid-cols-1 md:grid-cols-12 md:min-h-screen md:h-full will-change-[transform,opacity] origin-center">
       <!-- Left Column -->
       <div class="md:col-span-6 flex flex-col justify-between px-6 sm:px-8 lg:px-12 pt-28 pb-10 lg:pb-12">
-        <div data-appear="hero-up" class="my-auto py-8 lg:py-0">
+        <div class="my-auto py-8 lg:py-0">
           <h1 class="font-display text-[40px] sm:text-5xl md:text-[40px] lg:text-[56px] xl:text-[72px] font-light uppercase leading-[0.96] tracking-[-0.03em] text-white">
-            <span class="block">Building AI</span>
-            <span class="block">Systems</span>
-            <span class="block">Built For</span>
-            <span class="block mt-1 relative h-[1.18em] overflow-hidden text-accent-primary font-normal">
+            <span class="hero-rise block" style="animation-delay: 0ms;">Building AI</span>
+            <span class="hero-rise block" style="animation-delay: 80ms;">Systems</span>
+            <span class="hero-rise block" style="animation-delay: 160ms;">Built For</span>
+            <span class="hero-rise block mt-1 relative h-[1.18em] overflow-hidden text-accent-primary font-normal" style="animation-delay: 240ms;">
               <span
                 id="rotating-word"
-                class="inline-block will-change-transform transition-all duration-500 ease-fudali"
+                class="inline-block will-change-transform"
+                style="transition: transform 0.55s var(--ease-fudali), opacity 0.45s var(--ease-fudali);"
               >
                 {profile.rotatingWords[0]}
               </span>
@@ -207,38 +208,40 @@ const recIcons: Record<string, { icon?: SimpleIcon; color: string }> = {
         </div>
 
         <!-- Bottom-left Awards & Recognition lockup -->
-        <div data-appear="fade" class="pt-8 border-t border-white/10">
-          <p class="text-xs font-medium text-silver/80 mb-5">Awards &amp; Recognition</p>
+        <div class="pt-8 border-t border-white/10">
+          <div class="hero-rise" style="animation-delay: 280ms;">
+            <p class="text-xs font-medium text-silver/80 mb-5">Awards &amp; Recognition</p>
 
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
-            {profile.recognitions.map((item) => {
-              const meta = recIcons[item.badge];
-              return (
-                <div>
-                  <div class="flex items-center gap-2">
-                    <span class="font-display text-xl font-medium text-white tabular-nums">
-                      {item.count}
-                    </span>
-                    {meta?.icon ? (
-                      <span class="inline-flex h-5 w-5 items-center justify-center rounded bg-white/10 p-1">
-                        <svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill={meta.color} aria-hidden="true">
-                          <path d={meta.icon.path} />
-                        </svg>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+              {profile.recognitions.map((item) => {
+                const meta = recIcons[item.badge];
+                return (
+                  <div>
+                    <div class="flex items-center gap-2">
+                      <span class="font-display text-xl font-medium text-white tabular-nums">
+                        {item.count}
                       </span>
-                    ) : (
-                      <span class="inline-flex h-5 items-center justify-center rounded border border-white/20 bg-white/10 px-1.5 text-[9px] font-bold tracking-wider text-sky-300">
-                        {item.badge}
-                      </span>
-                    )}
+                      {meta?.icon ? (
+                        <span class="inline-flex h-5 w-5 items-center justify-center rounded bg-white/10 p-1">
+                          <svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill={meta.color} aria-hidden="true">
+                            <path d={meta.icon.path} />
+                          </svg>
+                        </span>
+                      ) : (
+                        <span class="inline-flex h-5 items-center justify-center rounded border border-white/20 bg-white/10 px-1.5 text-[9px] font-bold tracking-wider text-sky-300">
+                          {item.badge}
+                        </span>
+                      )}
+                    </div>
+                    <p class="mt-2 text-xs font-semibold text-white/95">{item.title}</p>
+                    <p class="mt-0.5 text-[11px] text-muted">{item.subtitle}</p>
                   </div>
-                  <p class="mt-2 text-xs font-semibold text-white/95">{item.title}</p>
-                  <p class="mt-0.5 text-[11px] text-muted">{item.subtitle}</p>
-                </div>
-              );
-            })}
+                );
+              })}
+            </div>
           </div>
 
-          <div class="mt-8 flex flex-wrap items-center gap-3 text-sm">
+          <div class="hero-rise mt-8 flex flex-wrap items-center gap-3 text-sm" style="animation-delay: 400ms;">
             <a
               href="#projects"
               class="underline underline-offset-4 decoration-white/60 text-white hover:text-accent-soft hover:decoration-accent-soft transition-colors"
@@ -258,7 +261,7 @@ const recIcons: Record<string, { icon?: SimpleIcon; color: string }> = {
       </div>
 
       <!-- Right Column: 3-Column Larger Auto-Scrolling Official Icon Wall (alternating up/down/up + scroll parallax) -->
-      <div class="wall-viewport md:col-span-6 relative h-[68vh] sm:h-[76vh] md:h-screen overflow-hidden px-4 sm:px-6 lg:pr-8 lg:pl-4">
+      <div class="wall-viewport hero-wall-rise md:col-span-6 relative h-[68vh] sm:h-[76vh] md:h-screen overflow-hidden px-4 sm:px-6 lg:pr-8 lg:pl-4">
         <div class="grid grid-cols-3 gap-3 sm:gap-4 h-full">
           {columns.map((col) => (
             <div class="overflow-hidden h-full">
@@ -310,6 +313,42 @@ const recIcons: Record<string, { icon?: SimpleIcon; color: string }> = {
   </div>
 </section>
 
+<style>
+  @keyframes hero-rise-in {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 28px, 0);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  @keyframes hero-wall-in {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 48px, 0);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  .hero-rise {
+    opacity: 0;
+    animation: hero-rise-in 0.78s var(--ease-fudali) both;
+    will-change: transform, opacity;
+  }
+
+  .hero-wall-rise {
+    opacity: 0;
+    animation: hero-wall-in 0.95s var(--ease-fudali) 0.12s both;
+    will-change: transform, opacity;
+  }
+</style>
+
 <script define:vars={{ words: profile.rotatingWords }}>
   function startRotatingWord() {
     const el = document.getElementById('rotating-word');
@@ -318,31 +357,36 @@ const recIcons: Record<string, { icon?: SimpleIcon; color: string }> = {
     el.dataset.rotatingStarted = 'true';
 
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const intervalMs = reduced ? 2800 : 2000;
+    const transitionCss = 'transform 0.55s var(--ease-fudali), opacity 0.45s var(--ease-fudali)';
+    el.style.transition = transitionCss;
+
     let idx = 0;
     let swapTimer = 0;
 
     const timer = window.setInterval(() => {
+      // Slide current word UP and out of the mask
+      el.style.transition = transitionCss;
       el.style.opacity = '0';
-      if (!reduced) {
-        el.style.filter = 'blur(4px)';
-        el.style.transform = 'translateY(16px)';
-      }
+      el.style.transform = 'translate3d(0, -105%, 0)';
 
       swapTimer = window.setTimeout(() => {
         idx = (idx + 1) % words.length;
+        // Snap next word below the mask without transition
+        el.style.transition = 'none';
         el.textContent = words[idx];
-        if (!reduced) {
-          el.style.transform = 'translateY(-16px)';
-        }
+        el.style.opacity = '0';
+        el.style.transform = 'translate3d(0, 105%, 0)';
+        // Force layout so the browser registers the starting below-mask position
+        void el.offsetHeight;
+        // Slide next word UP into place
         requestAnimationFrame(() => {
+          el.style.transition = transitionCss;
           el.style.opacity = '1';
-          if (!reduced) {
-            el.style.filter = 'blur(0px)';
-            el.style.transform = 'translateY(0)';
-          }
+          el.style.transform = 'translate3d(0, 0, 0)';
         });
-      }, 280);
-    }, 2000);
+      }, 420);
+    }, intervalMs);
 
     window.addEventListener(
       'pagehide',

@@ -1,49 +1,109 @@
 ---
 import profile from '../data/profile.json';
-import CopyEmailButton from './CopyEmailButton.astro';
 import { withBase } from '../lib/paths';
+
+const marqueePhrase = 'Let’s build together ✦ Open to AI engineering discussions ✦';
 ---
 
-<footer id="contact" class="relative z-20 bg-black text-white mt-24 pt-20 pb-10 px-6 md:px-10">
-  <div class="mx-auto max-w-6xl">
-    <div
-      data-reveal
-      class="rounded-[28px] border border-white/10 bg-gradient-to-br from-[#241b4b] via-[#121024] to-black p-8 md:p-14"
+<footer
+  id="contact"
+  data-finale
+  class="relative z-20 min-h-[100svh] bg-black text-white flex flex-col justify-between overflow-hidden"
+>
+  <!-- Drifting blurred violet blobs behind content -->
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden">
+    <div class="finale-blob finale-blob-1"></div>
+    <div data-follow-blob class="finale-blob-follow-wrap">
+      <div class="finale-blob finale-blob-2"></div>
+    </div>
+  </div>
+
+  <!-- Centered main closing content -->
+  <div class="relative z-10 flex-1 flex flex-col items-center justify-center text-center px-6 md:px-10 pt-24 pb-16">
+    <p class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1 text-xs text-silver mb-8">
+      <span class="status-dot-live inline-block h-2 w-2 rounded-full" aria-hidden="true"></span>
+      <span>{profile.availabilityText}</span>
+    </p>
+
+    <h2
+      data-words
+      class="finale-headline font-display font-bold leading-[0.94] tracking-[-0.04em] text-white"
+      aria-label="Ready. Set. build."
     >
-      <p class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1 text-xs text-silver mb-6">
-        <span class="status-dot-live inline-block h-2 w-2 rounded-full" aria-hidden="true"></span>
-        <span>{profile.availabilityText}</span>
-      </p>
+      {['Ready.', 'Set.', 'build.'].map((word, i) => (
+        <span class="word" aria-hidden="true">
+          <span
+            class:list={[i === 2 && 'text-accent-soft']}
+            style={`transition-delay:${i * 260}ms`}
+          >
+            {word}
+          </span>
+        </span>
+      ))}
+    </h2>
 
-      <h2 class="font-display text-4xl sm:text-6xl md:text-7xl font-bold leading-[0.98] tracking-tight max-w-3xl">
-        Ready. Set. <span class="text-accent-soft">build.</span>
-      </h2>
-      <p class="mt-5 text-base md:text-lg text-silver max-w-xl">
-        Let’s discuss Applied AI engineering, multi-agent systems, or upcoming consultation opportunities.
-      </p>
+    <p class="mt-6 text-base md:text-lg text-silver max-w-xl">
+      Let’s discuss Applied AI engineering, multi-agent systems, or upcoming consultation opportunities.
+    </p>
 
-      <div class="mt-8 flex flex-wrap items-center gap-3">
-        <CopyEmailButton variant="dark" />
-        <a
-          href={profile.linkedinUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 rounded-full border border-white/20 px-5 py-3 text-sm font-medium text-white hover:border-accent-soft hover:text-accent-soft transition-colors"
+    <div data-actions class="mt-10 flex flex-wrap items-center justify-center gap-3.5">
+      <button
+        type="button"
+        data-finale-copy={profile.email}
+        data-magnetic
+        class="finale-copy-btn inline-flex items-center gap-3 rounded-full bg-white px-8 py-4 sm:px-10 sm:py-5 text-base sm:text-lg font-semibold text-black hover:bg-accent-tint hover:text-accent-ink transition-colors duration-300 ease-fudali will-change-transform"
+      >
+        <svg
+          class="h-5 w-5 shrink-0 opacity-75"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
         >
-          LinkedIn ↗
-        </a>
-        <a
-          href={profile.githubUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 rounded-full border border-white/20 px-5 py-3 text-sm font-medium text-white hover:border-accent-soft hover:text-accent-soft transition-colors"
-        >
-          GitHub ↗
-        </a>
+          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+        </svg>
+        <span data-finale-copy-label>{profile.email}</span>
+      </button>
+
+      <a
+        href={profile.linkedinUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 rounded-full border border-white/25 px-6 py-4 text-sm sm:text-base font-medium text-white hover:border-accent-soft hover:text-accent-soft transition-colors duration-300"
+      >
+        LinkedIn ↗
+      </a>
+      <a
+        href={profile.githubUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 rounded-full border border-white/25 px-6 py-4 text-sm sm:text-base font-medium text-white hover:border-accent-soft hover:text-accent-soft transition-colors duration-300"
+      >
+        GitHub ↗
+      </a>
+    </div>
+  </div>
+
+  <!-- Bottom marquee + legal row -->
+  <div class="relative z-10 w-full">
+    <div
+      class="finale-marquee w-full overflow-hidden border-t border-white/10 py-5 select-none"
+      aria-hidden="true"
+    >
+      <div class="finale-marquee-track">
+        {[0, 1, 2, 3].map(() => (
+          <span class="finale-marquee-item font-display text-2xl sm:text-3xl md:text-4xl font-light tracking-[-0.02em] text-white/80 whitespace-nowrap pr-8">
+            {marqueePhrase}
+          </span>
+        ))}
       </div>
     </div>
 
-    <div class="mt-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-silver">
+    <div class="mx-auto max-w-6xl px-6 md:px-10 py-6 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-silver">
       <div class="flex flex-wrap items-center gap-4">
         <span class="font-display font-semibold text-white">{profile.name}</span>
         <a href={withBase('/')} class="hover:text-white transition-colors">Home</a>
@@ -52,6 +112,7 @@ import { withBase } from '../lib/paths';
         <a href={withBase('/services')} class="hover:text-white transition-colors">Services</a>
         <a href={withBase(profile.resumePath)} download class="hover:text-white transition-colors">Resume</a>
       </div>
+      <a href="#top" data-top class="hover:text-white transition-colors">Go to top ↑</a>
       <div class="flex items-center gap-2 tabular-nums">
         <span>Based in {profile.location}</span>
         <span aria-hidden="true">·</span>
@@ -80,4 +141,271 @@ import { withBase } from '../lib/paths';
   updateClock();
   const clockTimer = window.setInterval(updateClock, 30000);
   window.addEventListener('pagehide', () => window.clearInterval(clockTimer), { once: true });
+</script>
+
+<style>
+  .finale-headline {
+    font-size: clamp(4rem, 14vw, 12rem);
+  }
+
+  .word {
+    display: block;
+    overflow: hidden;
+    vertical-align: bottom;
+    padding-bottom: 0.12em;
+  }
+
+  @media (min-width: 640px) {
+    .word {
+      display: inline-block;
+      margin-right: 0.18em;
+    }
+    .word:last-child {
+      margin-right: 0;
+    }
+  }
+
+  .word > span {
+    display: inline-block;
+    will-change: transform;
+    transition: transform 0.9s var(--ease-fudali);
+  }
+
+  [data-actions] > * {
+    transition: opacity 0.6s var(--ease-fudali), transform 0.6s var(--ease-fudali);
+  }
+  [data-actions] > :nth-child(2) {
+    transition-delay: 0.1s;
+  }
+  [data-actions] > :nth-child(3) {
+    transition-delay: 0.2s;
+  }
+
+  .armed:not(.play) .word > span {
+    transform: translateY(115%);
+  }
+
+  .armed:not(.play) [data-actions] > * {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+
+  /* Blurred violet blobs */
+  .finale-blob {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(110px);
+    opacity: 0.42;
+    will-change: transform;
+  }
+
+  .finale-blob-1 {
+    width: min(58vw, 680px);
+    height: min(58vw, 680px);
+    left: -12%;
+    top: 6%;
+    background: radial-gradient(circle, var(--accent-primary) 0%, var(--accent-royal) 55%, transparent 75%);
+    animation: blob-drift-a 14s ease-in-out infinite alternate;
+  }
+
+  .finale-blob-follow-wrap {
+    position: absolute;
+    right: -10%;
+    bottom: 10%;
+    width: min(52vw, 600px);
+    height: min(52vw, 600px);
+    will-change: transform;
+  }
+
+  .finale-blob-2 {
+    inset: 0;
+    background: radial-gradient(circle, var(--accent-bright) 0%, var(--accent-deep) 55%, transparent 75%);
+    animation: blob-drift-b 18s ease-in-out infinite alternate;
+  }
+
+  @keyframes blob-drift-a {
+    0% {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    50% {
+      transform: translate3d(10%, 14%, 0) scale(1.1);
+    }
+    100% {
+      transform: translate3d(4%, -8%, 0) scale(0.95);
+    }
+  }
+
+  @keyframes blob-drift-b {
+    0% {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    50% {
+      transform: translate3d(-12%, -10%, 0) scale(1.12);
+    }
+    100% {
+      transform: translate3d(-4%, 10%, 0) scale(0.96);
+    }
+  }
+
+  /* Marquee moving left, pausing on hover */
+  .finale-marquee-track {
+    display: flex;
+    width: max-content;
+    animation: finale-marquee-left 28s linear infinite;
+    will-change: transform;
+  }
+
+  .finale-marquee-item {
+    flex-shrink: 0;
+  }
+
+  .finale-marquee:hover .finale-marquee-track {
+    animation-play-state: paused;
+  }
+
+  @keyframes finale-marquee-left {
+    from {
+      transform: translate3d(0, 0, 0);
+    }
+    to {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .finale-blob-1 {
+      animation-duration: 28s !important;
+    }
+    .finale-blob-2 {
+      animation-duration: 36s !important;
+    }
+    .finale-marquee-track {
+      animation-duration: 48s !important;
+    }
+  }
+</style>
+
+<script>
+  const footer = document.querySelector<HTMLElement>('[data-finale]');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  // Copy email button in footer ("Copied!" for 2s)
+  const copyBtn = footer?.querySelector<HTMLButtonElement>('[data-finale-copy]');
+  if (copyBtn) {
+    const email = copyBtn.dataset.finaleCopy ?? '';
+    const labelEl = copyBtn.querySelector<HTMLElement>('[data-finale-copy-label]');
+    const originalText = labelEl?.textContent ?? email;
+    let copyTimer = 0;
+
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(email);
+        if (labelEl) {
+          labelEl.textContent = 'Copied!';
+          window.clearTimeout(copyTimer);
+          copyTimer = window.setTimeout(() => {
+            labelEl.textContent = originalText;
+          }, 2000);
+        }
+      } catch {
+        window.location.href = `mailto:${email}`;
+      }
+    });
+
+    // Subtle magnetic pull towards cursor (max 8px, desktop only)
+    if (!reduced && finePointer) {
+      copyBtn.addEventListener('pointermove', (e) => {
+        const r = copyBtn.getBoundingClientRect();
+        const cx = r.left + r.width / 2;
+        const cy = r.top + r.height / 2;
+        const dx = Math.max(-8, Math.min(8, (e.clientX - cx) * 0.14));
+        const dy = Math.max(-8, Math.min(8, (e.clientY - cy) * 0.2));
+        copyBtn.style.transform = `translate3d(${dx.toFixed(2)}px, ${dy.toFixed(2)}px, 0)`;
+      });
+      copyBtn.addEventListener('pointerleave', () => {
+        copyBtn.style.transform = 'translate3d(0, 0, 0)';
+      });
+    }
+  }
+
+  if (footer) {
+    // Headline words slide up from mask when 60% in view, then buttons follow
+    footer.classList.add('armed');
+    const wordsEl = footer.querySelector('[data-words]');
+    if (wordsEl) {
+      const io = new IntersectionObserver(
+        ([entry]) => {
+          if (!entry.isIntersecting) return;
+          // Wait for a paint with .armed so the transform transition runs reliably even on reload / jump to #contact
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              footer.classList.add('play');
+            });
+          });
+          io.disconnect();
+        },
+        { threshold: 0.6 }
+      );
+      io.observe(wordsEl);
+    }
+
+    if (!reduced) {
+      // Top corners go from 96px radius to 0 as footer scrolls into view
+      const arch = () => {
+        const rect = footer.getBoundingClientRect();
+        const span = Math.min(rect.height, window.innerHeight * 0.65);
+        const progress = Math.min(1, Math.max(0, (window.innerHeight - rect.top) / span));
+        const radius = `${((1 - progress) * 96).toFixed(1)}px`;
+        footer.style.borderTopLeftRadius = radius;
+        footer.style.borderTopRightRadius = radius;
+      };
+      window.addEventListener('scroll', arch, { passive: true });
+      window.addEventListener('resize', arch, { passive: true });
+      arch();
+
+      // One blurred violet blob follows cursor with slight lag (desktop only)
+      const followWrap = footer.querySelector<HTMLElement>('[data-follow-blob]');
+      if (followWrap && finePointer) {
+        let targetX = 0;
+        let targetY = 0;
+        let currentX = 0;
+        let currentY = 0;
+        let raf = 0;
+
+        const animateBlob = () => {
+          currentX += (targetX - currentX) * 0.06;
+          currentY += (targetY - currentY) * 0.06;
+          followWrap.style.transform = `translate3d(${currentX.toFixed(2)}px, ${currentY.toFixed(2)}px, 0)`;
+          if (Math.abs(targetX - currentX) > 0.2 || Math.abs(targetY - currentY) > 0.2) {
+            raf = requestAnimationFrame(animateBlob);
+          } else {
+            raf = 0;
+          }
+        };
+
+        footer.addEventListener('pointermove', (e) => {
+          const r = footer.getBoundingClientRect();
+          const nx = (e.clientX - r.left) / r.width - 0.5;
+          const ny = (e.clientY - r.top) / r.height - 0.5;
+          targetX = nx * 160;
+          targetY = ny * 120;
+          if (!raf) raf = requestAnimationFrame(animateBlob);
+        });
+
+        window.addEventListener(
+          'pagehide',
+          () => {
+            if (raf) cancelAnimationFrame(raf);
+          },
+          { once: true }
+        );
+      }
+    }
+  }
+
+  document.querySelector('[data-top]')?.addEventListener('click', (e) => {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+  });
 </script>
