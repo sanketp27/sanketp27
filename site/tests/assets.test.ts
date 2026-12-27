@@ -7,8 +7,10 @@ const cards = [
   'nischay.png',
   'fillwise.png',
   'aiden.png',
-  'data-quality-monitor.png',
+  'automations.png',
   'cbir.png',
+  'inferlab.png',
+  'sitevoice.png',
   'tarmic-pharma.png',
   'medlog.png',
 ];

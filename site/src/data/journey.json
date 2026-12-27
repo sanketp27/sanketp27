@@ -12,7 +12,33 @@
       "Recipient of Newcomer of the Year at L&T SuFin (May 2025) for outstanding contribution and engineering performance.",
       "Focus across language models, RAG pipelines, agent workflows, deployment, and reliable data pipelines."
     ],
-    "relatedProjectSlugs": ["aiden", "data-quality-monitor"]
+    "relatedProjectSlugs": ["aiden", "automations"]
+  },
+  {
+    "id": "hack-india-runs-on-voice",
+    "kind": "hackathon",
+    "title": "Top 500 Finalists — India Runs on Voice Grand Finale",
+    "organization": "Scaler × Wispr Flow",
+    "dateLabel": "13 Dec 2026",
+    "sortDate": "2026-12-13",
+    "summary": "Awarded Certificate of Recognition for being shortlisted among the Top 500 Finalists at the India Runs on Voice Grand Finale.",
+    "highlights": [
+      "Certificate of Recognition signed by Amar Srivastava (CEO, Online Business, Scaler) and Nimisha Mehta (Growth Head, India, Wispr Flow)."
+    ]
+  },
+  {
+    "id": "hack-build-with-gemini",
+    "kind": "hackathon",
+    "title": "Build with Google Gemini — PS 01",
+    "organization": "Google",
+    "dateLabel": "Dec 2026",
+    "sortDate": "2026-12",
+    "summary": "Concept and idea submission for SiteVoice (ReplyOps), a real-time voice-to-voice enterprise knowledge and decision agent for frontline manufacturing plant maintenance.",
+    "highlights": [
+      "Architected around Gemini Live API (gemini-3.8-live), ADK bidirectional streaming, Agent Search, FastAPI, Cloud Run, and Firebase Hosting.",
+      "Designed 7 frontline flows including cross-language fault help, past-ticket merging, and voice ticket creation with read-back confirmation."
+    ],
+    "relatedProjectSlugs": ["sitevoice"]
   },
   {
     "id": "hack-agentic-ai-day",
@@ -48,6 +74,7 @@
     "organization": "Microsoft",
     "dateLabel": "Verified Credential",
     "sortDate": "2025-08",
+    "credentialId": "9EB1BE018493B6BD",
     "summary": "Developing production AI applications and agent workflows on Microsoft Azure.",
     "verifyUrl": "https://learn.microsoft.com/api/credentials/share/en-in/sanketp27/9EB1BE018493B6BD?sharingId=A48F8501E6BCEC39",
     "highlights": ["121 Badges and 35 Trophies on Microsoft Learn"]
@@ -61,7 +88,6 @@
     "dateLabel": "2025",
     "sortDate": "2025-06",
     "summary": "Building and deploying generative AI and LLM solutions on Oracle Cloud Infrastructure.",
-    "verifyUrl": "https://www.linkedin.com/in/sanket-p27/",
     "highlights": ["Oracle Cloud Infrastructure 2025 track"]
   },
   {
@@ -73,7 +99,6 @@
     "dateLabel": "Verified Credential",
     "sortDate": "2025-04",
     "summary": "Designing embedding pipelines and semantic vector search workflows with Oracle AI Vector Search.",
-    "verifyUrl": "https://www.linkedin.com/in/sanket-p27/",
     "highlights": ["Semantic search and RAG foundations"]
   },
   {
@@ -84,6 +109,7 @@
     "organization": "Microsoft",
     "dateLabel": "Verified Credential",
     "sortDate": "2024-11",
+    "credentialId": "59FA92B832A6C33A",
     "summary": "Core concepts of machine learning, computer vision, NLP, and generative AI workloads on Azure.",
     "verifyUrl": "https://learn.microsoft.com/api/credentials/share/en-us/SanketPatil-9547/59FA92B832A6C33A?sharingId",
     "highlights": ["Microsoft Certified Fundamentals"]
@@ -96,6 +122,7 @@
     "organization": "Microsoft",
     "dateLabel": "Verified Credential",
     "sortDate": "2024-10",
+    "credentialId": "6176A037DD071C5C",
     "summary": "Core data concepts across relational, non-relational, and analytics workloads on Azure.",
     "verifyUrl": "https://learn.microsoft.com/api/credentials/share/en-us/SanketPatil-9547/6176A037DD071C5C?sharingId",
     "highlights": ["Microsoft Certified Fundamentals"]
@@ -112,25 +139,26 @@
     "verifyUrl": "https://www.skills.google/public_profiles/ee45022d-5ea3-4498-8486-f811f41f8346",
     "highlights": [
       "GCP Career Readiness Associate Cloud Engineer Track",
-      "Coursera: Google Cloud Big Data & ML Fundamentals"
+      "23 Badges on Google Developer Profile (g.dev/sanketp)"
     ]
   },
   {
-    "id": "cert-aws-academy",
+    "id": "cert-coursera-gcp-ml",
     "kind": "certification",
-    "group": "AWS / Data",
-    "title": "AWS Academy ML & Cloud Foundations",
-    "organization": "AWS Academy",
+    "group": "Google Cloud",
+    "title": "Google Cloud Big Data and Machine Learning Fundamentals",
+    "organization": "Coursera / Google Cloud",
     "dateLabel": "Verified Credential",
-    "sortDate": "2024-06",
-    "summary": "Cloud infrastructure and machine learning foundations across AWS services.",
-    "verifyUrl": "https://www.credly.com/badges/593ae746-3488-4fb3-b528-da60a466cdac/linked_in_profile",
-    "highlights": ["Issued via Credly"]
+    "sortDate": "2024-08",
+    "credentialId": "L2RJ47UWZKNX",
+    "summary": "Foundations of big data processing, analytics pipelines, and machine learning workflows on Google Cloud.",
+    "verifyUrl": "https://coursera.org/verify/L2RJ47UWZKNX",
+    "highlights": ["Verified course certificate on Coursera"]
   },
   {
     "id": "cert-mongodb",
     "kind": "certification",
-    "group": "AWS / Data",
+    "group": "Data",
     "title": "MongoDB Atlas Search & Python",
     "organization": "MongoDB University",
     "dateLabel": "Verified Credential",
@@ -142,7 +170,7 @@
   {
     "id": "cert-alteryx",
     "kind": "certification",
-    "group": "AWS / Data",
+    "group": "Data",
     "title": "Alteryx Designer Core",
     "organization": "Alteryx",
     "dateLabel": "Verified Credential",

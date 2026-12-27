@@ -6,10 +6,12 @@ import {
   siGooglegemini,
   siMistralai,
   siClaude,
+  siOllama,
   siCrewai,
   siVllm,
   siNvidia,
   siPython,
+  siTypescript,
   siOpenjdk,
   siJavascript,
   siGo,
@@ -30,14 +32,18 @@ import {
   siSpringboot,
   siFastapi,
   siFlask,
-  siAngular,
   siReact,
+  siNextdotjs,
+  siTailwindcss,
+  siGooglechrome,
   siGooglecloud,
+  siCloudflare,
   siDocker,
   siKubernetes,
   siLinux,
   siMlflow,
   siOpentelemetry,
+  siPrometheus,
   siGithub,
   siGit,
   siGithubactions,
@@ -62,7 +68,7 @@ const tile = (name: string, icon: SimpleIcon, color: string, rgb: string): Tile 
   glow: `radial-gradient(circle at 50% 38%, rgba(${rgb}, 0.30), rgba(14, 15, 22, 0.94) 72%)`,
 });
 
-// Exact skills from Sanket Patil's resume + Go (42 icons = 3 columns × 14)
+// Skills from Sanket Patil's knowledge base & resume (48 icons = 3 columns × 16)
 const allTiles: Tile[] = [
   // LLM & GenAI + Agentic
   tile('MCP', siModelcontextprotocol, '#e0e3ff', '113, 99, 241'),
@@ -71,11 +77,13 @@ const allTiles: Tile[] = [
   tile('Google Gemini', siGooglegemini, '#a78bfa', '142, 117, 178'),
   tile('Mistral', siMistralai, '#fb923c', '250, 82, 15'),
   tile('Claude', siClaude, '#d97757', '217, 119, 87'),
+  tile('Ollama', siOllama, '#f1f5f9', '226, 232, 240'),
   tile('CrewAI', siCrewai, '#ff6b4a', '255, 90, 80'),
   tile('vLLM', siVllm, '#facc15', '253, 181, 21'),
   tile('NVIDIA Agentic AI', siNvidia, '#76b900', '118, 185, 0'),
-  // Programming (+ extra Go)
+  // Programming
   tile('Python', siPython, '#60a5fa', '55, 118, 171'),
+  tile('TypeScript', siTypescript, '#38bdf8', '49, 120, 198'),
   tile('Go', siGo, '#38bdf8', '0, 173, 216'),
   tile('Java', siOpenjdk, '#fb923c', '237, 139, 0'),
   tile('JavaScript', siJavascript, '#facc15', '247, 223, 30'),
@@ -98,18 +106,22 @@ const allTiles: Tile[] = [
   tile('Elasticsearch', siElasticsearch, '#2dd4bf', '0, 191, 179'),
   // Web Frameworks
   tile('FastAPI', siFastapi, '#2dd4bf', '0, 150, 136'),
+  tile('Next.js 15', siNextdotjs, '#f8fafc', '148, 163, 184'),
+  tile('React 19', siReact, '#38bdf8', '97, 218, 251'),
+  tile('Tailwind CSS', siTailwindcss, '#38bdf8', '56, 189, 248'),
+  tile('Chrome MV3', siGooglechrome, '#facc15', '66, 133, 244'),
   tile('Spring Boot', siSpringboot, '#4ade80', '109, 179, 63'),
   tile('Flask', siFlask, '#e2e8f0', '148, 163, 184'),
-  tile('AngularJS', siAngular, '#fb7185', '221, 0, 49'),
-  tile('React', siReact, '#38bdf8', '97, 218, 251'),
-  // Cloud & DevOps
+  // Cloud & Edge
   tile('Google Cloud', siGooglecloud, '#60a5fa', '66, 133, 244'),
+  tile('Cloudflare', siCloudflare, '#fb923c', '243, 128, 32'),
   tile('Docker', siDocker, '#38bdf8', '36, 150, 237'),
   tile('Kubernetes', siKubernetes, '#60a5fa', '50, 108, 229'),
   tile('Linux', siLinux, '#fde047', '252, 198, 36'),
   // LLMOps / MLOps & Tools
   tile('MLflow', siMlflow, '#38bdf8', '1, 148, 226'),
   tile('OpenTelemetry', siOpentelemetry, '#e2e8f0', '148, 163, 184'),
+  tile('Prometheus', siPrometheus, '#fb923c', '230, 82, 44'),
   tile('GitHub', siGithub, '#f1f5f9', '148, 163, 184'),
   tile('Git', siGit, '#fb7185', '240, 80, 50'),
   tile('CI/CD', siGithubactions, '#60a5fa', '32, 136, 255'),
@@ -142,6 +154,8 @@ const columns = [
 
 const recIcons: Record<string, { icon?: SimpleIcon; color: string }> = {
   G: { icon: siGoogle, color: '#60a5fa' },
+  AZ: { color: '#38bdf8' },
+  OR: { color: '#fb7185' },
   'AZ · OR': { color: '#7dd3fc' },
   NV: { icon: siNvidia, color: '#76b900' },
 };
@@ -212,7 +226,7 @@ const recIcons: Record<string, { icon?: SimpleIcon; color: string }> = {
           <div class="hero-rise" style="animation-delay: 280ms;">
             <p class="text-xs font-medium text-silver/80 mb-5">Awards &amp; Recognition</p>
 
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-5">
               {profile.recognitions.map((item) => {
                 const meta = recIcons[item.badge];
                 return (

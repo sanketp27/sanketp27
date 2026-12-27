@@ -22,45 +22,51 @@
   },
   "recognitions": [
     {
-      "count": "4×",
-      "badge": "G",
-      "title": "Google Cloud",
-      "subtitle": "Diamond · 23 Skill Badges"
-    },
-    {
-      "count": "2×",
-      "badge": "AZ · OR",
-      "title": "Azure & Oracle AI",
-      "subtitle": "AI-103 · OCI GenAI Pro"
-    },
-    {
       "count": "1×",
       "badge": "NV",
       "title": "NVIDIA",
       "subtitle": "Agentic AI Professional"
+    },
+    {
+      "count": "3×",
+      "badge": "AZ",
+      "title": "Microsoft Azure",
+      "subtitle": "AI-103 · AI-900 · DP-900"
+    },
+    {
+      "count": "2×",
+      "badge": "OR",
+      "title": "Oracle AI",
+      "subtitle": "OCI GenAI · Vector Search"
+    },
+    {
+      "count": "46",
+      "badge": "G",
+      "title": "Google Badges",
+      "subtitle": "Diamond · 23 Skill · 23 Dev"
     }
   ],
-  "bio": "AI Engineer at L&T focused on Applied AI, AI Engineering, and AI / LLM Ops. I build production systems around language models, retrieval, and agents—with deep emphasis on evaluation, deployment, observability, and reliable data pipelines.",
+  "bio": "AI Engineer at L&T focused on Applied AI, AI Engineering, and AI / LLM Ops. Build. Evaluate. Guard. Deploy. Observe. I ship production systems spanning multilingual voice agents, hybrid retrieval & grounding, multi-agent orchestration, full-stack edge PWAs, and reliable data pipelines.",
   "pillars": [
     {
       "title": "Applied AI",
-      "description": "Grounding language models in real documents, multilingual voice workflows, and domain retrieval that solve everyday problems.",
-      "tags": ["LLMs", "RAG", "Multilingual Voice", "Semantic Search"]
+      "description": "Multilingual voice experiences across Indian code-mixed languages, document-grounded assistance, healthcare extraction, and computer vision search.",
+      "tags": ["Gemini", "Sarvam AI", "Claude", "Ollama", "Multilingual Voice", "RAG", "CBIR"]
     },
     {
       "title": "AI Engineering",
-      "description": "Designing modular agentic systems, tool-calling pipelines, and fast API backends built for predictable handoffs.",
-      "tags": ["Python", "TypeScript", "FastAPI", "ADK", "MCP", "LangGraph"]
+      "description": "Designing hybrid BM25 + vector retrieval, semantic caching, modular multi-agent systems (ADK, MCP, LangGraph), Chrome MV3 extensions, and fast APIs.",
+      "tags": ["Python", "TypeScript", "Next.js 15", "FastAPI", "ADK", "MCP", "LangGraph", "Dexie / IndexedDB"]
     },
     {
       "title": "AI / LLM Ops",
-      "description": "Shipping with automated evaluation, guardrails, distributed tracing, and cloud-native observability from day one.",
-      "tags": ["Vertex AI", "Cloud Run", "OpenTelemetry", "Prometheus"]
+      "description": "Shipping with automated evaluation, guardrails, cost metering, CI/CD, distributed tracing, and self-hosted 24/7 automation on lean cloud VMs and edge infrastructure.",
+      "tags": ["Vertex AI", "Cloud Run", "Cloudflare Workers", "AWS Lightsail", "GCP e2-micro", "OpenTelemetry", "Prometheus"]
     },
     {
-      "title": "Data & Vision",
-      "description": "Automated data quality monitoring and computer vision pipelines spanning image retrieval, super-resolution, and quality scoring.",
-      "tags": ["Data Pipelines", "Vector Search", "CBIR", "Quality Checks"]
+      "title": "Data, Quant & Efficiency",
+      "description": "Automated data quality pipelines, pure-stdlib Indian market intelligence workflows, and local-first open-weight model quantization strategies.",
+      "tags": ["SQLite", "Cloudflare D1", "MongoDB", "Data Pipelines", "GGUF / AWQ / NF4", "Playwright", "Vitest"]
     }
   ],
   "processSteps": [
@@ -72,23 +78,23 @@
     {
       "index": "02",
       "title": "Build & Ground",
-      "description": "Architect retrieval, tool calling, and agent handoffs with clean typed interfaces, local caching, and reproducible pipelines."
+      "description": "Architect hybrid retrieval, tool calling, and agent handoffs with clean typed interfaces, local caching, and reproducible pipelines."
     },
     {
       "index": "03",
       "title": "Evaluate & Guard",
-      "description": "Benchmark output quality, latency, and grounding behavior with automated checks and resilient fallback paths."
+      "description": "Benchmark output quality, latency, token cost, and grounding behavior with automated tests, sensitive-field guards, and resilient fallback paths."
     },
     {
       "index": "04",
       "title": "Deploy & Observe",
-      "description": "Containerize and ship to cloud infrastructure with OpenTelemetry traces, Prometheus metrics, and clear operational dashboards."
+      "description": "Ship to Cloud Run, Cloudflare Workers, AWS Lightsail, or lean systemd VMs with OpenTelemetry traces, Prometheus metrics, and cost logging."
     }
   ],
   "faqs": [
     {
       "question": "What kinds of AI systems do you focus on?",
-      "answer": "Applied AI applications, multi-agent orchestration (ADK, LangGraph, MCP), retrieval-augmented generation, multilingual voice interfaces, and the evaluation/observability tooling needed to run them reliably."
+      "answer": "Applied AI applications, multilingual voice coaching & frontline agents (Gemini, Sarvam AI), multi-agent orchestration (ADK, LangGraph, MCP), local-first hybrid RAG with semantic caching, edge PWAs, and the evaluation/observability tooling needed to run them reliably."
     },
     {
       "question": "Can I book a consultation or project discussion?",
@@ -96,7 +102,7 @@
     },
     {
       "question": "Where can I see your verified certifications and awards?",
-      "answer": "Head over to the dedicated Professional Journey page (/journey) for a filterable timeline of roles, hackathons, and verified credentials from Microsoft, NVIDIA, Oracle, Google Cloud, AWS, MongoDB, and Alteryx."
+      "answer": "Head over to the dedicated Professional Journey page (/journey) for a filterable timeline of roles, hackathons, and verified credentials from Microsoft, NVIDIA, Oracle, Google Cloud, Coursera, MongoDB, and Alteryx."
     }
   ]
 }
