@@ -29,8 +29,6 @@
 
 <p align="center">
   <a href="https://github.com/sanketp27/AIDEN"><img src="assets/project-aiden.svg" width="49%" alt="AIDEN — coordinate tasks, calendars, notes, and files with agents. Streams tool calls and traces each handoff. Built with ADK, Vertex AI, MCP, Cloud Run, OpenTelemetry, and Prometheus."></a>
-  &nbsp;
-  <a href="https://github.com/sanketp27/data_quality_monitor"><img src="assets/project-quality.svg" width="49%" alt="Data Quality Monitor — a multi-agent data quality pipeline built with LangGraph and Claude."></a>
 </p>
 
 <p>
@@ -78,6 +76,9 @@
 <a id="recognition"></a>
 <p>
   <img src="assets/recognition.svg" width="100%" alt="Honor and Award: Newcomer of the Year at L&T SuFin (May 2025) for outstanding contribution and engineering performance. Hackathon: Agentic AI Day by Hack2skill (Jul 2025, Credential ID 2025H2S06AID-F00690).">
+</p>
+<p align="center">
+  <img src="https://img.shields.io/badge/Scaler_%C3%97_Wispr_Flow-Top_500_Finalist_%C2%B7_India_Runs_on_Voice_(Dec_2026)-131922?style=flat&labelColor=0c1016&color=10b981" alt="Certificate of Recognition — Top 500 Finalists at India Runs on Voice Grand Finale by Scaler × Wispr Flow (13 Dec 2026)">
 </p>
 
 <a id="contributions"></a>

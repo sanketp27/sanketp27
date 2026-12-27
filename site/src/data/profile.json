@@ -22,22 +22,28 @@
   },
   "recognitions": [
     {
-      "count": "4×",
-      "badge": "G",
-      "title": "Google Cloud",
-      "subtitle": "Diamond · 23 Skill Badges"
-    },
-    {
-      "count": "2×",
-      "badge": "AZ · OR",
-      "title": "Azure & Oracle AI",
-      "subtitle": "AI-103 · OCI GenAI Pro"
-    },
-    {
       "count": "1×",
       "badge": "NV",
       "title": "NVIDIA",
       "subtitle": "Agentic AI Professional"
+    },
+    {
+      "count": "3×",
+      "badge": "AZ",
+      "title": "Microsoft Azure",
+      "subtitle": "AI-103 · AI-900 · DP-900"
+    },
+    {
+      "count": "2×",
+      "badge": "OR",
+      "title": "Oracle AI",
+      "subtitle": "OCI GenAI · Vector Search"
+    },
+    {
+      "count": "46",
+      "badge": "G",
+      "title": "Google Badges",
+      "subtitle": "Diamond · 23 Skill · 23 Dev"
     }
   ],
   "bio": "AI Engineer at L&T focused on Applied AI, AI Engineering, and AI / LLM Ops. Build. Evaluate. Guard. Deploy. Observe. I ship production systems spanning multilingual voice agents, hybrid retrieval & grounding, multi-agent orchestration, full-stack edge PWAs, and reliable data pipelines.",
@@ -96,7 +102,7 @@
     },
     {
       "question": "Where can I see your verified certifications and awards?",
-      "answer": "Head over to the dedicated Professional Journey page (/journey) for a filterable timeline of roles, hackathons, and verified credentials from Microsoft, NVIDIA, Oracle, Google Cloud, Coursera, AWS, MongoDB, and Alteryx."
+      "answer": "Head over to the dedicated Professional Journey page (/journey) for a filterable timeline of roles, hackathons, and verified credentials from Microsoft, NVIDIA, Oracle, Google Cloud, Coursera, MongoDB, and Alteryx."
     }
   ]
 }

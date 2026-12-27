@@ -111,11 +111,7 @@ function baseSvg(inner, w = W, h = H) {
 }
 
 function pill(x, y, width, label, strokeColor, dotColor, textColor = '#ffffff') {
-  return `
-    <rect x="${x}" y="${y}" width="${width}" height="58" rx="29" fill="#0c0c10" fill-opacity="0.72" stroke="${strokeColor}" stroke-opacity="0.65" stroke-width="2" />
-    <circle cx="${x + 34}" cy="${y + 29}" r="9" fill="${dotColor}" />
-    <text x="${x + 58}" y="${y + 38}" fill="${textColor}" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="700" letter-spacing="0.06em">${label}</text>
-  `;
+  return '';
 }
 
 const assets = {
