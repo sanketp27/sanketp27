@@ -30,9 +30,19 @@ const stats = [
   <div class="relative z-20 bg-black">
     <About />
 
+    <div aria-hidden="true" class="mx-auto max-w-6xl px-6 md:px-10">
+      <div class="h-px w-full bg-gradient-to-r from-transparent via-accent-soft/45 to-transparent"></div>
+    </div>
+
     <SprintBand />
 
-    <HorizontalProjects projects={allProjects} />
+    <!-- Slightly darker indigo-slate frosted backdrop behind the rounding Projects card (never stark black) -->
+    <div
+      class="relative"
+      style="background: radial-gradient(900px circle at 20% 50%, rgba(113, 99, 241, 0.28), transparent 60%), radial-gradient(800px circle at 85% 30%, rgba(145, 136, 236, 0.20), transparent 55%), #1a1829;"
+    >
+      <HorizontalProjects projects={allProjects} />
+    </div>
 
     <div class="bg-white pt-24 pb-24">
 

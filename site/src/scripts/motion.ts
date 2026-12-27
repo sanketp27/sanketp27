@@ -228,13 +228,14 @@ export function initFudaliMotion(): () => void {
       });
     }
 
-    // Scroll through builds: starts flat (0px radius), then as you scroll through it
-    // section edges smoothly round (0px -> 48px) with a subtle Apple-style frosted blur.
-    // Cards stay aligned inside the horizontal track with zero vertical clipping.
+    // Scroll through builds: sits flat (0px radius) while viewing, then smoothly rounds
+    // (0px -> 48px), insets slightly (1 -> 0.94), and frosts/blurs its backdrop as you scroll past.
     worksCurtains.forEach((curtain) => {
       const rect = curtain.getBoundingClientRect();
       const total = Math.max(1, rect.height);
-      const through = Math.min(1, Math.max(0, (vh * 0.25 - rect.top) / (total * 0.85)));
+      // Ramp smoothly 0 -> 1 as soon as the section enters view (so the rounded
+      // frosted card effect is visible right as you land on it and as you scroll past).
+      const through = Math.min(1, Math.max(0, (vh * 0.75 - rect.top) / (vh * 0.65)));
       const radius = through * 48;
       const scale = 1 - through * 0.04;
       curtain.style.borderRadius = `${radius.toFixed(1)}px`;
@@ -242,14 +243,13 @@ export function initFudaliMotion(): () => void {
 
       const bg = curtain.querySelector<HTMLElement>('[data-works-bg]');
       if (bg) {
-        const blurPx = through * 24;
-        const alpha = 1 - through * 0.14;
+        const blurPx = through * 20;
+        const alpha = 1 - through * 0.12;
         bg.style.backdropFilter = `blur(${blurPx.toFixed(1)}px) saturate(160%)`;
         bg.style.setProperty('-webkit-backdrop-filter', `blur(${blurPx.toFixed(1)}px) saturate(160%)`);
         bg.style.backgroundColor = `rgba(223, 225, 234, ${alpha.toFixed(3)})`;
       }
 
-      // Reset card transforms cleanly so tops are never clipped
       const cards = curtain.querySelectorAll<HTMLElement>('[data-works-card]');
       cards.forEach((card) => {
         card.style.transform = '';
