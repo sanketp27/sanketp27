@@ -164,7 +164,7 @@ const KIND_META: Record<JourneyEntry['kind'], { label: string; badge: string; no
                 )}
                 {entry.relatedProjectSlugs?.slice(0, 1).map((slug) => (
                   <a
-                    href={withBase(`/projects/${slug}`)}
+                    href={withBase(`/projects/${slug}/`)}
                     class="rounded-full bg-accent-tint/60 px-2 py-0.5 font-medium text-accent-ink hover:bg-accent-tint transition-colors"
                   >
                     {slug} ↗

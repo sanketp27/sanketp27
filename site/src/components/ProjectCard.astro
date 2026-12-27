@@ -20,7 +20,7 @@ const statusMeta = PROJECT_STATUS_META[project.status];
   style={`transition-delay: ${(index % 2) * 80}ms`}
   class="group fudali-card bg-white overflow-hidden flex flex-col"
 >
-  <a href={withBase(`/projects/${project.slug}`)} class="flex flex-col h-full">
+  <a href={withBase(`/projects/${project.slug}/`)} class="flex flex-col h-full">
     <div class="relative aspect-[585/780] w-full overflow-hidden bg-[#0b0916]">
       <img
         src={withBase(project.image)}
