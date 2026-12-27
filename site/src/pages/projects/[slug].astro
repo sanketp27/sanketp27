@@ -4,6 +4,7 @@ import projects from '../../data/projects.json';
 import type { Project } from '../../lib/types';
 import { withBase } from '../../lib/paths';
 import { PROJECT_CATEGORY_LONG, PROJECT_STATUS_META } from '../../lib/labels';
+import ProjectBanner from '../../components/ProjectBanner.astro';
 import { CANONICAL_ORIGIN, canonicalUrl } from '../../lib/seo';
 import profile from '../../data/profile.json';
 
@@ -150,21 +151,10 @@ const projectJsonLd = [
         </div>
       </div>
 
-      <!-- Right portrait showcase image (exact 585/780 ratio) -->
+      <!-- Right portrait showcase banner (exact 585/780 ratio) -->
       <div data-appear="flank-right" class="lg:col-span-5">
         <div class="overflow-hidden rounded-[24px] border border-borderSubtle shadow-[0_24px_60px_-28px_rgba(36,27,75,0.3)] aspect-[585/780]">
-          <picture>
-            <source type="image/webp" srcset={withBase(project.image.replace(/\.png$/i, '.webp'))} />
-            <img
-              src={withBase(project.image)}
-              alt={`${project.title} showcase`}
-              width="585"
-              height="780"
-              decoding="async"
-              fetchpriority="high"
-              class="h-full w-full object-cover"
-            />
-          </picture>
+          <ProjectBanner project={project} uid="detail" />
         </div>
       </div>
     </div>
