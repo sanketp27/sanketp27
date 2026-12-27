@@ -97,12 +97,8 @@
       "answer": "Applied AI applications, multilingual voice coaching & frontline agents (Gemini, Sarvam AI), multi-agent orchestration (ADK, LangGraph, MCP), local-first hybrid RAG with semantic caching, edge PWAs, and the evaluation/observability tooling needed to run them reliably."
     },
     {
-      "question": "Can I book a consultation or project discussion?",
-      "answer": "Email and LinkedIn are the best ways to reach me. Copy my email address in the footer below or connect on LinkedIn to discuss a project or AI engineering opportunity."
-    },
-    {
       "question": "Where can I see your verified certifications and awards?",
-      "answer": "Head over to the dedicated Professional Journey page (/journey) for a filterable timeline of roles, hackathons, and verified credentials from Microsoft, NVIDIA, Oracle, Google Cloud, Coursera, MongoDB, and Alteryx."
+      "answer": "Head over to the dedicated Professional Journey page for a filterable timeline of roles, hackathons, and verified credentials from Microsoft, NVIDIA, Oracle, Google Cloud, Coursera, MongoDB, and Alteryx."
     }
   ]
 }

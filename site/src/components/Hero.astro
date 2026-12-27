@@ -166,8 +166,8 @@ const recIcons: Record<string, { icon?: SimpleIcon; color: string }> = {
   class="relative md:sticky md:top-0 z-10 bg-black text-white md:h-screen md:overflow-hidden"
 >
   <div class="relative md:h-full">
-    <!-- Top corner bar: pinned fixed like reference video, mix-blend-difference keeps wordmark legible over light & dark sections -->
-    <div class="pointer-events-none fixed top-0 left-0 right-0 z-50 flex items-start justify-between px-6 sm:px-10 pt-5">
+    <!-- Top corner bar: pinned only to the hero so the dynamic island takes over when scrolled -->
+    <div class="pointer-events-none absolute top-0 left-0 right-0 z-50 flex items-start justify-between px-6 sm:px-10 pt-5">
       <a
         href={withBase('/')}
         data-appear="nav"
@@ -262,14 +262,14 @@ const recIcons: Record<string, { icon?: SimpleIcon; color: string }> = {
             >
               View Projects
             </a>
-            <span class="text-muted">or</span>
+            {/* <span class="text-muted">or</span>
             <a
               href={withBase('/services')}
               class="inline-flex items-center gap-1.5 underline underline-offset-4 decoration-white/60 text-white hover:text-accent-soft hover:decoration-accent-soft transition-colors"
             >
               <span>Explore Services</span>
               <span class="text-accent-soft" aria-hidden="true">↳</span>
-            </a>
+            </a> */}
           </div>
         </div>
       </div>

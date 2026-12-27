@@ -12,25 +12,29 @@ const navItems = [
   { label: 'Home', href: '/' },
   { label: 'Projects', href: '/projects' },
   { label: 'Journey', href: '/journey' },
-  { label: 'Services', href: '/services' },
+  // { label: 'Services', href: '/services' },
 ];
 ---
 
-{!hideOnHome && (
-  <header class="sticky top-[6px] z-40 px-3 sm:px-4 pt-2 flex justify-center pointer-events-none">
+{
+  <header
+    data-dynamic-island={hideOnHome ? 'true' : undefined}
+    class:list={[
+      'z-50 px-3 sm:px-4 pt-2 flex justify-center pointer-events-none transition-all duration-300 ease-fudali',
+      hideOnHome
+        ? 'fixed top-[6px] left-0 right-0 opacity-0 -translate-y-4'
+        : 'sticky top-[6px]',
+    ]}
+  >
     <nav
-      data-appear="nav"
+      data-appear={hideOnHome ? undefined : 'nav'}
       aria-label="Primary"
-      class="pointer-events-auto flex items-center gap-1 sm:gap-2 rounded-full border border-borderSubtle/80 bg-white/90 backdrop-blur-md px-2 py-1.5 shadow-[0_12px_36px_-18px_rgba(36,27,75,0.28)] max-w-full overflow-x-auto"
+      class:list={[
+        'flex items-center gap-1 sm:gap-2 rounded-full border border-borderSubtle/80 bg-white/90 backdrop-blur-md px-2 py-1.5 shadow-[0_12px_36px_-18px_rgba(36,27,75,0.28)] max-w-full overflow-x-auto',
+        hideOnHome ? 'pointer-events-none' : 'pointer-events-auto',
+      ]}
+      data-island-nav={hideOnHome ? 'true' : undefined}
     >
-      <a
-        href={withBase('/')}
-        class="hidden sm:flex items-center gap-2 rounded-full px-3 py-1.5 text-sm font-semibold tracking-tight text-black hover:text-accent-primary transition-colors shrink-0"
-      >
-        <span class="status-dot-live inline-block h-2 w-2 rounded-full" aria-hidden="true"></span>
-        <span class="font-display font-bold">{profile.brandMark}</span>
-      </a>
-
       <div class="flex items-center gap-0.5 shrink-0">
         {navItems.map((item) => {
           const isActive =
@@ -41,7 +45,7 @@ const navItems = [
             <a
               href={withBase(item.href)}
               class:list={[
-                'rounded-full px-2.5 sm:px-3.5 py-1.5 text-[11px] sm:text-xs font-medium transition-colors duration-150 whitespace-nowrap',
+                'rounded-full px-3 sm:px-4 py-1.5 text-[11px] sm:text-xs font-medium transition-colors duration-150 whitespace-nowrap',
                 isActive
                   ? 'bg-accent-tint text-accent-ink'
                   : 'text-muted hover:text-black hover:bg-black/5',
@@ -61,4 +65,26 @@ const navItems = [
       </a>
     </nav>
   </header>
+}
+
+{hideOnHome && (
+  <script>
+    const island = document.querySelector<HTMLElement>('[data-dynamic-island]');
+    const islandNav = island?.querySelector<HTMLElement>('[data-island-nav]');
+    if (island && islandNav) {
+      const updateIsland = () => {
+        const threshold = Math.max(260, window.innerHeight * 0.65);
+        const show = window.scrollY > threshold;
+        island.classList.toggle('opacity-0', !show);
+        island.classList.toggle('-translate-y-4', !show);
+        island.classList.toggle('opacity-100', show);
+        island.classList.toggle('translate-y-0', show);
+        islandNav.classList.toggle('pointer-events-auto', show);
+        islandNav.classList.toggle('pointer-events-none', !show);
+      };
+      window.addEventListener('scroll', updateIsland, { passive: true });
+      window.addEventListener('resize', updateIsland, { passive: true });
+      updateIsland();
+    }
+  </script>
 )}
