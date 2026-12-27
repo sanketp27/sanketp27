@@ -192,12 +192,14 @@ const recIcons: Record<string, { icon?: SimpleIcon; color: string }> = {
       <div class="md:col-span-6 flex flex-col justify-between px-6 sm:px-8 lg:px-12 pt-28 pb-10 lg:pb-12">
         <div data-appear="hero-up" class="my-auto py-8 lg:py-0">
           <h1 class="font-display text-[40px] sm:text-5xl md:text-[40px] lg:text-[56px] xl:text-[72px] font-light uppercase leading-[0.96] tracking-[-0.03em] text-white">
-            <span class="block">AI systems</span>
-            <span class="block">built for</span>
+            <span class="block">Building AI</span>
+            <span class="block">Systems</span>
+            <span class="block">Built For</span>
             <span class="block mt-1 relative h-[1.18em] overflow-hidden text-accent-primary font-normal">
               <span
                 id="rotating-word"
-                class="inline-block will-change-transform transition-all duration-500 ease-fudali"
+                class="inline-block will-change-transform"
+                style="transition: transform 0.55s var(--ease-fudali), opacity 0.45s var(--ease-fudali);"
               >
                 {profile.rotatingWords[0]}
               </span>
@@ -317,28 +319,36 @@ const recIcons: Record<string, { icon?: SimpleIcon; color: string }> = {
     el.dataset.rotatingStarted = 'true';
 
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduced) {
-      el.textContent = words[0];
-      return;
-    }
+    const intervalMs = reduced ? 2800 : 2000;
+    const transitionCss = 'transform 0.55s var(--ease-fudali), opacity 0.45s var(--ease-fudali)';
+    el.style.transition = transitionCss;
 
     let idx = 0;
     let swapTimer = 0;
 
     const timer = window.setInterval(() => {
+      // Slide current word UP and out of the mask
+      el.style.transition = transitionCss;
       el.style.opacity = '0';
-      el.style.transform = 'translateY(16px)';
+      el.style.transform = 'translate3d(0, -105%, 0)';
 
       swapTimer = window.setTimeout(() => {
         idx = (idx + 1) % words.length;
+        // Snap next word below the mask without transition
+        el.style.transition = 'none';
         el.textContent = words[idx];
-        el.style.transform = 'translateY(-16px)';
+        el.style.opacity = '0';
+        el.style.transform = 'translate3d(0, 105%, 0)';
+        // Force layout so the browser registers the starting below-mask position
+        void el.offsetHeight;
+        // Slide next word UP into place
         requestAnimationFrame(() => {
+          el.style.transition = transitionCss;
           el.style.opacity = '1';
-          el.style.transform = 'translateY(0)';
+          el.style.transform = 'translate3d(0, 0, 0)';
         });
-      }, 280);
-    }, 2000);
+      }, 420);
+    }, intervalMs);
 
     window.addEventListener(
       'pagehide',
