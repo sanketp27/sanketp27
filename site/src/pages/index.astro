@@ -4,6 +4,7 @@ import Hero from '../components/Hero.astro';
 import About from '../components/About.astro';
 import SprintBand from '../components/SprintBand.astro';
 import HorizontalProjects from '../components/HorizontalProjects.astro';
+import Skills from '../components/Skills.astro';
 import MetricsStrip from '../components/MetricsStrip.astro';
 import FaqAccordion from '../components/FaqAccordion.astro';
 import profile from '../data/profile.json';
@@ -69,6 +70,8 @@ const stats = [
       <HorizontalProjects projects={allProjects} />
     </div>
 
+    <Skills />
+
     <div class="bg-white pt-24 pb-24">
 
   <!-- Metrics strip -->
@@ -115,7 +118,7 @@ const stats = [
   </section>
 
   <!-- Recognition & Journey teaser -->
-  <section class="mx-auto max-w-6xl px-6 md:px-10 mt-24">
+  <section id="certifications" class="mx-auto max-w-6xl px-6 md:px-10 mt-24 scroll-mt-24">
     <div
       data-reveal
       class="rounded-[28px] border border-accent-soft/50 bg-accent-tint/35 p-8 md:p-12"

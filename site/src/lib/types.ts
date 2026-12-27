@@ -61,6 +61,20 @@ export interface ServicesConfig {
   offerings: ServiceOffering[];
 }
 
+export interface SkillItem {
+  name: string;
+  subtitle?: string;
+  badge?: string;
+  icon: string;
+}
+
+export interface SkillCategory {
+  id: string;
+  title: string;
+  shortDescription: string;
+  items: SkillItem[];
+}
+
 export interface Profile {
   name: string;
   firstName: string;

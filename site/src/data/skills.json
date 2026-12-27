@@ -1,0 +1,115 @@
+[
+  {
+    "id": "llm-genai",
+    "title": "LLM & GenAI",
+    "shortDescription": "Agents, RAG, prompting & guardrails",
+    "items": [
+      { "name": "MCP", "badge": "SPECIALIZATION", "icon": "mcp" },
+      { "name": "Agentic AI Systems", "badge": "PRIMARY", "icon": "network" },
+      { "name": "RAG", "badge": "CORE", "icon": "layers" },
+      { "name": "Advanced Prompting", "subtitle": "Few-shot · CoT · ReAct", "icon": "sparkles" },
+      { "name": "LangChain", "icon": "langchain" },
+      { "name": "LangGraph", "badge": "CORE", "icon": "langgraph" },
+      { "name": "Autogen", "icon": "bot" },
+      { "name": "Magentic AI", "icon": "orbit" },
+      { "name": "Google Gemini", "badge": "PRIMARY", "icon": "gemini" },
+      { "name": "OpenAI", "icon": "cpu" },
+      { "name": "Mistral", "icon": "mistral" },
+      { "name": "Claude", "icon": "claude" },
+      { "name": "CrewAI", "icon": "crewai" },
+      { "name": "Conversational AI", "icon": "message" },
+      { "name": "LLM Evaluation", "badge": "CORE", "icon": "check" },
+      { "name": "Guardrails", "icon": "shield" }
+    ]
+  },
+  {
+    "id": "ml-nlp",
+    "title": "ML & NLP",
+    "shortDescription": "Deep learning, fine-tuning & NLP",
+    "items": [
+      { "name": "Entity Extraction / NER", "badge": "CORE", "icon": "tag" },
+      { "name": "Text Classification", "icon": "filter" },
+      { "name": "Sentiment Analysis", "icon": "activity" },
+      { "name": "Embeddings", "badge": "PRIMARY", "icon": "sparkles" },
+      { "name": "Summarization", "icon": "fileText" },
+      { "name": "Semantic Search", "badge": "CORE", "icon": "search" },
+      { "name": "Neural Networks (CNNs)", "icon": "network" },
+      { "name": "TensorFlow", "icon": "tensorflow" },
+      { "name": "PyTorch", "badge": "CORE", "icon": "pytorch" },
+      { "name": "Keras", "icon": "keras" },
+      { "name": "Scikit-Learn", "icon": "scikitlearn" },
+      { "name": "PySpark", "icon": "pyspark" },
+      { "name": "Model Fine-Tuning", "badge": "SPECIALIZATION", "icon": "sliders" },
+      { "name": "NumPy", "icon": "numpy" },
+      { "name": "Pandas", "icon": "pandas" },
+      { "name": "Matplotlib", "icon": "chart" },
+      { "name": "Pydantic", "icon": "pydantic" },
+      { "name": "uv", "icon": "uv" }
+    ]
+  },
+  {
+    "id": "data-vector",
+    "title": "Data & Vector DBs",
+    "shortDescription": "Databases, ETL & vector search",
+    "items": [
+      { "name": "PostgreSQL", "badge": "CORE", "icon": "postgresql" },
+      { "name": "MongoDB", "icon": "mongodb" },
+      { "name": "Redis", "icon": "redis" },
+      { "name": "SQLite", "icon": "sqlite" },
+      { "name": "NoSQL", "icon": "database" },
+      { "name": "ETL Workflows", "icon": "workflow" },
+      { "name": "Elasticsearch", "badge": "CORE", "icon": "elasticsearch" },
+      { "name": "FAISS", "icon": "search" },
+      { "name": "Pinecone", "icon": "database" },
+      { "name": "ChromaDB", "badge": "CORE", "icon": "layers" },
+      { "name": "pgvector", "icon": "postgresql" },
+      { "name": "Sentence-Transformers", "icon": "sparkles" }
+    ]
+  },
+  {
+    "id": "engineering-web",
+    "title": "Engineering & Web",
+    "shortDescription": "Languages, APIs & frameworks",
+    "items": [
+      { "name": "Python", "badge": "PRIMARY", "icon": "python" },
+      { "name": "Java", "badge": "CORE", "icon": "java" },
+      { "name": "REST APIs", "badge": "CORE", "icon": "plug" },
+      { "name": "JavaScript", "icon": "javascript" },
+      { "name": "FastAPI", "badge": "PRIMARY", "icon": "fastapi" },
+      { "name": "Spring Boot", "badge": "CORE", "icon": "springboot" },
+      { "name": "Flask", "icon": "flask" },
+      { "name": "React JS", "icon": "react" },
+      { "name": "AngularJS", "icon": "angular" },
+      { "name": "Modular Microservices", "icon": "blocks" }
+    ]
+  },
+  {
+    "id": "aiops-llmops",
+    "title": "AI Ops / LLM Ops",
+    "shortDescription": "Tracking, tracing & agent platforms",
+    "items": [
+      { "name": "MLflow", "icon": "mlflow" },
+      { "name": "LangSmith", "badge": "CORE", "icon": "activity" },
+      { "name": "Azure AI Foundry", "badge": "CORE", "icon": "cloud" },
+      { "name": "GCP Agent Platform", "icon": "gcp" }
+    ]
+  },
+  {
+    "id": "cloud-tools",
+    "title": "Cloud & Tools",
+    "shortDescription": "Cloud infra, containers & CI/CD",
+    "items": [
+      { "name": "GCP", "badge": "CORE", "icon": "gcp" },
+      { "name": "Microsoft Azure", "badge": "CORE", "icon": "cloud" },
+      { "name": "AWS Lambda", "icon": "zap" },
+      { "name": "AWS Bedrock", "icon": "layers" },
+      { "name": "Docker", "badge": "CORE", "icon": "docker" },
+      { "name": "Kubernetes", "badge": "CORE", "icon": "kubernetes" },
+      { "name": "Linux", "icon": "linux" },
+      { "name": "GitHub", "icon": "github" },
+      { "name": "Git", "badge": "CORE", "icon": "git" },
+      { "name": "CI/CD Pipelines", "badge": "CORE", "icon": "workflow" },
+      { "name": "Excel", "icon": "table" }
+    ]
+  }
+]
