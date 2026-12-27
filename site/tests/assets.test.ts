@@ -8,6 +8,7 @@ const cards = [
   'fillwise.png',
   'aiden.png',
   'automations.png',
+  'mintflow.png',
   'data-quality-monitor.png',
   'cbir.png',
   'inferlab.png',

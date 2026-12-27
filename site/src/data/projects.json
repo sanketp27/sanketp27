@@ -90,6 +90,28 @@
     ]
   },
   {
+    "slug": "mintflow",
+    "title": "MintFlow",
+    "subtitle": "Indian market intelligence & Telegram decision bot",
+    "summary": "Low-footprint (<50 MB RAM) quant and market intelligence bot covering IPOs, swing trades, intraday scanners, options income, tax audit, and institutional flows—decision support only, never auto-execution.",
+    "category": "personal",
+    "status": "live",
+    "featured": true,
+    "year": "2026",
+    "role": "Creator & Engineer",
+    "image": "images/projects/mintflow.png",
+    "wideImage": "images/projects/hero-featured-wide.png",
+    "stack": ["Python 3.11", "SQLite", "SmartAPI", "Upstox", "Kite Connect", "systemd", "GCP e2-micro"],
+    "metric": { "value": "<50 MB", "label": "Zero-pandas market loop" },
+    "repoUrl": "https://github.com/sanketp27/mintflow",
+    "problem": "Retail market workflows often rely on heavy data stacks or noisy alerts without unified risk sizing, cost accounting, or replay evaluation.",
+    "approach": "Built a pure-stdlib Python 3.11+ engine with a multi-provider fallback chain (SmartAPI ↔ Upstox ↔ Twelve Data ↔ yfinance), 15 systemd units, HMAC-signed Kite Publisher bridge, and 34 unit test files.",
+    "outcomes": [
+      "Includes 17 Telegram commands spanning /preopen (09:09 IST NSE scanner), /pairs (sector Z-score), /replay (Time Machine), /tax_audit, and /flows.",
+      "Tracks SEBI F&O eligibility/rebalance windows, block deals, and FII/DII cash flows on a single GCP e2-micro VM."
+    ]
+  },
+  {
     "slug": "data-quality-monitor",
     "title": "Data Quality Monitor",
     "subtitle": "Multi-agent data quality pipeline",
