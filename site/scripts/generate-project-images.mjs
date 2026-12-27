@@ -220,10 +220,11 @@ const assets = {
       <circle cx="585" cy="640" r="245" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="2" />
       <rect x="440" y="545" width="290" height="190" rx="95" fill="url(#glass)" stroke="#e0e3ff" stroke-opacity="0.45" stroke-width="3" />
       <circle cx="585" cy="640" r="32" fill="#72e3a1" opacity="0.9" />
-      <rect x="130" y="190" width="290" height="58" rx="29" fill="#18181b" stroke="#9188ec" stroke-opacity="0.45" />
-      <text x="172" y="228" fill="#e0e3ff" font-family="sans-serif" font-size="24" font-weight="600" letter-spacing="0.06em">COMING SOON</text>
-      <text x="130" y="1352" fill="#ffffff" font-family="sans-serif" font-size="68" font-weight="700" letter-spacing="-0.03em">tarmic-pharma</text>
-      <text x="130" y="1420" fill="#bbbac0" font-family="sans-serif" font-size="30" font-weight="400">Professional Delivery · Case Study Soon</text>
+      <rect x="130" y="190" width="300" height="58" rx="29" fill="#18181b" stroke="#72e3a1" stroke-opacity="0.55" />
+      <circle cx="164" cy="219" r="9" fill="#72e3a1" />
+      <text x="188" y="228" fill="#e0e3ff" font-family="sans-serif" font-size="23" font-weight="600" letter-spacing="0.06em">LIVE WEBSITE</text>
+      <text x="130" y="1352" fill="#ffffff" font-family="sans-serif" font-size="68" font-weight="700" letter-spacing="-0.03em">Tarmic Pharma</text>
+      <text x="130" y="1420" fill="#bbbac0" font-family="sans-serif" font-size="30" font-weight="400">tarmic.in · Online Medicine Catalog</text>
     `),
   },
   'medlog.png': {
@@ -246,10 +247,92 @@ const assets = {
       <circle cx="235" cy="905" r="22" fill="#7163f1" opacity="0.9" />
       <rect x="290" y="878" width="440" height="20" rx="10" fill="#e0e3ff" opacity="0.55" />
       <rect x="290" y="918" width="320" height="16" rx="8" fill="#9188ec" opacity="0.3" />
-      <rect x="130" y="190" width="290" height="58" rx="29" fill="#18181b" stroke="#9188ec" stroke-opacity="0.45" />
-      <text x="172" y="228" fill="#e0e3ff" font-family="sans-serif" font-size="24" font-weight="600" letter-spacing="0.06em">COMING SOON</text>
-      <text x="130" y="1352" fill="#ffffff" font-family="sans-serif" font-size="78" font-weight="700" letter-spacing="-0.03em">medlog</text>
-      <text x="130" y="1420" fill="#bbbac0" font-family="sans-serif" font-size="30" font-weight="400">Professional Delivery · Case Study Soon</text>
+      <rect x="130" y="190" width="320" height="58" rx="29" fill="#18181b" stroke="#72e3a1" stroke-opacity="0.55" />
+      <circle cx="164" cy="219" r="9" fill="#72e3a1" />
+      <text x="188" y="228" fill="#e0e3ff" font-family="sans-serif" font-size="23" font-weight="600" letter-spacing="0.06em">PRODUCTION PWA</text>
+      <text x="130" y="1352" fill="#ffffff" font-family="sans-serif" font-size="78" font-weight="700" letter-spacing="-0.03em">MedLog</text>
+      <text x="130" y="1420" fill="#bbbac0" font-family="sans-serif" font-size="30" font-weight="400">Next.js 15 · Cloudflare D1 · Sarvam AI</text>
+    `),
+  },
+  'automations.png': {
+    w: W,
+    h: H,
+    svg: baseSvg(`
+      <rect width="${W}" height="${H}" fill="url(#bgDark)" />
+      <circle cx="320" cy="480" r="320" fill="#7163f1" opacity="0.42" filter="url(#glow)" />
+      <circle cx="900" cy="960" r="280" fill="#72e3a1" opacity="0.18" filter="url(#glow)" />
+      <rect x="130" y="220" width="910" height="880" rx="48" fill="url(#glass)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="2" filter="url(#cardShadow)" />
+      <rect x="180" y="280" width="270" height="54" rx="27" fill="#18181b" stroke="#72e3a1" stroke-opacity="0.45" />
+      <circle cx="216" cy="307" r="9" fill="#72e3a1" />
+      <text x="240" y="315" fill="#e0e3ff" font-family="sans-serif" font-size="22" font-weight="600" letter-spacing="0.06em">24/7 SYSTEMD</text>
+      ${['AI Events Radar', 'AI News Digest', 'Job Search', 'LinkedIn Planner', 'Topic Research'].map((label, i) => {
+        const y = 390 + i * 124;
+        return `<rect x="185" y="${y}" width="800" height="92" rx="24" fill="#120f24" stroke="#9188ec" stroke-opacity="${i === 0 ? '0.65' : '0.28'}" stroke-width="2" />
+        <circle cx="240" cy="${y + 46}" r="14" fill="${i % 2 === 0 ? '#72e3a1' : '#7163f1'}" />
+        <text x="278" y="${y + 56}" fill="#ffffff" font-family="sans-serif" font-size="30" font-weight="600">${label}</text>
+        <rect x="780" y="${y + 34}" width="150" height="24" rx="12" fill="#7163f1" opacity="${0.35 + (i % 3) * 0.2}" />`;
+      }).join('')}
+      <text x="130" y="1352" fill="#ffffff" font-family="sans-serif" font-size="72" font-weight="700" letter-spacing="-0.03em">Automations</text>
+      <text x="130" y="1420" fill="#bbbac0" font-family="sans-serif" font-size="30" font-weight="400">GCP e2-micro · FIFO Agents · Telegram</text>
+    `),
+  },
+  'mintflow.png': {
+    w: W,
+    h: H,
+    svg: baseSvg(`
+      <rect width="${W}" height="${H}" fill="#0a0e14" />
+      <circle cx="860" cy="420" r="340" fill="#72e3a1" opacity="0.28" filter="url(#glow)" />
+      <circle cx="280" cy="1000" r="300" fill="#7163f1" opacity="0.32" filter="url(#glow)" />
+      <rect x="130" y="210" width="910" height="320" rx="44" fill="url(#glass)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="2" filter="url(#cardShadow)" />
+      <text x="188" y="330" fill="#72e3a1" font-family="sans-serif" font-size="78" font-weight="700">&lt;50 MB</text>
+      <text x="188" y="400" fill="#bbbac0" font-family="sans-serif" font-size="28">Zero-pandas market loop · 17 commands</text>
+      <rect x="130" y="575" width="910" height="545" rx="44" fill="#0d0b1a" stroke="#72e3a1" stroke-opacity="0.3" stroke-width="2" filter="url(#cardShadow)" />
+      ${[700, 820, 940, 1040].map((y) => `<line x1="190" y1="${y}" x2="980" y2="${y}" stroke="#ffffff" stroke-opacity="0.06" />`).join('')}
+      <path d="M190 980 L310 910 L420 940 L540 760 L660 800 L780 680 L900 720 L980 630" fill="none" stroke="url(#mintGrad)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
+      <circle cx="540" cy="760" r="14" fill="#72e3a1" />
+      <circle cx="980" cy="630" r="14" fill="#72e3a1" />
+      <text x="130" y="1352" fill="#ffffff" font-family="sans-serif" font-size="78" font-weight="700" letter-spacing="-0.03em">MintFlow</text>
+      <text x="130" y="1420" fill="#bbbac0" font-family="sans-serif" font-size="30" font-weight="400">Python 3.11 · SmartAPI · Upstox · Kite</text>
+    `),
+  },
+  'inferlab.png': {
+    w: W,
+    h: H,
+    svg: baseSvg(`
+      <rect width="${W}" height="${H}" fill="url(#bgDark)" />
+      <circle cx="585" cy="640" r="380" fill="#4d3dd9" opacity="0.42" filter="url(#glow)" />
+      <rect x="130" y="230" width="910" height="860" rx="48" fill="url(#glass)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="2" filter="url(#cardShadow)" />
+      ${[
+        { label: 'FP32', w: 720, text: '~28 GB', color: '#4d3dd9' },
+        { label: 'FP16', w: 500, text: '~14 GB', color: '#7163f1' },
+        { label: 'INT8', w: 320, text: '~7.5 GB', color: '#9188ec' },
+        { label: 'INT4', w: 200, text: '~4.2 GB', color: '#72e3a1' },
+      ].map((row, i) => {
+        const y = 340 + i * 170;
+        return `<text x="190" y="${y}" fill="#e0e3ff" font-family="sans-serif" font-size="28" font-weight="700">${row.label}</text>
+        <text x="860" y="${y}" fill="#bbbac0" font-family="sans-serif" font-size="26" font-weight="500">${row.text}</text>
+        <rect x="190" y="${y + 24}" width="790" height="44" rx="22" fill="#18181b" />
+        <rect x="190" y="${y + 24}" width="${row.w}" height="44" rx="22" fill="${row.color}" />`;
+      }).join('')}
+      <text x="130" y="1352" fill="#ffffff" font-family="sans-serif" font-size="78" font-weight="700" letter-spacing="-0.03em">InferLab</text>
+      <text x="130" y="1420" fill="#bbbac0" font-family="sans-serif" font-size="30" font-weight="400">Ollama · llama.cpp · MLX · Quantization</text>
+    `),
+  },
+  'sitevoice.png': {
+    w: W,
+    h: H,
+    svg: baseSvg(`
+      <rect width="${W}" height="${H}" fill="url(#bgDark)" />
+      <circle cx="585" cy="650" r="360" fill="#7163f1" opacity="0.44" filter="url(#glow)" />
+      <circle cx="880" cy="300" r="220" fill="#72e3a1" opacity="0.2" filter="url(#glow)" />
+      <rect x="130" y="190" width="320" height="58" rx="29" fill="#18181b" stroke="#9188ec" stroke-opacity="0.5" />
+      <text x="168" y="228" fill="#e0e3ff" font-family="sans-serif" font-size="22" font-weight="600" letter-spacing="0.06em">CONCEPT · GEMINI</text>
+      <circle cx="585" cy="670" r="150" fill="url(#violetGrad)" filter="url(#cardShadow)" />
+      <circle cx="585" cy="670" r="230" fill="none" stroke="#9188ec" stroke-opacity="0.4" stroke-width="3" />
+      <circle cx="585" cy="670" r="310" fill="none" stroke="#72e3a1" stroke-opacity="0.25" stroke-width="2" stroke-dasharray="12 16" />
+      <text x="585" y="688" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="44" font-weight="700">≤1s</text>
+      <text x="130" y="1352" fill="#ffffff" font-family="sans-serif" font-size="74" font-weight="700" letter-spacing="-0.03em">SiteVoice</text>
+      <text x="130" y="1420" fill="#bbbac0" font-family="sans-serif" font-size="30" font-weight="400">Gemini Live API · ADK · Frontline Ops</text>
     `),
   },
   'hero-featured-wide.png': {

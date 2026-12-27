@@ -9,15 +9,19 @@ const projects = projectsData as Project[];
 const journey = journeyData as JourneyEntry[];
 
 describe('portfolio data & filters', () => {
-  it('contains personal projects and coming-soon professional placeholders', () => {
+  it('contains personal projects and live professional deliveries', () => {
     const slugs = projects.map((p) => p.slug);
     expect(slugs).toEqual(
       expect.arrayContaining([
         'nischay',
         'fillwise',
         'aiden',
+        'automations',
+        'mintflow',
         'data-quality-monitor',
         'cbir',
+        'inferlab',
+        'sitevoice',
         'tarmic-pharma',
         'medlog',
       ])
@@ -25,9 +29,9 @@ describe('portfolio data & filters', () => {
     const tarmic = projects.find((p) => p.slug === 'tarmic-pharma');
     const medlog = projects.find((p) => p.slug === 'medlog');
     expect(tarmic?.category).toBe('professional');
-    expect(tarmic?.status).toBe('coming-soon');
+    expect(tarmic?.status).toBe('live');
     expect(medlog?.category).toBe('professional');
-    expect(medlog?.status).toBe('coming-soon');
+    expect(medlog?.status).toBe('live');
   });
 
   it('filters projects by category and returns empty array for social until added', () => {

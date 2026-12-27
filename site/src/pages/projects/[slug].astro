@@ -81,6 +81,16 @@ const statusMeta = PROJECT_STATUS_META[project.status];
 
         <!-- Action button -->
         <div class="mt-8 flex flex-wrap gap-3">
+          {project.liveUrl && (
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 rounded-full bg-accent-primary px-6 py-3 text-sm font-medium text-white hover:bg-accent-deep transition-colors"
+            >
+              Open Live App ↗
+            </a>
+          )}
           {project.repoUrl ? (
             <a
               href={project.repoUrl}
@@ -91,11 +101,13 @@ const statusMeta = PROJECT_STATUS_META[project.status];
               View Repository ↗
             </a>
           ) : (
-            <span class="inline-flex items-center gap-2 rounded-full border border-borderSubtle bg-[#f8f8fc] px-6 py-3 text-sm font-medium text-muted">
-              {project.status === 'coming-soon'
-                ? 'Case study details coming soon'
-                : 'Private repository'}
-            </span>
+            !project.liveUrl && (
+              <span class="inline-flex items-center gap-2 rounded-full border border-borderSubtle bg-[#f8f8fc] px-6 py-3 text-sm font-medium text-muted">
+                {project.status === 'coming-soon'
+                  ? 'Case study details coming soon'
+                  : 'Private repository'}
+              </span>
+            )
           )}
         </div>
       </div>
