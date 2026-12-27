@@ -330,22 +330,23 @@ const marqueePhrase = 'Let’s build together ✦ Open to AI engineering discuss
   }
 
   if (footer) {
-    // Headline words slide up from mask when 60% in view, then buttons follow
+    // Headline words slide up from mask every time the footer enters view, and reset once scrolled away
     footer.classList.add('armed');
     const wordsEl = footer.querySelector('[data-words]');
     if (wordsEl) {
       const io = new IntersectionObserver(
         ([entry]) => {
-          if (!entry.isIntersecting) return;
-          // Wait for a paint with .armed so the transform transition runs reliably even on reload / jump to #contact
-          requestAnimationFrame(() => {
+          if (entry.isIntersecting && entry.intersectionRatio >= 0.25) {
             requestAnimationFrame(() => {
-              footer.classList.add('play');
+              requestAnimationFrame(() => {
+                footer.classList.add('play');
+              });
             });
-          });
-          io.disconnect();
+          } else if (!entry.isIntersecting) {
+            footer.classList.remove('play');
+          }
         },
-        { threshold: 0.6 }
+        { threshold: [0, 0.25] }
       );
       io.observe(wordsEl);
     }

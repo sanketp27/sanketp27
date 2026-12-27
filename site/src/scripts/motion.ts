@@ -228,22 +228,41 @@ export function initFudaliMotion(): () => void {
       });
     }
 
-    // Fudali #works rounded arch entry (80px -> 0px) & subtle card image settle
+    // Scroll through builds: sits flat (0px radius) while viewing, then smoothly rounds
+    // (0px -> 48px), insets slightly (1 -> 0.94), and frosts/blurs its backdrop as you scroll past.
     worksCurtains.forEach((curtain) => {
       const rect = curtain.getBoundingClientRect();
-      const entry = Math.min(1, Math.max(0, (vh * 0.92 - rect.top) / (vh * 0.84)));
-      const radius = prefersReduced ? 0 : (1 - entry) * 80;
-      curtain.style.borderTopLeftRadius = `${radius.toFixed(1)}px`;
-      curtain.style.borderTopRightRadius = `${radius.toFixed(1)}px`;
+      const total = Math.max(1, rect.height);
+      // Ramp smoothly 0 -> 1 as soon as the section enters view (so the rounded
+      // frosted card effect is visible right as you land on it and as you scroll past).
+      const through = Math.min(1, Math.max(0, (vh * 0.75 - rect.top) / (vh * 0.65)));
+      const radius = through * 48;
+      const scale = 1 - through * 0.04;
+      curtain.style.borderRadius = `${radius.toFixed(1)}px`;
+      curtain.style.transform = `scale(${scale.toFixed(4)})`;
 
-      if (!prefersReduced) {
-        const settleY = (1 - entry) * -10;
-        const settleScale = 1 + (1 - entry) * 0.04;
-        worksImgs.forEach((img) => {
-          if (!curtain.contains(img)) return;
-          img.style.transform = `translate3d(0, ${settleY.toFixed(2)}px, 0) scale(${settleScale.toFixed(4)})`;
-        });
+      const bg = curtain.querySelector<HTMLElement>('[data-works-bg]');
+      if (bg) {
+        const blurPx = through * 20;
+        const alpha = 1 - through * 0.12;
+        bg.style.backdropFilter = `blur(${blurPx.toFixed(1)}px) saturate(160%)`;
+        bg.style.setProperty('-webkit-backdrop-filter', `blur(${blurPx.toFixed(1)}px) saturate(160%)`);
+        bg.style.backgroundColor = `rgba(223, 225, 234, ${alpha.toFixed(3)})`;
       }
+
+      const cards = curtain.querySelectorAll<HTMLElement>('[data-works-card]');
+      cards.forEach((card) => {
+        card.style.transform = '';
+        card.style.opacity = '';
+      });
+
+      const entry = Math.min(1, Math.max(0, (vh - rect.top) / (vh * 0.75)));
+      const settleY = (1 - entry) * -6;
+      const settleScale = 1 + (1 - entry) * 0.025;
+      worksImgs.forEach((img) => {
+        if (!curtain.contains(img)) return;
+        img.style.transform = `translate3d(0, ${settleY.toFixed(2)}px, 0) scale(${settleScale.toFixed(4)})`;
+      });
     });
   };
 

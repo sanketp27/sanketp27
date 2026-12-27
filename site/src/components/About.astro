@@ -1,0 +1,394 @@
+---
+import { existsSync } from 'node:fs';
+import { resolve } from 'node:path';
+import profile from '../data/profile.json';
+import { withBase } from '../lib/paths';
+
+const hasPhoto = existsSync(resolve('public/images/me.jpg'));
+
+const greeting = 'Hi, I’m';
+const nameText = 'Sanket.';
+const leadText =
+  'I’m an AI Engineer at Sufin ltd. I build AI systems and take them to production: multilingual voice agents, retrieval over real documents, and multi-agent workflows.';
+const subText =
+  'I care about what happens after the demo: evaluation, guardrails, cost and monitoring.';
+
+const highlights = [
+  'Based in India',
+  'L&T SuFin Newcomer of the Year 2025',
+  'Certified by Microsoft, NVIDIA and Oracle',
+];
+---
+
+<section
+  id="about"
+  data-about-section
+  class="about-section relative z-20 bg-black text-white overflow-x-clip overflow-y-hidden"
+>
+  <!-- Slowly drifting violet glow that also follows the cursor on desktop -->
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden">
+    <div data-about-glow-follow class="about-glow-follow">
+      <div class="about-glow"></div>
+    </div>
+  </div>
+
+  <div class="relative z-10 mx-auto max-w-[1280px] px-6 sm:px-10 lg:px-20 py-20 sm:py-24 lg:py-32">
+    <div
+      class:list={[
+        'grid grid-cols-1 gap-12 lg:gap-20 items-center',
+        hasPhoto ? 'lg:grid-cols-[420px_1fr]' : 'max-w-3xl',
+      ]}
+    >
+      {hasPhoto && (
+        <div class="relative mx-auto w-full max-w-[360px] sm:max-w-[420px] lg:mx-0">
+          <div data-about-tilt class="about-tilt will-change-transform">
+            <div
+              data-about-wipe
+              class="about-wipe relative aspect-[4/5] w-full overflow-hidden rounded-[24px] bg-[#241b4b] shadow-[0_32px_80px_-28px_rgba(113,99,241,0.45)]"
+            >
+              <img
+                src={withBase('images/me.jpg')}
+                alt="Sanket Patil — AI Engineer at Sufin ltd"
+                width="420"
+                height="525"
+                loading="lazy"
+                class="h-full w-full object-cover object-top"
+              />
+            </div>
+
+            <div class="about-pill-float absolute right-3 bottom-4 sm:right-[-24px] lg:right-[-32px] sm:bottom-10 rounded-full bg-white px-5 py-3 text-sm font-semibold text-black shadow-[0_14px_34px_-12px_rgba(0,0,0,0.6)] whitespace-nowrap">
+              AI Engineer at Sufin ltd
+            </div>
+          </div>
+        </div>
+      )}
+
+      <div class="flex flex-col gap-6 min-w-0">
+        <h2 class="font-display text-5xl sm:text-7xl lg:text-[88px] font-light leading-[1] tracking-[-0.035em] text-white">
+          <span class="about-type-slot block">
+            <span class="invisible select-none" aria-hidden="true">{greeting}</span>
+            <span class="about-type-live" data-type-target data-type-speed="55">{greeting}</span>
+          </span>
+          <span class="about-type-slot block font-bold text-accent-soft">
+            <span class="invisible select-none" aria-hidden="true">{nameText}</span>
+            <span class="about-type-live" data-type-target data-type-speed="75">{nameText}</span>
+          </span>
+        </h2>
+
+        <p class="about-type-slot text-lg sm:text-[22px] leading-[1.5] text-accent-tint max-w-2xl">
+          <span class="invisible select-none" aria-hidden="true">{leadText}</span>
+          <span class="about-type-live" data-type-target data-type-speed="12">{leadText}</span>
+        </p>
+
+        <p class="about-type-slot text-base sm:text-[17px] leading-[1.6] text-silver max-w-2xl">
+          <span class="invisible select-none" aria-hidden="true">{subText}</span>
+          <span class="about-type-live" data-type-target data-type-speed="12">{subText}</span>
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          {highlights.map((text, idx) => (
+            <div
+              data-about-up
+              class="about-up rounded-[18px] border border-[#2c2c33] bg-[#111114] p-[18px] text-[15px] leading-[1.4] text-white/95"
+              style={`--delay: ${(0.25 + idx * 0.1).toFixed(2)}s;`}
+            >
+              {text}
+            </div>
+          ))}
+        </div>
+
+        <div
+          data-about-up
+          class="about-up flex flex-wrap items-center gap-3 pt-1"
+          style="--delay: 0.55s;"
+        >
+          <a
+            href={withBase(profile.resumePath)}
+            download
+            class="inline-flex items-center justify-center rounded-full bg-white px-7 py-4 text-[15px] font-semibold text-black hover:bg-accent-tint transition-colors duration-300 whitespace-nowrap"
+          >
+            Download résumé ↓
+          </a>
+          <a
+            href={withBase('/journey')}
+            class="inline-flex items-center justify-center rounded-full border border-[#55555f] bg-transparent px-7 py-4 text-[15px] font-semibold text-white hover:border-accent-soft hover:text-accent-soft transition-colors duration-300 whitespace-nowrap"
+          >
+            See my journey →
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Zero-CLS overlay for typewriter text */
+  .about-type-slot {
+    position: relative;
+  }
+
+  .about-type-live {
+    position: absolute;
+    inset: 0;
+  }
+
+  .about-type-live.is-typing::after {
+    content: '';
+    display: inline-block;
+    width: 0.09em;
+    min-width: 2px;
+    height: 0.9em;
+    margin-left: 0.08em;
+    vertical-align: -0.08em;
+    background: var(--accent-soft);
+    border-radius: 2px;
+    animation: about-caret-blink 0.7s step-end infinite;
+  }
+
+  @keyframes about-caret-blink {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0;
+    }
+  }
+
+  .about-glow-follow {
+    position: absolute;
+    left: 4%;
+    top: 8%;
+    width: min(85vw, 620px);
+    height: min(85vw, 620px);
+    will-change: transform;
+  }
+
+  .about-glow {
+    width: 100%;
+    height: 100%;
+    border-radius: 9999px;
+    background: radial-gradient(circle, rgba(113, 99, 241, 0.5) 0%, rgba(113, 99, 241, 0) 70%);
+    animation: about-drift 9s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+
+  .about-tilt {
+    transform-style: preserve-3d;
+    transition: transform 0.25s var(--ease-fudali);
+  }
+
+  .about-pill-float {
+    animation: about-float 4s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+
+  /* Default (no-JS & reduced motion): everything fully visible and still */
+  .about-wipe {
+    clip-path: inset(0 0 0 0 round 24px);
+  }
+
+  /* Armed only when JS runs & reduced-motion is OFF */
+  .about-section.about-armed:not(.is-visible) .about-wipe {
+    clip-path: inset(100% 0 0 0 round 24px);
+  }
+
+  .about-section.about-armed.is-visible .about-wipe {
+    animation: about-wipe-in 1.1s cubic-bezier(0.44, 0, 0, 1) both;
+  }
+
+  .about-section.about-armed:not(.is-visible) .about-up {
+    opacity: 0;
+    transform: translate3d(0, 32px, 0);
+  }
+
+  .about-section.about-armed.is-visible .about-up {
+    animation: about-up-in 0.8s cubic-bezier(0.44, 0, 0, 1) var(--delay, 0s) both;
+  }
+
+  @keyframes about-wipe-in {
+    from {
+      clip-path: inset(100% 0 0 0 round 24px);
+    }
+    to {
+      clip-path: inset(0 0 0 0 round 24px);
+    }
+  }
+
+  @keyframes about-up-in {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 32px, 0);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  @keyframes about-drift {
+    to {
+      transform: translate3d(160px, 80px, 0) scale(1.2);
+    }
+  }
+
+  @keyframes about-float {
+    to {
+      transform: translate3d(0, -12px, 0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .about-glow,
+    .about-pill-float {
+      animation: none !important;
+      transition: none !important;
+    }
+    .about-tilt {
+      transform: none !important;
+      transition: none !important;
+    }
+  }
+</style>
+
+<script>
+  const section = document.querySelector<HTMLElement>('[data-about-section]');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  if (section) {
+    section.classList.add('about-armed');
+
+    // Cache original text for sequential typewriter
+    const typeTargets = Array.from(section.querySelectorAll<HTMLElement>('[data-type-target]')).map(
+      (el) => ({
+        el,
+        text: el.textContent ?? '',
+        speed: Number(el.dataset.typeSpeed ?? 18),
+      })
+    );
+
+    let typeToken = 0;
+    let activeTimer = 0;
+
+    const resetTyping = () => {
+      typeToken += 1;
+      if (activeTimer) {
+        window.clearTimeout(activeTimer);
+        activeTimer = 0;
+      }
+      typeTargets.forEach(({ el }) => {
+        el.textContent = '';
+        el.classList.remove('is-typing');
+      });
+    };
+
+    const runTyping = () => {
+      resetTyping();
+      const myToken = typeToken;
+
+      const typeOne = (idx: number) => {
+        if (myToken !== typeToken) return;
+        if (idx >= typeTargets.length) return;
+
+        const { el, text, speed } = typeTargets[idx];
+        el.classList.add('is-typing');
+        let pos = 0;
+
+        const step = () => {
+          if (myToken !== typeToken) return;
+          pos += 1;
+          el.textContent = text.slice(0, pos);
+          if (pos < text.length) {
+            activeTimer = window.setTimeout(step, speed);
+          } else {
+            el.classList.remove('is-typing');
+            activeTimer = window.setTimeout(() => typeOne(idx + 1), idx < 2 ? 120 : 80);
+          }
+        };
+
+        step();
+      };
+
+      activeTimer = window.setTimeout(() => typeOne(0), 120);
+    };
+
+    // Start cleared until section enters viewport
+    resetTyping();
+
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          if (!section.classList.contains('is-visible')) {
+            requestAnimationFrame(() => {
+              requestAnimationFrame(() => {
+                section.classList.add('is-visible');
+                runTyping();
+              });
+            });
+          }
+        } else {
+          section.classList.remove('is-visible');
+          resetTyping();
+        }
+      },
+      { threshold: 0.1 }
+    );
+    io.observe(section);
+
+    // Subtle cursor-following violet glow (desktop only, skipped with reduced motion)
+    const glowFollow = section.querySelector<HTMLElement>('[data-about-glow-follow]');
+    let glowRaf = 0;
+    if (!reduced && glowFollow && finePointer) {
+      let targetX = 0;
+      let targetY = 0;
+      let currentX = 0;
+      let currentY = 0;
+
+      const animateGlow = () => {
+        currentX += (targetX - currentX) * 0.06;
+        currentY += (targetY - currentY) * 0.06;
+        glowFollow.style.transform = `translate3d(${currentX.toFixed(2)}px, ${currentY.toFixed(2)}px, 0)`;
+        if (Math.abs(targetX - currentX) > 0.2 || Math.abs(targetY - currentY) > 0.2) {
+          glowRaf = requestAnimationFrame(animateGlow);
+        } else {
+          glowRaf = 0;
+        }
+      };
+
+      section.addEventListener('pointermove', (e) => {
+        const r = section.getBoundingClientRect();
+        const nx = (e.clientX - r.left) / r.width - 0.5;
+        const ny = (e.clientY - r.top) / r.height - 0.5;
+        targetX = nx * 120;
+        targetY = ny * 90;
+        if (!glowRaf) glowRaf = requestAnimationFrame(animateGlow);
+      });
+    }
+
+    // Gentle cursor tilt on photo (desktop only, skipped with reduced motion)
+    const tilt = section.querySelector<HTMLElement>('[data-about-tilt]');
+    if (!reduced && tilt && finePointer) {
+      tilt.addEventListener('pointermove', (e) => {
+        const r = tilt.getBoundingClientRect();
+        const nx = (e.clientX - r.left) / r.width - 0.5;
+        const ny = (e.clientY - r.top) / r.height - 0.5;
+        const rotY = (nx * 10).toFixed(2);
+        const rotX = (-ny * 10).toFixed(2);
+        tilt.style.transform = `perspective(900px) rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+      });
+      tilt.addEventListener('pointerleave', () => {
+        tilt.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg)';
+      });
+    }
+
+    window.addEventListener(
+      'pagehide',
+      () => {
+        io.disconnect();
+        resetTyping();
+        if (glowRaf) cancelAnimationFrame(glowRaf);
+      },
+      { once: true }
+    );
+  }
+</script>
