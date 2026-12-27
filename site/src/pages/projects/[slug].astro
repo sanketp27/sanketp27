@@ -153,13 +153,18 @@ const projectJsonLd = [
       <!-- Right portrait showcase image (exact 585/780 ratio) -->
       <div data-appear="flank-right" class="lg:col-span-5">
         <div class="overflow-hidden rounded-[24px] border border-borderSubtle shadow-[0_24px_60px_-28px_rgba(36,27,75,0.3)] aspect-[585/780]">
-          <img
-            src={withBase(project.image)}
-            alt={`${project.title} showcase`}
-            width="585"
-            height="780"
-            class="h-full w-full object-cover"
-          />
+          <picture>
+            <source type="image/webp" srcset={withBase(project.image.replace(/\.png$/i, '.webp'))} />
+            <img
+              src={withBase(project.image)}
+              alt={`${project.title} showcase`}
+              width="585"
+              height="780"
+              decoding="async"
+              fetchpriority="high"
+              class="h-full w-full object-cover"
+            />
+          </picture>
         </div>
       </div>
     </div>
