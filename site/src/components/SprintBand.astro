@@ -1,64 +1,605 @@
 ---
 import { withBase } from '../lib/paths';
+
+const paragraphText =
+  'Taking language model workflows from early concept to grounded, evaluated, and observable systems—with reliable retrieval, guardrails, and clear delivery milestones.';
+const paragraphWords = paragraphText.split(' ');
+
+const stages = [
+  {
+    key: 'prototype',
+    label: 'Prototype',
+    caption: 'Frame & test prompts',
+    icon: 'M12 2 2 7l10 5 10-5-10-5Zm0 9L2 6v6l10 5 10-5V6l-10 5Zm0 6L2 12v5l10 5 10-5v-5l-10 5Z',
+  },
+  {
+    key: 'retrieval',
+    label: 'Retrieval',
+    caption: 'Ground in domain data',
+    icon: 'M4 6h16M4 12h10M4 18h14m3-5 3 3-3 3',
+  },
+  {
+    key: 'guardrails',
+    label: 'Guardrails',
+    caption: 'Safety & fallback paths',
+    icon: 'M12 3 4 6v6c0 5 3.5 8.5 8 9 4.5-.5 8-4 8-9V6l-8-3Zm-2.5 9 2 2 4-4',
+  },
+  {
+    key: 'evaluation',
+    label: 'Evaluation',
+    caption: 'Quality & latency checks',
+    icon: 'M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11',
+  },
+  {
+    key: 'production',
+    label: 'Production',
+    caption: 'Deploy, trace & observe',
+    icon: 'M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48 2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48 2.83-2.83M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z',
+  },
+];
 ---
 
-<section class="relative z-20 bg-black text-white py-28 sm:py-36 px-6 md:px-10 border-t border-white/10 overflow-hidden">
+<section
+  id="sprint-band"
+  data-sprint-band
+  class="sprint-band relative z-20 bg-black text-white border-t border-white/10 overflow-x-clip"
+>
   <div
-    aria-hidden="true"
-    class="pointer-events-none absolute left-1/2 top-1/2 h-[540px] w-[720px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent-primary/20 blur-[130px]"
-  ></div>
-
-  <div class="relative mx-auto max-w-5xl text-center">
-    <p data-reveal class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-medium text-accent-tint mb-8">
-      <span class="status-dot-live inline-block h-2 w-2 rounded-full" aria-hidden="true"></span>
-      <span>Applied AI · Multi-Agent · LLM Ops</span>
-    </p>
-
-    <h2
-      data-reveal
-      class="font-display text-5xl sm:text-6xl md:text-[78px] font-light leading-[0.98] tracking-[-0.035em]"
-    >
-      From prototype
-      <span class="block text-accent-soft font-normal mt-1">to production</span>
-    </h2>
-
-    <p
-      data-reveal
-      class="mt-6 mx-auto max-w-2xl text-base sm:text-lg text-silver leading-relaxed"
-    >
-      Taking language model workflows from early concept to grounded, evaluated, and observable systems—with reliable retrieval, guardrails, and clear delivery milestones.
-    </p>
-
-    <!-- Discuss a project CTA -->
-    <div data-reveal class="mt-10 flex flex-wrap items-center justify-center gap-3">
-      <a
-        href={withBase('/services')}
-        class="inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-black hover:bg-accent-tint transition-colors duration-300"
-      >
-        <span>Discuss a project</span>
-      </a>
-      <a
-        href="#contact"
-        class="inline-flex items-center gap-2 rounded-full border border-white/20 px-6 py-3.5 text-sm font-medium text-white hover:border-accent-soft hover:text-accent-soft transition-colors duration-300"
-      >
-        <span>Start a Discussion</span>
-        <span aria-hidden="true">↓</span>
-      </a>
+    data-sprint-stage
+    class="sprint-stage relative overflow-hidden py-24 sm:py-32 px-6 md:px-10"
+  >
+    <!-- Drifting blurred violet glow that subtly follows the cursor -->
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden">
+      <div data-sprint-glow-follow class="sprint-glow-follow">
+        <div class="sprint-glow"></div>
+      </div>
     </div>
 
-    <!-- Wide featured visual matching reference 672x431 ratio -->
-    <div
-      data-reveal
-      class="mt-16 mx-auto max-w-3xl overflow-hidden rounded-[24px] border border-white/15 shadow-[0_32px_80px_-32px_rgba(113,99,241,0.5)] aspect-[672/431]"
-    >
-      <img
-        src={withBase('images/projects/hero-featured-wide.png')}
-        alt="Applied AI Systems — Build, Evaluate, Observe"
-        width="672"
-        height="431"
-        loading="lazy"
-        class="h-full w-full object-cover"
-      />
+    <div class="relative z-10 mx-auto max-w-6xl text-center">
+      <p class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-medium text-accent-tint mb-8">
+        <span class="status-dot-live inline-block h-2 w-2 rounded-full" aria-hidden="true"></span>
+        <span>Applied AI · Multi-Agent · LLM Ops</span>
+      </p>
+
+      <!-- Scroll-linked opposing headline -->
+      <h2 class="font-display text-4xl sm:text-6xl md:text-[74px] font-light leading-[0.98] tracking-[-0.035em] overflow-x-clip">
+        <span data-sprint-head-left class="sprint-head-line block will-change-transform">
+          From prototype
+        </span>
+        <span data-sprint-head-right class="sprint-head-line block text-accent-soft font-normal mt-1 will-change-transform">
+          to production
+        </span>
+      </h2>
+
+      <!-- Scroll-brightened word-by-word paragraph -->
+      <p class="mt-6 mx-auto max-w-2xl text-base sm:text-lg text-silver leading-relaxed">
+        {paragraphWords.map((word, idx) => (
+          <>
+            <span data-sprint-word class="sprint-word">{word}</span>
+            {idx < paragraphWords.length - 1 ? ' ' : ''}
+          </>
+        ))}
+      </p>
+
+      <!-- Existing CTA buttons & links (preserved) -->
+      <div class="mt-9 flex flex-wrap items-center justify-center gap-3">
+        <a
+          href={withBase('/services')}
+          class="inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-black hover:bg-accent-tint transition-colors duration-300"
+        >
+          <span>Discuss a project</span>
+        </a>
+        <a
+          href="#contact"
+          class="inline-flex items-center gap-2 rounded-full border border-white/20 px-6 py-3.5 text-sm font-medium text-white hover:border-accent-soft hover:text-accent-soft transition-colors duration-300"
+        >
+          <span>Start a Discussion</span>
+          <span aria-hidden="true">↓</span>
+        </a>
+      </div>
+
+      <!-- HTML/SVG Pipeline: Prototype → Retrieval → Guardrails → Evaluation → Production -->
+      <div
+        class="sprint-pipeline mt-16 md:mt-20 relative text-left md:text-center"
+        aria-label="AI delivery pipeline: Prototype, Retrieval, Guardrails, Evaluation, Production"
+      >
+        <!-- Desktop horizontal connecting rail (SVG + glowing loop dot) -->
+        <div
+          aria-hidden="true"
+          class="pointer-events-none hidden md:block absolute z-0 left-[10%] right-[10%] top-[28px] h-[2px]"
+        >
+          <svg
+            viewBox="0 0 1000 4"
+            preserveAspectRatio="none"
+            class="h-1 w-full overflow-visible -translate-y-1/2"
+          >
+            <line
+              x1="0"
+              y1="2"
+              x2="1000"
+              y2="2"
+              stroke="rgba(255,255,255,0.16)"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+            <line
+              data-sprint-line
+              x1="0"
+              y1="2"
+              x2="1000"
+              y2="2"
+              stroke="url(#sprintLineGrad)"
+              stroke-width="3"
+              stroke-linecap="round"
+              pathLength="1"
+              class="sprint-svg-line"
+            />
+            <defs>
+              <linearGradient id="sprintLineGrad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1000" y2="0">
+                <stop offset="0%" stop-color="#4d3dd9" />
+                <stop offset="55%" stop-color="#7163f1" />
+                <stop offset="100%" stop-color="#9188ec" />
+              </linearGradient>
+            </defs>
+          </svg>
+          <span data-sprint-dot class="sprint-travel-dot"></span>
+        </div>
+
+        <!-- Mobile vertical connecting rail -->
+        <div
+          aria-hidden="true"
+          class="pointer-events-none md:hidden absolute z-0 left-[27px] top-[28px] bottom-[28px] w-[2px] bg-white/15"
+        >
+          <div data-sprint-line-mobile class="sprint-mobile-line h-full w-full bg-gradient-to-b from-accent-deep via-accent-primary to-accent-soft origin-top"></div>
+          <span class="sprint-travel-dot-mobile"></span>
+        </div>
+
+        <ol class="relative z-10 grid grid-cols-1 md:grid-cols-5 gap-6 md:gap-4">
+          {stages.map((stage, i) => (
+            <li
+              data-sprint-node
+              data-node-index={i}
+              style={`--i: ${i};`}
+              class="sprint-node is-lit flex md:flex-col items-start md:items-center gap-4 md:gap-3"
+            >
+              <div class="sprint-node-icon relative z-10 flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border transition-all duration-500 ease-fudali">
+                <svg
+                  viewBox="0 0 24 24"
+                  class="h-6 w-6"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d={stage.icon} />
+                </svg>
+              </div>
+              <div class="md:mt-1 md:px-1">
+                <h3 class="sprint-node-title font-display text-lg font-semibold leading-tight transition-colors duration-300">
+                  {stage.label}
+                </h3>
+                <p class="sprint-node-caption mt-1 text-xs sm:text-[13px] leading-snug md:whitespace-nowrap transition-colors duration-300">
+                  {stage.caption}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
     </div>
   </div>
 </section>
+
+<style>
+  /* Unarmed (no JS / reduced motion): fully lit, unpinned, static */
+  .sprint-glow-follow {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: min(82vw, 780px);
+    height: min(68vw, 560px);
+    transform: translate3d(-50%, -50%, 0);
+    will-change: transform;
+  }
+
+  .sprint-glow {
+    width: 100%;
+    height: 100%;
+    border-radius: 9999px;
+    background: radial-gradient(circle, rgba(113, 99, 241, 0.28) 0%, rgba(77, 61, 217, 0.12) 48%, transparent 72%);
+    filter: blur(110px);
+    animation: sprint-glow-drift 16s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+
+  @keyframes sprint-glow-drift {
+    0% {
+      transform: translate3d(-6%, -5%, 0) scale(1);
+    }
+    50% {
+      transform: translate3d(7%, 6%, 0) scale(1.08);
+    }
+    100% {
+      transform: translate3d(-3%, 8%, 0) scale(0.96);
+    }
+  }
+
+  .sprint-word {
+    transition: opacity 0.22s linear;
+  }
+
+  /* Connecting SVG line (default: fully drawn when unarmed/no-JS/reduced) */
+  .sprint-svg-line {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+    filter: drop-shadow(0 0 6px rgba(145, 136, 236, 0.7));
+  }
+
+  /* Shared loop duration keeps the traveling dot & milestone highlights frame-synced */
+  .sprint-band {
+    --dot-dur: 3.2s;
+  }
+
+  /* Glowing dot traveling along finished line in a loop */
+  .sprint-travel-dot {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 10px;
+    height: 10px;
+    border-radius: 9999px;
+    background: #e0e3ff;
+    box-shadow: 0 0 14px 4px rgba(145, 136, 236, 0.9), 0 0 28px 8px rgba(113, 99, 241, 0.5);
+    transform: translate3d(-50%, -50%, 0);
+    opacity: 0;
+    pointer-events: none;
+    will-change: left, opacity;
+  }
+
+  /* Run continuously when unarmed/complete (so it's alive without needing full pin scroll) */
+  .sprint-band:not(.sprint-armed) .sprint-travel-dot,
+  .sprint-band.is-complete .sprint-travel-dot {
+    animation: sprint-dot-travel var(--dot-dur) linear infinite;
+  }
+
+  .sprint-travel-dot-mobile {
+    position: absolute;
+    left: 50%;
+    top: 0%;
+    width: 9px;
+    height: 9px;
+    border-radius: 9999px;
+    background: #e0e3ff;
+    box-shadow: 0 0 12px 3px rgba(145, 136, 236, 0.9), 0 0 24px 6px rgba(113, 99, 241, 0.5);
+    transform: translate3d(-50%, -50%, 0);
+    pointer-events: none;
+    will-change: top, opacity;
+    animation: sprint-dot-travel-y var(--dot-dur) linear infinite;
+  }
+
+  @keyframes sprint-dot-travel {
+    0% {
+      left: 0%;
+      opacity: 0;
+    }
+    5% {
+      opacity: 1;
+    }
+    95% {
+      opacity: 1;
+    }
+    100% {
+      left: 100%;
+      opacity: 0;
+    }
+  }
+
+  @keyframes sprint-dot-travel-y {
+    0% {
+      top: 0%;
+      opacity: 0;
+    }
+    5% {
+      opacity: 1;
+    }
+    95% {
+      opacity: 1;
+    }
+    100% {
+      top: 100%;
+      opacity: 0;
+    }
+  }
+
+  /* Milestone highlight synced to the exact moment the dot passes each node (0%, 25%, 50%, 75%, 100%) */
+  @keyframes sprint-node-pass {
+    0% {
+      transform: scale(1.1);
+      border-color: #ffffff;
+      color: #ffffff;
+      background: linear-gradient(145deg, #4d3dd9 0%, #241b4b 100%);
+      box-shadow: 0 0 0 4px rgba(145, 136, 236, 0.35), 0 0 38px 2px rgba(145, 136, 236, 0.95);
+    }
+    18%, 92% {
+      transform: scale(1);
+      border-color: rgba(145, 136, 236, 0.72);
+      color: var(--accent-tint);
+      background: linear-gradient(145deg, #241b4b 0%, #110e22 100%);
+      box-shadow: 0 0 24px -8px rgba(113, 99, 241, 0.6);
+    }
+    100% {
+      transform: scale(1.1);
+      border-color: #ffffff;
+      color: #ffffff;
+      background: linear-gradient(145deg, #4d3dd9 0%, #241b4b 100%);
+      box-shadow: 0 0 0 4px rgba(145, 136, 236, 0.35), 0 0 38px 2px rgba(145, 136, 236, 0.95);
+    }
+  }
+
+  @keyframes sprint-title-pass {
+    0% {
+      color: #e0e3ff;
+    }
+    18%, 92% {
+      color: #ffffff;
+    }
+    100% {
+      color: #e0e3ff;
+    }
+  }
+
+  /* Node states (default: fully lit, opaque fill so rail never bleeds through icons) */
+  .sprint-node-icon {
+    background: linear-gradient(145deg, #241b4b 0%, #110e22 100%);
+    border-color: var(--accent-soft);
+    color: var(--accent-tint);
+    box-shadow: 0 0 28px -8px rgba(113, 99, 241, 0.75);
+    will-change: transform, box-shadow;
+  }
+
+  /* Sync node flash with traveling dot when unarmed (reduced motion / no-pin) or when line completes */
+  .sprint-band:not(.sprint-armed) .sprint-node.is-lit .sprint-node-icon,
+  .sprint-band.is-complete .sprint-node.is-lit .sprint-node-icon {
+    animation: sprint-node-pass var(--dot-dur) linear infinite;
+    animation-delay: calc(var(--dot-dur) * (var(--i, 0) * 0.25 - 1));
+  }
+
+  .sprint-band:not(.sprint-armed) .sprint-node.is-lit .sprint-node-title,
+  .sprint-band.is-complete .sprint-node.is-lit .sprint-node-title {
+    animation: sprint-title-pass var(--dot-dur) linear infinite;
+    animation-delay: calc(var(--dot-dur) * (var(--i, 0) * 0.25 - 1));
+  }
+
+  .sprint-node-title {
+    color: #ffffff;
+  }
+
+  .sprint-node-caption {
+    color: var(--text-silver);
+  }
+
+  /* Armed states (only when JS runs and reduced motion is OFF) */
+  .sprint-band.sprint-armed .sprint-node:not(.is-lit) .sprint-node-icon {
+    background: #0b0a12;
+    border-color: rgba(255, 255, 255, 0.14);
+    color: rgba(255, 255, 255, 0.38);
+    box-shadow: none;
+  }
+
+  .sprint-band.sprint-armed .sprint-node:not(.is-lit) .sprint-node-title {
+    color: rgba(255, 255, 255, 0.42);
+  }
+
+  .sprint-band.sprint-armed .sprint-node:not(.is-lit) .sprint-node-caption {
+    color: rgba(187, 186, 192, 0.35);
+  }
+
+  .sprint-band.sprint-armed .sprint-node.is-lit .sprint-node-icon {
+    transform: translate3d(0, -2px, 0);
+  }
+
+  /* Desktop pin track only when armed & motion enabled */
+  @media (min-width: 768px) {
+    .sprint-band.sprint-armed {
+      min-height: 230vh;
+    }
+    .sprint-band.sprint-armed .sprint-stage {
+      position: sticky;
+      top: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-top: 5rem;
+      padding-bottom: 5rem;
+    }
+  }
+
+  /* Reduced motion: keep unpinned & fully lit, with gentle slow ambient dot + synced milestone highlights */
+  @media (prefers-reduced-motion: reduce) {
+    .sprint-band {
+      --dot-dur: 5.5s;
+    }
+    .sprint-glow {
+      animation-duration: 28s !important;
+    }
+    .sprint-head-line,
+    .sprint-word {
+      transform: none !important;
+      opacity: 1 !important;
+      transition: none !important;
+    }
+    .sprint-svg-line {
+      stroke-dashoffset: 0 !important;
+    }
+    .sprint-mobile-line {
+      transform: scaleY(1) !important;
+    }
+  }
+</style>
+
+<script>
+  const band = document.querySelector<HTMLElement>('[data-sprint-band]');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  if (band && !reduced) {
+    const headLeft = band.querySelector<HTMLElement>('[data-sprint-head-left]');
+    const headRight = band.querySelector<HTMLElement>('[data-sprint-head-right]');
+    const words = Array.from(band.querySelectorAll<HTMLElement>('[data-sprint-word]'));
+    const svgLine = band.querySelector<SVGLineElement>('[data-sprint-line]');
+    const mobileLine = band.querySelector<HTMLElement>('[data-sprint-line-mobile]');
+    const nodes = Array.from(band.querySelectorAll<HTMLElement>('[data-sprint-node]'));
+    const glowFollow = band.querySelector<HTMLElement>('[data-sprint-glow-follow]');
+    const desktopMq = window.matchMedia('(min-width: 768px)');
+
+    // Arm scroll choreography (keeps no-JS and reduced-motion fully lit & unpinned)
+    band.classList.add('sprint-armed');
+    nodes.forEach((n) => n.classList.remove('is-lit'));
+
+    const nodeThresholds = [0.1, 0.3, 0.5, 0.7, 0.9];
+
+    const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
+
+    // Mobile observer: light nodes as they enter view (no pinning)
+    let mobileObserver: IntersectionObserver | null = null;
+    const setupMobileObserver = () => {
+      mobileObserver?.disconnect();
+      if (desktopMq.matches) return;
+
+      mobileObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-lit');
+              mobileObserver?.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.35, rootMargin: '0px 0px -40px 0px' }
+      );
+      nodes.forEach((node) => {
+        if (!node.classList.contains('is-lit')) {
+          mobileObserver?.observe(node);
+        }
+      });
+    };
+
+    const update = () => {
+      const rect = band.getBoundingClientRect();
+      const vh = window.innerHeight || 1;
+      const isDesktop = desktopMq.matches;
+
+      // Scroll progress:
+      // Desktop: 0 as section top approaches viewport bottom, 1 near end of pinned track
+      // Mobile: 0 as section enters viewport, 1 as middle of section passes upper viewport
+      const headProgress = isDesktop
+        ? clamp01((vh - rect.top) / (vh * 0.85))
+        : clamp01((vh - rect.top) / (vh * 0.65));
+
+      const offsetPx = (1 - headProgress) * (isDesktop ? 56 : 28);
+      if (headLeft) headLeft.style.transform = `translate3d(${(-offsetPx).toFixed(2)}px, 0, 0)`;
+      if (headRight) headRight.style.transform = `translate3d(${offsetPx.toFixed(2)}px, 0, 0)`;
+
+      // Paragraph word-by-word brighten from 0.2 -> 1
+      const textProgress = isDesktop
+        ? clamp01((vh * 0.9 - rect.top) / (vh * 0.9))
+        : clamp01((vh * 0.95 - rect.top) / (vh * 0.7));
+      const wordCount = words.length || 1;
+      words.forEach((word, i) => {
+        const start = (i / wordCount) * 0.78;
+        const local = clamp01((textProgress - start) / 0.22);
+        const opacity = 0.2 + local * 0.8;
+        word.style.opacity = opacity.toFixed(3);
+      });
+
+      if (isDesktop) {
+        // Pinned progress across the extra scroll track
+        const scrollable = Math.max(1, rect.height - vh);
+        const pinProgress = clamp01(-rect.top / scrollable);
+        // Line draws smoothly from 0% to 100% over [0.05..0.92] of pinProgress
+        const lineProgress = clamp01((pinProgress - 0.05) / 0.87);
+
+        if (svgLine) {
+          svgLine.style.strokeDashoffset = `${(1 - lineProgress).toFixed(4)}`;
+        }
+
+        nodes.forEach((node, i) => {
+          const threshold = nodeThresholds[i] ?? 1;
+          node.classList.toggle('is-lit', lineProgress >= threshold);
+        });
+
+        band.classList.toggle('is-complete', lineProgress >= 0.98);
+      } else {
+        // Mobile vertical line fills gently with scroll
+        const mProgress = clamp01((vh * 0.85 - rect.top) / Math.max(1, rect.height * 0.75));
+        if (mobileLine) {
+          mobileLine.style.transform = `scaleY(${mProgress.toFixed(4)})`;
+        }
+        band.classList.remove('is-complete');
+      }
+    };
+
+    desktopMq.addEventListener('change', () => {
+      setupMobileObserver();
+      update();
+    });
+    setupMobileObserver();
+
+    let scrollRaf = 0;
+    const onScroll = () => {
+      if (scrollRaf) return;
+      scrollRaf = requestAnimationFrame(() => {
+        scrollRaf = 0;
+        update();
+      });
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    update();
+
+    // Subtle cursor follow on the background violet glow (desktop only)
+    let glowRaf = 0;
+    if (glowFollow && finePointer) {
+      let targetX = 0;
+      let targetY = 0;
+      let currentX = 0;
+      let currentY = 0;
+
+      const animateGlow = () => {
+        currentX += (targetX - currentX) * 0.06;
+        currentY += (targetY - currentY) * 0.06;
+        glowFollow.style.transform = `translate3d(calc(-50% + ${currentX.toFixed(2)}px), calc(-50% + ${currentY.toFixed(2)}px), 0)`;
+        if (Math.abs(targetX - currentX) > 0.2 || Math.abs(targetY - currentY) > 0.2) {
+          glowRaf = requestAnimationFrame(animateGlow);
+        } else {
+          glowRaf = 0;
+        }
+      };
+
+      band.addEventListener('pointermove', (e) => {
+        const r = band.getBoundingClientRect();
+        const nx = (e.clientX - r.left) / r.width - 0.5;
+        const ny = (e.clientY - r.top) / r.height - 0.5;
+        targetX = nx * 90;
+        targetY = ny * 70;
+        if (!glowRaf) glowRaf = requestAnimationFrame(animateGlow);
+      });
+    }
+
+    window.addEventListener(
+      'pagehide',
+      () => {
+        if (scrollRaf) cancelAnimationFrame(scrollRaf);
+        if (glowRaf) cancelAnimationFrame(glowRaf);
+        mobileObserver?.disconnect();
+        window.removeEventListener('scroll', onScroll);
+        window.removeEventListener('resize', onScroll);
+      },
+      { once: true }
+    );
+  }
+</script>
