@@ -187,14 +187,13 @@ const recIcons: Record<string, { icon?: SimpleIcon; color: string }> = {
     </div>
 
     <!-- Split Hero: Left Headline/Recognition + Right 3-Column Scroll-Scrubbed Icon Wall -->
-    <div class="grid grid-cols-1 md:grid-cols-12 md:min-h-screen md:h-full">
+    <div data-hero-content class="grid grid-cols-1 md:grid-cols-12 md:min-h-screen md:h-full will-change-[transform,opacity] origin-center">
       <!-- Left Column -->
       <div class="md:col-span-6 flex flex-col justify-between px-6 sm:px-8 lg:px-12 pt-28 pb-10 lg:pb-12">
         <div data-appear="hero-up" class="my-auto py-8 lg:py-0">
           <h1 class="font-display text-[40px] sm:text-5xl md:text-[40px] lg:text-[56px] xl:text-[72px] font-light uppercase leading-[0.96] tracking-[-0.03em] text-white">
-            <span class="block">Building AI</span>
-            <span class="block">Systems</span>
-            <span class="block">Built For</span>
+            <span class="block">AI systems</span>
+            <span class="block">built for</span>
             <span class="block mt-1 relative h-[1.18em] overflow-hidden text-accent-primary font-normal">
               <span
                 id="rotating-word"
@@ -318,28 +317,25 @@ const recIcons: Record<string, { icon?: SimpleIcon; color: string }> = {
     el.dataset.rotatingStarted = 'true';
 
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) {
+      el.textContent = words[0];
+      return;
+    }
+
     let idx = 0;
     let swapTimer = 0;
 
     const timer = window.setInterval(() => {
       el.style.opacity = '0';
-      if (!reduced) {
-        el.style.filter = 'blur(4px)';
-        el.style.transform = 'translateY(16px)';
-      }
+      el.style.transform = 'translateY(16px)';
 
       swapTimer = window.setTimeout(() => {
         idx = (idx + 1) % words.length;
         el.textContent = words[idx];
-        if (!reduced) {
-          el.style.transform = 'translateY(-16px)';
-        }
+        el.style.transform = 'translateY(-16px)';
         requestAnimationFrame(() => {
           el.style.opacity = '1';
-          if (!reduced) {
-            el.style.filter = 'blur(0px)';
-            el.style.transform = 'translateY(0)';
-          }
+          el.style.transform = 'translateY(0)';
         });
       }, 280);
     }, 2000);
