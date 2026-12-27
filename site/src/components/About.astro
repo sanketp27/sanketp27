@@ -64,13 +64,16 @@ const highlights = [
       )}
 
       <div class="flex flex-col gap-6 min-w-0">
-        <h2 class="font-display text-5xl sm:text-7xl lg:text-[88px] font-light leading-[1] tracking-[-0.035em] text-white">
-          <span class="about-type-slot block">
-            <span class="invisible select-none" aria-hidden="true">{greeting}</span>
+        <h2
+          aria-label={`${greeting} ${nameText}`}
+          class="font-display text-5xl sm:text-7xl lg:text-[88px] font-light leading-[1] tracking-[-0.035em] text-white"
+        >
+          <span class="about-type-slot block" aria-hidden="true">
+            <span class="invisible select-none">{greeting}</span>
             <span class="about-type-live" data-type-target data-type-speed="55">{greeting}</span>
           </span>
-          <span class="about-type-slot block font-bold text-accent-soft">
-            <span class="invisible select-none" aria-hidden="true">{nameText}</span>
+          <span class="about-type-slot block font-bold text-accent-soft" aria-hidden="true">
+            <span class="invisible select-none">{nameText}</span>
             <span class="about-type-live" data-type-target data-type-speed="75">{nameText}</span>
           </span>
         </h2>
@@ -110,7 +113,7 @@ const highlights = [
             Download résumé ↓
           </a>
           <a
-            href={withBase('/journey')}
+            href={withBase('/journey/')}
             class="inline-flex items-center justify-center rounded-full border border-[#55555f] bg-transparent px-7 py-4 text-[15px] font-semibold text-white hover:border-accent-soft hover:text-accent-soft transition-colors duration-300 whitespace-nowrap"
           >
             See my journey →
