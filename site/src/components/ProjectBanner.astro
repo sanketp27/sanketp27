@@ -1,0 +1,516 @@
+---
+import type { Project } from '../lib/types';
+import { withBase } from '../lib/paths';
+
+interface Props {
+  project: Project;
+  uid?: string;
+  class?: string;
+  isWorksImg?: boolean;
+}
+
+const { project, uid = 'b', class: className = '', isWorksImg = false } = Astro.props;
+const id = (name: string) => `pb-${project.slug}-${uid}-${name}`;
+const worksAttr = isWorksImg ? { 'data-works-img': '' } : {};
+
+const supportedSlugs = new Set([
+  'nischay',
+  'fillwise',
+  'medlog',
+  'automations',
+  'aiden',
+  'cbir',
+  'inferlab',
+  'sitevoice',
+  'tarmic-pharma',
+]);
+
+const isDynamic = supportedSlugs.has(project.slug);
+---
+
+{isDynamic ? (
+  <div
+    {...worksAttr}
+    class:list={[
+      'relative h-full w-full overflow-hidden select-none',
+      className,
+    ]}
+    role="img"
+    aria-label={`${project.title} — ${project.subtitle}`}
+  >
+    {project.slug === 'nischay' && (
+      <svg viewBox="0 0 585 780" class="h-full w-full block" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id={id('bg')} x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#220c04" />
+            <stop offset="55%" stop-color="#140702" />
+            <stop offset="100%" stop-color="#090301" />
+          </linearGradient>
+          <radialGradient id={id('glow')} cx="50%" cy="40%" r="48%">
+            <stop offset="0%" stop-color="#d9480f" stop-opacity="0.6" />
+            <stop offset="100%" stop-color="#d9480f" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <rect width="585" height="780" fill={`url(#${id('bg')})`} />
+        <rect width="585" height="780" fill={`url(#${id('glow')})`}>
+          <animate attributeName="opacity" values="0.65;1;0.65" dur="3.5s" repeatCount="indefinite" />
+        </rect>
+        {/* Expanding voice ripple rings */}
+        <circle cx="292.5" cy="312" r="105" fill="none" stroke="#ff922b" stroke-width="2.5">
+          <animate attributeName="r" values="105;215" dur="2.6s" repeatCount="indefinite" />
+          <animate attributeName="opacity" values="0.6;0" dur="2.6s" repeatCount="indefinite" />
+        </circle>
+        <circle cx="292.5" cy="312" r="105" fill="none" stroke="#f76707" stroke-width="2">
+          <animate attributeName="r" values="105;215" dur="2.6s" begin="1.3s" repeatCount="indefinite" />
+          <animate attributeName="opacity" values="0.5;0" dur="2.6s" begin="1.3s" repeatCount="indefinite" />
+        </circle>
+        {/* Nischay icon */}
+        <g transform="translate(152.5, 172) scale(2.1875)">
+          <rect width="128" height="128" rx="28" fill="#d9480f" />
+          <rect x="1" y="1" width="126" height="126" rx="27" fill="none" stroke="#ffc078" stroke-opacity="0.38" stroke-width="2" />
+          <g>
+            <animateTransform attributeName="transform" type="translate" values="0 0; 0 -3; 0 0" dur="2.2s" repeatCount="indefinite" />
+            <path d="M40 30Q26 30 26 44v12q0 8-8 8 8 0 8 8v12q0 14 14 14M88 30q14 0 14 14v12q0 8 8 8-8 0-8 8v12q0 14-14 14" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+          </g>
+          <g>
+            <animateTransform attributeName="transform" type="translate" values="0 2; 0 -4; 0 2" dur="1.6s" repeatCount="indefinite" />
+            <rect x="53" y="32" width="22" height="36" rx="11" fill="#ffffff" />
+            <path d="M44 58a20 20 0 0 0 40 0M64 78v14M51 92h26" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" />
+          </g>
+        </g>
+        <g transform="translate(60, 524)">
+          <rect x="0" y="0" width="142" height="30" rx="15" fill="#2b1106" stroke="#f76707" stroke-opacity="0.5" stroke-width="1" />
+          <text x="71" y="19.5" text-anchor="middle" fill="#ffd8a8" font-family="system-ui, sans-serif" font-size="12" font-weight="600">7 Indian mixes</text>
+          <rect x="154" y="0" width="136" height="30" rx="15" fill="#2b1106" stroke="#f76707" stroke-opacity="0.5" stroke-width="1" />
+          <text x="222" y="19.5" text-anchor="middle" fill="#ffd8a8" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Socratic Coach</text>
+          <rect x="302" y="0" width="124" height="30" rx="15" fill="#2b1106" stroke="#f76707" stroke-opacity="0.5" stroke-width="1" />
+          <text x="364" y="19.5" text-anchor="middle" fill="#ffd8a8" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Chrome MV3</text>
+        </g>
+        <text x="60" y="666" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="44" font-weight="800" letter-spacing="-0.03em">Nischay</text>
+        <text x="60" y="700" fill="#ffc078" font-family="system-ui, -apple-system, sans-serif" font-size="15.5" font-weight="500">Gemini · Sarvam AI · Next.js 15</text>
+      </svg>
+    )}
+
+    {project.slug === 'fillwise' && (
+      <svg viewBox="0 0 585 780" class="h-full w-full block" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id={id('bg')} x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#18181B" />
+            <stop offset="55%" stop-color="#27272A" />
+            <stop offset="100%" stop-color="#4C0519" />
+          </linearGradient>
+          <radialGradient id={id('glow')} cx="72%" cy="32%" r="48%">
+            <stop offset="0%" stop-color="#BE123C" stop-opacity="0.48" />
+            <stop offset="100%" stop-color="#BE123C" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <rect width="585" height="780" fill={`url(#${id('bg')})`} />
+        <rect width="585" height="780" fill={`url(#${id('glow')})`}>
+          <animate attributeName="opacity" values="0.65;1;0.65" dur="4s" repeatCount="indefinite" />
+        </rect>
+        <g transform="translate(152.5, 174)">
+          <g>
+            <animateTransform attributeName="transform" type="translate" values="0 0; 0 -10; 0 0" dur="3.6s" repeatCount="indefinite" />
+            <rect width="280" height="280" rx="62" fill="#FFF1F2" />
+            <rect x="48" y="35" width="184" height="210" rx="11" fill="#802B49" />
+            <rect x="86" y="85" width="108" height="22" rx="3" fill="#FFFFFF">
+              <animate attributeName="width" values="108;74;108" dur="2.4s" begin="0s" repeatCount="indefinite" />
+            </rect>
+            <rect x="86" y="129" width="85" height="22" rx="3" fill="#FFFFFF">
+              <animate attributeName="width" values="85;108;85" dur="2.4s" begin="0.4s" repeatCount="indefinite" />
+            </rect>
+            <rect x="86" y="173" width="58" height="22" rx="3" fill="#FFFFFF">
+              <animate attributeName="width" values="58;90;58" dur="2.4s" begin="0.8s" repeatCount="indefinite" />
+            </rect>
+          </g>
+        </g>
+        <g transform="translate(60, 524)">
+          <rect x="0" y="0" width="146" height="30" rx="15" fill="#2b0f1b" stroke="#FDA4AF" stroke-opacity="0.45" stroke-width="1" />
+          <text x="73" y="19.5" text-anchor="middle" fill="#FFE4E6" font-family="system-ui, sans-serif" font-size="12" font-weight="600">IndexedDB Cache</text>
+          <rect x="158" y="0" width="128" height="30" rx="15" fill="#2b0f1b" stroke="#FDA4AF" stroke-opacity="0.45" stroke-width="1" />
+          <text x="222" y="19.5" text-anchor="middle" fill="#FFE4E6" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Zero Backend</text>
+          <rect x="298" y="0" width="114" height="30" rx="15" fill="#2b0f1b" stroke="#FDA4AF" stroke-opacity="0.45" stroke-width="1" />
+          <text x="355" y="19.5" text-anchor="middle" fill="#FFE4E6" font-family="system-ui, sans-serif" font-size="12" font-weight="600">WXT · MV3</text>
+        </g>
+        <text x="60" y="666" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="44" font-weight="800" letter-spacing="-0.03em">Fillwise</text>
+        <text x="60" y="700" fill="#FDA4AF" font-family="system-ui, -apple-system, sans-serif" font-size="15.5" font-weight="500">React 19 · Dexie v4 · BM25 + Vectors</text>
+      </svg>
+    )}
+
+    {project.slug === 'medlog' && (
+      <svg viewBox="0 0 585 780" class="h-full w-full block" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id={id('bg')} x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#2a0814" />
+            <stop offset="55%" stop-color="#18050d" />
+            <stop offset="100%" stop-color="#0d0207" />
+          </linearGradient>
+          <linearGradient id={id('icon')} x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#FB7185" />
+            <stop offset="48%" stop-color="#F43F5E" />
+            <stop offset="100%" stop-color="#DB2777" />
+          </linearGradient>
+          <radialGradient id={id('glow')} cx="50%" cy="40%" r="48%">
+            <stop offset="0%" stop-color="#F43F5E" stop-opacity="0.48" />
+            <stop offset="100%" stop-color="#F43F5E" stop-opacity="0" />
+          </radialGradient>
+          <path id={id('ecg')} d="M32 62 L49 62 L54.5 49 L61 75 L67.5 44 L74 69 L79.5 62 L96 62" />
+        </defs>
+        <rect width="585" height="780" fill={`url(#${id('bg')})`} />
+        <rect width="585" height="780" fill={`url(#${id('glow')})`}>
+          <animate attributeName="opacity" values="0.65;1;0.65" dur="1.35s" repeatCount="indefinite" />
+        </rect>
+        {/* Expanding heartbeat shockwave rings */}
+        <circle cx="292.5" cy="312" r="102" fill="none" stroke="#FB7185" stroke-width="2.5">
+          <animate attributeName="r" values="102;210" dur="1.35s" repeatCount="indefinite" />
+          <animate attributeName="opacity" values="0.55;0" dur="1.35s" repeatCount="indefinite" />
+        </circle>
+        <circle cx="292.5" cy="312" r="102" fill="none" stroke="#FFE4E6" stroke-width="1.8">
+          <animate attributeName="r" values="95;195" dur="1.35s" begin="0.24s" repeatCount="indefinite" />
+          <animate attributeName="opacity" values="0.4;0" dur="1.35s" begin="0.24s" repeatCount="indefinite" />
+        </circle>
+        <g transform="translate(152.5, 172) scale(2.1875)">
+          <rect x="4" y="4" width="120" height="120" rx="30" fill={`url(#${id('icon')})`} />
+          <rect x="5" y="5" width="118" height="118" rx="29" fill="none" stroke="#FFFFFF" stroke-opacity="0.32" stroke-width="1.8" />
+          <g transform="translate(64, 65)">
+            <g>
+              <animateTransform attributeName="transform" type="scale" values="1;1.14;0.97;1.09;1;1" keyTimes="0;0.12;0.24;0.36;0.52;1" dur="1.35s" repeatCount="indefinite" />
+              <g transform="translate(-38, -37) scale(3.16)">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="#FFFFFF" />
+              </g>
+              <use href={`#${id('ecg')}`} transform="translate(-64, -65)" fill="none" stroke="#FDA4AF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" />
+              <path d="M32 62 L49 62 L54.5 49 L61 75 L67.5 44 L74 69 L79.5 62 L96 62" transform="translate(-64, -65)" pathLength="100" fill="none" stroke="#E11D48" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="48 100" stroke-dashoffset="100">
+                <animate attributeName="stroke-dashoffset" values="100;-48" dur="1.35s" repeatCount="indefinite" />
+              </path>
+              <circle r="3.2" fill="#E11D48" transform="translate(-64, -65)">
+                <animateMotion dur="1.35s" repeatCount="indefinite" rotate="none">
+                  <mpath href={`#${id('ecg')}`} />
+                </animateMotion>
+                <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.85;1" dur="1.35s" repeatCount="indefinite" />
+              </circle>
+            </g>
+          </g>
+        </g>
+        <g transform="translate(60, 524)">
+          <rect x="0" y="0" width="142" height="30" rx="15" fill="#350a1b" stroke="#FB7185" stroke-opacity="0.48" stroke-width="1" />
+          <text x="71" y="19.5" text-anchor="middle" fill="#FFE4E6" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Cloudflare D1</text>
+          <rect x="154" y="0" width="136" height="30" rx="15" fill="#350a1b" stroke="#FB7185" stroke-opacity="0.48" stroke-width="1" />
+          <text x="222" y="19.5" text-anchor="middle" fill="#FFE4E6" font-family="system-ui, sans-serif" font-size="12" font-weight="600">mr-IN Voice AI</text>
+          <rect x="302" y="0" width="114" height="30" rx="15" fill="#350a1b" stroke="#FB7185" stroke-opacity="0.48" stroke-width="1" />
+          <text x="359" y="19.5" text-anchor="middle" fill="#FFE4E6" font-family="system-ui, sans-serif" font-size="12" font-weight="600">A4 OPD PDF</text>
+        </g>
+        <text x="60" y="666" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="44" font-weight="800" letter-spacing="-0.03em">MedLog</text>
+        <text x="60" y="700" fill="#FDA4AF" font-family="system-ui, -apple-system, sans-serif" font-size="15.5" font-weight="500">Next.js 15 · OpenNext · Gemini · Sarvam</text>
+      </svg>
+    )}
+
+    {project.slug === 'automations' && (
+      <svg viewBox="0 0 585 780" class="h-full w-full block" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id={id('bg')} x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#140A1C" />
+            <stop offset="55%" stop-color="#1E0F24" />
+            <stop offset="100%" stop-color="#291220" />
+          </linearGradient>
+          <linearGradient id={id('gr')} x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#FBBF24" />
+            <stop offset="55%" stop-color="#F97316" />
+            <stop offset="100%" stop-color="#F43F5E" />
+          </linearGradient>
+          <radialGradient id={id('glow')} cx="50%" cy="40%" r="48%">
+            <stop offset="0%" stop-color="#F97316" stop-opacity="0.38" />
+            <stop offset="100%" stop-color="#F97316" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <rect width="585" height="780" fill={`url(#${id('bg')})`} />
+        <rect width="585" height="780" fill={`url(#${id('glow')})`}>
+          <animate attributeName="opacity" values="0.72;1;0.72" dur="4.5s" repeatCount="indefinite" />
+        </rect>
+        <g fill="none" stroke={`url(#${id('gr')})`} stroke-width="1.5">
+          <circle cx="540" cy="740" r="140" stroke-opacity="0.22">
+            <animate attributeName="stroke-opacity" values="0.12;0.36;0.12" dur="5s" repeatCount="indefinite" />
+          </circle>
+          <circle cx="540" cy="740" r="190" stroke-opacity="0.18">
+            <animate attributeName="stroke-opacity" values="0.1;0.32;0.1" dur="5s" begin="1.2s" repeatCount="indefinite" />
+          </circle>
+          <circle cx="540" cy="740" r="240" stroke-opacity="0.14">
+            <animate attributeName="stroke-opacity" values="0.08;0.26;0.08" dur="5s" begin="2.4s" repeatCount="indefinite" />
+          </circle>
+        </g>
+        <g transform="translate(292.5, 316) scale(1.22)">
+          <g transform="rotate(-28)">
+            <ellipse cx="0" cy="0" rx="116" ry="44" fill="none" stroke="#FBBF24" stroke-opacity="0.8" stroke-width="3" />
+            <circle r="7" fill="#FBBF24">
+              <animateMotion dur="6.5s" repeatCount="indefinite" path="M 116 0 A 116 44 0 1 0 -116 0 A 116 44 0 1 0 116 0 Z" />
+            </circle>
+          </g>
+          <g transform="rotate(28)">
+            <ellipse cx="0" cy="0" rx="116" ry="44" fill="none" stroke="#F43F5E" stroke-opacity="0.8" stroke-width="3" />
+            <circle r="7" fill="#F43F5E">
+              <animateMotion dur="8.5s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear" path="M 116 0 A 116 44 0 1 0 -116 0 A 116 44 0 1 0 116 0 Z" />
+            </circle>
+          </g>
+          <g transform="rotate(90)">
+            <ellipse cx="0" cy="0" rx="116" ry="44" fill="none" stroke="#F97316" stroke-opacity="0.65" stroke-width="2.2" stroke-dasharray="7 7">
+              <animate attributeName="stroke-dashoffset" from="0" to="28" dur="2.4s" repeatCount="indefinite" />
+            </ellipse>
+            <circle r="6" fill="#F97316">
+              <animateMotion dur="10s" repeatCount="indefinite" path="M 116 0 A 116 44 0 1 0 -116 0 A 116 44 0 1 0 116 0 Z" />
+            </circle>
+          </g>
+          <circle cx="0" cy="0" r="44" fill="#1A0D20" stroke={`url(#${id('gr')})`} stroke-width="3.5" />
+          <g fill={`url(#${id('gr')})`}>
+            <path d="M 0 -6 C 12 -22, 28 -18, 22 -4 C 16 4, 8 2, 0 -6 Z" />
+            <path d="M 5 4 C 24 6, 26 22, 12 24 C 2 24, 0 14, 5 4 Z" />
+            <path d="M -6 3 C -18 18, -30 10, -24 -4 C -18 -14, -10 -8, -6 3 Z" />
+            <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="8s" repeatCount="indefinite" />
+          </g>
+          <circle cx="0" cy="0" r="8" fill="#FFFBEB">
+            <animate attributeName="r" values="6.5;9;6.5" dur="2.2s" repeatCount="indefinite" />
+          </circle>
+        </g>
+        <g transform="translate(60, 524)">
+          <rect x="0" y="0" width="122" height="30" rx="15" fill="#2A1224" stroke="#FBBF24" stroke-opacity="0.55" stroke-width="1" />
+          <text x="61" y="19.5" text-anchor="middle" fill="#FEF3C7" font-family="system-ui, sans-serif" font-size="12" font-weight="600">5 Workflows</text>
+          <rect x="134" y="0" width="132" height="30" rx="15" fill="#2A1224" stroke="#F97316" stroke-opacity="0.55" stroke-width="1" />
+          <text x="200" y="19.5" text-anchor="middle" fill="#FFEDD5" font-family="system-ui, sans-serif" font-size="12" font-weight="600">FIFO Agents</text>
+          <rect x="278" y="0" width="138" height="30" rx="15" fill="#2A1224" stroke="#F43F5E" stroke-opacity="0.55" stroke-width="1" />
+          <text x="347" y="19.5" text-anchor="middle" fill="#FFE4E6" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Telegram Hub</text>
+        </g>
+        <text x="60" y="666" fill="#FFFBEB" font-family="system-ui, -apple-system, sans-serif" font-size="40" font-weight="800" letter-spacing="-0.03em">Automations</text>
+        <text x="60" y="700" fill="#FDBA74" font-family="system-ui, -apple-system, sans-serif" font-size="15.5" font-weight="500">GCP e2-micro · agy CLI · SQLite · Atlas</text>
+      </svg>
+    )}
+
+    {project.slug === 'aiden' && (
+      <svg viewBox="0 0 585 780" class="h-full w-full block" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id={id('bg')} x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#0c1016" />
+            <stop offset="55%" stop-color="#131922" />
+            <stop offset="100%" stop-color="#0e141c" />
+          </linearGradient>
+          <radialGradient id={id('g1')} cx="25%" cy="28%" r="45%">
+            <stop offset="0%" stop-color="#fb923c" stop-opacity="0.28" />
+            <stop offset="100%" stop-color="#fb923c" stop-opacity="0" />
+          </radialGradient>
+          <radialGradient id={id('g2')} cx="80%" cy="62%" r="45%">
+            <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.24" />
+            <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <rect width="585" height="780" fill={`url(#${id('bg')})`} />
+        <rect width="585" height="780" fill={`url(#${id('g1')})`}>
+          <animate attributeName="opacity" values="0.7;1;0.7" dur="4s" repeatCount="indefinite" />
+        </rect>
+        <rect width="585" height="780" fill={`url(#${id('g2')})`}>
+          <animate attributeName="opacity" values="1;0.65;1" dur="4s" repeatCount="indefinite" />
+        </rect>
+        <line x1="292.5" y1="220" x2="292.5" y2="475" stroke="#fb923c" stroke-opacity="0.28" stroke-width="4" />
+        <circle cx="292.5" r="5.5" fill="#fb923c">
+          <animate attributeName="cy" values="200;460" dur="2.8s" repeatCount="indefinite" />
+          <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.9;1" dur="2.8s" repeatCount="indefinite" />
+        </circle>
+        <g transform="translate(202.5, 168)">
+          <rect width="180" height="75" rx="18" fill="#0c1016" stroke="#fb923c" stroke-width="2.5">
+            <animate attributeName="stroke-opacity" values="0.45;1;0.45" dur="2.8s" begin="0s" repeatCount="indefinite" />
+          </rect>
+          <text x="90" y="45" text-anchor="middle" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="22" font-weight="700">Route</text>
+        </g>
+        <g transform="translate(202.5, 292)">
+          <rect width="180" height="75" rx="18" fill="#0c1016" stroke="#38bdf8" stroke-width="2.5">
+            <animate attributeName="stroke-opacity" values="0.45;1;0.45" dur="2.8s" begin="0.9s" repeatCount="indefinite" />
+          </rect>
+          <text x="90" y="45" text-anchor="middle" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="22" font-weight="700">Execute</text>
+        </g>
+        <g transform="translate(202.5, 416)">
+          <rect width="180" height="75" rx="18" fill="#0c1016" stroke="#fb923c" stroke-width="2.5">
+            <animate attributeName="stroke-opacity" values="0.45;1;0.45" dur="2.8s" begin="1.8s" repeatCount="indefinite" />
+          </rect>
+          <text x="90" y="45" text-anchor="middle" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="22" font-weight="700">Observe</text>
+        </g>
+        <text x="60" y="666" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="44" font-weight="800" letter-spacing="-0.03em">AIDEN</text>
+        <text x="60" y="700" fill="#fb923c" font-family="system-ui, -apple-system, sans-serif" font-size="15.5" font-weight="600">ADK · Vertex AI · MCP · OpenTelemetry</text>
+      </svg>
+    )}
+
+    {project.slug === 'cbir' && (
+      <svg viewBox="0 0 585 780" class="h-full w-full block" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id={id('bg')} x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#0c1016" />
+            <stop offset="55%" stop-color="#131922" />
+            <stop offset="100%" stop-color="#0e141c" />
+          </linearGradient>
+          <radialGradient id={id('g')} cx="50%" cy="42%" r="46%">
+            <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.28" />
+            <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <rect width="585" height="780" fill={`url(#${id('bg')})`} />
+        <rect width="585" height="780" fill={`url(#${id('g')})`}>
+          <animate attributeName="opacity" values="0.6;1;0.6" dur="3.4s" repeatCount="indefinite" />
+        </rect>
+        <g transform="translate(92.5, 170)">
+          <rect width="400" height="310" rx="22" fill="#0c1016" stroke="#212b3a" stroke-width="2" />
+          <path d="M45 80 L45 45 L80 45 M320 45 L355 45 L355 80 M355 230 L355 265 L320 265 M80 265 L45 265 L45 230" fill="none" stroke="#fb923c" stroke-width="5" stroke-linecap="round">
+            <animate attributeName="stroke-opacity" values="0.5;1;0.5" dur="2.2s" repeatCount="indefinite" />
+          </path>
+          <rect x="85" y="95" width="105" height="120" rx="13" fill="none" stroke="#38bdf8" stroke-width="3" stroke-dasharray="8 6">
+            <animate attributeName="stroke-dashoffset" from="0" to="28" dur="2s" repeatCount="indefinite" />
+          </rect>
+          <g transform="translate(270, 155)">
+            <circle r="52" fill="none" stroke="#fb923c" stroke-width="3.2" stroke-dasharray="18 10">
+              <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="8s" repeatCount="indefinite" />
+            </circle>
+            <circle r="11" fill="#fb923c">
+              <animate attributeName="r" values="8;13;8" dur="1.8s" repeatCount="indefinite" />
+            </circle>
+          </g>
+          <line x1="55" y1="60" x2="345" y2="60" stroke="#38bdf8" stroke-width="3.5">
+            <animateTransform attributeName="transform" type="translate" values="0 0; 0 190; 0 0" dur="3.2s" repeatCount="indefinite" />
+            <animate attributeName="opacity" values="0.45;1;0.45" dur="3.2s" repeatCount="indefinite" />
+          </line>
+        </g>
+        <text x="60" y="666" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="38" font-weight="800" letter-spacing="-0.03em">Vision / CBIR</text>
+        <text x="60" y="700" fill="#fb923c" font-family="system-ui, -apple-system, sans-serif" font-size="15.5" font-weight="600">Image Retrieval · Super-Resolution · IQA</text>
+      </svg>
+    )}
+
+    {project.slug === 'inferlab' && (
+      <svg viewBox="0 0 585 780" class="h-full w-full block" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id={id('bg')} x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#09090b" />
+            <stop offset="100%" stop-color="#111115" />
+          </linearGradient>
+        </defs>
+        <rect width="585" height="780" fill={`url(#${id('bg')})`} />
+        <circle cx="292.5" cy="290" r="180" fill="#a3e635" opacity="0.16">
+          <animate attributeName="opacity" values="0.08;0.2;0.08" dur="3.6s" repeatCount="indefinite" />
+        </circle>
+        <g transform="translate(60, 160)">
+          <rect width="465" height="340" rx="22" fill="#141418" stroke="#27272a" stroke-width="1.5" />
+          <rect width="465" height="46" rx="22" fill="#18181b" />
+          <rect y="25" width="465" height="21" fill="#18181b" />
+          <text x="24" y="29" fill="#a3e635" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" letter-spacing="1.2">INFERLAB // 7B VRAM SPECTRUM</text>
+          {[
+            { label: 'FP32', w: 360, wMin: 310, text: '~28 GB', color: '#3f3f46', begin: '0s' },
+            { label: 'FP16 / BF16', w: 255, wMin: 215, text: '~14 GB', color: '#fbbf24', begin: '0.4s' },
+            { label: 'INT8 / Q8_0', w: 160, wMin: 128, text: '~7.5 GB', color: '#84cc16', begin: '0.8s' },
+            { label: 'INT4 / Q4_K_M', w: 98, wMin: 72, text: '~4.2 GB', color: '#a3e635', begin: '1.2s' },
+          ].map((row, i) => {
+            const y = 82 + i * 62;
+            return (
+              <g>
+                <text x="24" y={y} fill="#fafafa" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700">{row.label}</text>
+                <text x="441" y={y} text-anchor="end" fill="#a1a1aa" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="600">{row.text}</text>
+                <rect x="24" y={y + 11} width="417" height="19" rx="9.5" fill="#09090b" stroke="#27272a" stroke-width="1" />
+                <rect x="24" y={y + 11} width={row.w} height="19" rx="9.5" fill={row.color}>
+                  <animate attributeName="width" values={`${row.w};${row.wMin};${row.w}`} dur="2.6s" begin={row.begin} repeatCount="indefinite" />
+                </rect>
+              </g>
+            );
+          })}
+        </g>
+        <text x="60" y="666" fill="#fafafa" font-family="system-ui, -apple-system, sans-serif" font-size="44" font-weight="800" letter-spacing="-0.03em">InferLab</text>
+        <text x="60" y="700" fill="#a3e635" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="600">Ollama · llama.cpp · MLX · bitsandbytes</text>
+      </svg>
+    )}
+
+    {project.slug === 'sitevoice' && (
+      <svg viewBox="0 0 585 780" class="h-full w-full block" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id={id('bg')} x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#0b1024" />
+            <stop offset="55%" stop-color="#111834" />
+            <stop offset="100%" stop-color="#070a18" />
+          </linearGradient>
+          <linearGradient id={id('orb')} x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#4285F4" />
+            <stop offset="50%" stop-color="#8B5CF6" />
+            <stop offset="100%" stop-color="#22D3EE" />
+          </linearGradient>
+        </defs>
+        <rect width="585" height="780" fill={`url(#${id('bg')})`} />
+        <g transform="translate(292.5, 316)">
+          <circle r="90" fill="none" stroke="#22D3EE" stroke-width="2.2">
+            <animate attributeName="r" values="88;190" dur="2.8s" repeatCount="indefinite" />
+            <animate attributeName="opacity" values="0.6;0" dur="2.8s" repeatCount="indefinite" />
+          </circle>
+          <circle r="90" fill="none" stroke="#8B5CF6" stroke-width="1.8">
+            <animate attributeName="r" values="88;190" dur="2.8s" begin="1.4s" repeatCount="indefinite" />
+            <animate attributeName="opacity" values="0.5;0" dur="2.8s" begin="1.4s" repeatCount="indefinite" />
+          </circle>
+          <circle r="145" fill="none" stroke="#22D3EE" stroke-opacity="0.3" stroke-width="1.8" stroke-dasharray="8 10">
+            <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="18s" repeatCount="indefinite" />
+          </circle>
+          <circle r="76" fill={`url(#${id('orb')})`}>
+            <animate attributeName="r" values="72;80;72" dur="2.8s" repeatCount="indefinite" />
+          </circle>
+          <path d="M0 -40 C5 -12, 12 -5, 40 0 C12 5, 5 12, 0 40 C-5 12, -12 5, -40 0 C-12 -5, -5 -12, 0 -40 Z" fill="#FFFFFF">
+            <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="10s" repeatCount="indefinite" />
+          </path>
+        </g>
+        <text x="60" y="666" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="42" font-weight="800" letter-spacing="-0.03em">SiteVoice</text>
+        <text x="60" y="700" fill="#93C5FD" font-family="system-ui, -apple-system, sans-serif" font-size="15.5" font-weight="500">Gemini Live API · ADK · Frontline Ops</text>
+      </svg>
+    )}
+
+    {project.slug === 'tarmic-pharma' && (
+      <svg viewBox="0 0 585 780" class="h-full w-full block" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id={id('bg')} x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#05231e" />
+            <stop offset="55%" stop-color="#092d27" />
+            <stop offset="100%" stop-color="#041512" />
+          </linearGradient>
+          <linearGradient id={id('cross')} x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#34D399" />
+            <stop offset="100%" stop-color="#0D9488" />
+          </linearGradient>
+        </defs>
+        <rect width="585" height="780" fill={`url(#${id('bg')})`} />
+        <circle cx="292.5" cy="305" r="108" fill="none" stroke="#34D399" stroke-width="2.4">
+          <animate attributeName="r" values="108;215" dur="2.8s" repeatCount="indefinite" />
+          <animate attributeName="opacity" values="0.55;0" dur="2.8s" repeatCount="indefinite" />
+        </circle>
+        <circle cx="292.5" cy="305" r="108" fill="none" stroke="#14B8A6" stroke-width="1.8">
+          <animate attributeName="r" values="108;215" dur="2.8s" begin="1.4s" repeatCount="indefinite" />
+          <animate attributeName="opacity" values="0.45;0" dur="2.8s" begin="1.4s" repeatCount="indefinite" />
+        </circle>
+        <g transform="translate(292.5, 305)">
+          <g transform="translate(-125, -125)">
+            <rect width="250" height="250" rx="62" fill={`url(#${id('cross')})`} />
+            <rect x="2" y="2" width="246" height="246" rx="60" fill="none" stroke="#FFFFFF" stroke-opacity="0.26" stroke-width="2" />
+          </g>
+          <g>
+            <animateTransform attributeName="transform" type="scale" values="1;1.08;1" dur="2.4s" repeatCount="indefinite" />
+            <rect x="-25" y="-72.5" width="50" height="145" rx="17" fill="#FFFFFF" />
+            <rect x="-72.5" y="-25" width="145" height="50" rx="17" fill="#FFFFFF" />
+            <circle cx="0" cy="0" r="16" fill="#0D9488">
+              <animate attributeName="r" values="14;19;14" dur="2.4s" repeatCount="indefinite" />
+            </circle>
+          </g>
+        </g>
+        <text x="60" y="666" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="38" font-weight="800" letter-spacing="-0.03em">Tarmic Pharma</text>
+        <text x="60" y="700" fill="#5EEAD4" font-family="system-ui, -apple-system, sans-serif" font-size="15.5" font-weight="500">tarmic.in · Online Medicine Catalog</text>
+      </svg>
+    )}
+  </div>
+) : (
+  <picture>
+    <source type="image/webp" srcset={withBase(project.image.replace(/\.png$/i, '.webp'))} />
+    <img
+      {...worksAttr}
+      src={withBase(project.image)}
+      alt={`${project.title} — ${project.subtitle}`}
+      width="585"
+      height="780"
+      loading="lazy"
+      decoding="async"
+      draggable="false"
+      class:list={['h-full w-full object-cover', className]}
+    />
+  </picture>
+)}

@@ -2,6 +2,7 @@
 import type { Project } from '../lib/types';
 import { withBase } from '../lib/paths';
 import { PROJECT_CATEGORY_SHORT, PROJECT_STATUS_META } from '../lib/labels';
+import ProjectBanner from './ProjectBanner.astro';
 
 interface Props {
   project: Project;
@@ -22,18 +23,11 @@ const statusMeta = PROJECT_STATUS_META[project.status];
 >
   <a href={withBase(`/projects/${project.slug}/`)} class="flex flex-col h-full">
     <div class="relative aspect-[585/780] w-full overflow-hidden bg-[#0b0916]">
-      <picture>
-        <source type="image/webp" srcset={withBase(project.image.replace(/\.png$/i, '.webp'))} />
-        <img
-          src={withBase(project.image)}
-          alt={`${project.title} — ${project.subtitle}`}
-          width="585"
-          height="780"
-          loading="lazy"
-          decoding="async"
-          class="h-full w-full object-cover transition-transform duration-700 ease-fudali group-hover:scale-[1.03]"
-        />
-      </picture>
+      <ProjectBanner
+        project={project}
+        uid="grid"
+        class="transition-transform duration-700 ease-fudali group-hover:scale-[1.03]"
+      />
       <div class="absolute left-4 top-4 flex flex-wrap items-center gap-2">
         <span class="rounded-full bg-white/90 backdrop-blur px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-accent-ink">
           {categoryLabel}

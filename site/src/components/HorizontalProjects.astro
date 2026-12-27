@@ -2,6 +2,7 @@
 import type { Project } from '../lib/types';
 import { withBase } from '../lib/paths';
 import { PROJECT_CATEGORY_SHORT, PROJECT_STATUS_META } from '../lib/labels';
+import ProjectBanner from './ProjectBanner.astro';
 
 interface Props {
   projects: Project[];
@@ -89,21 +90,12 @@ const { projects } = Astro.props;
             >
               <a href={withBase(`/projects/${project.slug}/`)} draggable="false" class="flex flex-col h-full">
                 <div data-works-img-wrap class="relative aspect-[585/780] w-full overflow-hidden bg-[#0b0916]">
-                  <picture>
-                    <source type="image/webp" srcset={withBase(project.image.replace(/\.png$/i, '.webp'))} />
-                    <img
-                      data-works-img
-                      src={withBase(project.image)}
-                      alt={`${project.title} — ${project.subtitle}`}
-                      width="585"
-                      height="780"
-                      loading="lazy"
-                      decoding="async"
-                      draggable="false"
-                      class="h-full w-full object-cover will-change-transform transition-transform duration-700 ease-fudali group-hover:scale-[1.06]"
-                      style="transform: translate3d(0, -10px, 0) scale(1.04);"
-                    />
-                  </picture>
+                  <ProjectBanner
+                    project={project}
+                    uid="home"
+                    isWorksImg={true}
+                    class="will-change-transform transition-transform duration-700 ease-fudali group-hover:scale-[1.06]"
+                  />
                   <div class="absolute left-4 top-4 flex flex-wrap gap-2">
                     <span class="rounded-full bg-white/90 backdrop-blur px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-accent-ink">
                       {categoryLabel}
