@@ -17,7 +17,6 @@ describe('portfolio data & filters', () => {
         'fillwise',
         'aiden',
         'automations',
-        'mintflow',
         'data-quality-monitor',
         'cbir',
         'inferlab',
