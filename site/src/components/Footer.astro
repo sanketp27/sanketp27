@@ -167,6 +167,7 @@ const marqueePhrase = 'Let’s build together ✦ Open to AI engineering discuss
 
   .word > span {
     display: inline-block;
+    will-change: transform;
     transition: transform 0.9s var(--ease-fudali);
   }
 
@@ -254,6 +255,10 @@ const marqueePhrase = 'Let’s build together ✦ Open to AI engineering discuss
     will-change: transform;
   }
 
+  .finale-marquee-item {
+    flex-shrink: 0;
+  }
+
   .finale-marquee:hover .finale-marquee-track {
     animation-play-state: paused;
   }
@@ -268,22 +273,14 @@ const marqueePhrase = 'Let’s build together ✦ Open to AI engineering discuss
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .finale-blob-1,
-    .finale-blob-2,
+    .finale-blob-1 {
+      animation-duration: 28s !important;
+    }
+    .finale-blob-2 {
+      animation-duration: 36s !important;
+    }
     .finale-marquee-track {
-      animation: none !important;
-      transform: none !important;
-    }
-
-    .finale-blob-follow-wrap {
-      transform: none !important;
-    }
-
-    .word > span,
-    [data-actions] > * {
-      opacity: 1 !important;
-      transform: none !important;
-      transition: none !important;
+      animation-duration: 48s !important;
     }
   }
 </style>
@@ -332,7 +329,7 @@ const marqueePhrase = 'Let’s build together ✦ Open to AI engineering discuss
     }
   }
 
-  if (footer && !reduced) {
+  if (footer) {
     // Headline words slide up from mask when 60% in view, then buttons follow
     footer.classList.add('armed');
     const wordsEl = footer.querySelector('[data-words]');
@@ -340,7 +337,12 @@ const marqueePhrase = 'Let’s build together ✦ Open to AI engineering discuss
       const io = new IntersectionObserver(
         ([entry]) => {
           if (!entry.isIntersecting) return;
-          footer.classList.add('play');
+          // Wait for a paint with .armed so the transform transition runs reliably even on reload / jump to #contact
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              footer.classList.add('play');
+            });
+          });
           io.disconnect();
         },
         { threshold: 0.6 }
@@ -348,55 +350,57 @@ const marqueePhrase = 'Let’s build together ✦ Open to AI engineering discuss
       io.observe(wordsEl);
     }
 
-    // Top corners go from 96px radius to 0 as footer scrolls into view
-    const arch = () => {
-      const rect = footer.getBoundingClientRect();
-      const span = Math.min(rect.height, window.innerHeight * 0.65);
-      const progress = Math.min(1, Math.max(0, (window.innerHeight - rect.top) / span));
-      const radius = `${((1 - progress) * 96).toFixed(1)}px`;
-      footer.style.borderTopLeftRadius = radius;
-      footer.style.borderTopRightRadius = radius;
-    };
-    window.addEventListener('scroll', arch, { passive: true });
-    window.addEventListener('resize', arch, { passive: true });
-    arch();
-
-    // One blurred violet blob follows cursor with slight lag (desktop only)
-    const followWrap = footer.querySelector<HTMLElement>('[data-follow-blob]');
-    if (followWrap && finePointer) {
-      let targetX = 0;
-      let targetY = 0;
-      let currentX = 0;
-      let currentY = 0;
-      let raf = 0;
-
-      const animateBlob = () => {
-        currentX += (targetX - currentX) * 0.06;
-        currentY += (targetY - currentY) * 0.06;
-        followWrap.style.transform = `translate3d(${currentX.toFixed(2)}px, ${currentY.toFixed(2)}px, 0)`;
-        if (Math.abs(targetX - currentX) > 0.2 || Math.abs(targetY - currentY) > 0.2) {
-          raf = requestAnimationFrame(animateBlob);
-        } else {
-          raf = 0;
-        }
+    if (!reduced) {
+      // Top corners go from 96px radius to 0 as footer scrolls into view
+      const arch = () => {
+        const rect = footer.getBoundingClientRect();
+        const span = Math.min(rect.height, window.innerHeight * 0.65);
+        const progress = Math.min(1, Math.max(0, (window.innerHeight - rect.top) / span));
+        const radius = `${((1 - progress) * 96).toFixed(1)}px`;
+        footer.style.borderTopLeftRadius = radius;
+        footer.style.borderTopRightRadius = radius;
       };
+      window.addEventListener('scroll', arch, { passive: true });
+      window.addEventListener('resize', arch, { passive: true });
+      arch();
 
-      footer.addEventListener('pointermove', (e) => {
-        const r = footer.getBoundingClientRect();
-        const nx = (e.clientX - r.left) / r.width - 0.5;
-        const ny = (e.clientY - r.top) / r.height - 0.5;
-        targetX = nx * 160;
-        targetY = ny * 120;
-        if (!raf) raf = requestAnimationFrame(animateBlob);
-      });
+      // One blurred violet blob follows cursor with slight lag (desktop only)
+      const followWrap = footer.querySelector<HTMLElement>('[data-follow-blob]');
+      if (followWrap && finePointer) {
+        let targetX = 0;
+        let targetY = 0;
+        let currentX = 0;
+        let currentY = 0;
+        let raf = 0;
 
-      window.addEventListener(
-        'pagehide',
-        () => {
-          if (raf) cancelAnimationFrame(raf);
-        },
-        { once: true }
-      );
+        const animateBlob = () => {
+          currentX += (targetX - currentX) * 0.06;
+          currentY += (targetY - currentY) * 0.06;
+          followWrap.style.transform = `translate3d(${currentX.toFixed(2)}px, ${currentY.toFixed(2)}px, 0)`;
+          if (Math.abs(targetX - currentX) > 0.2 || Math.abs(targetY - currentY) > 0.2) {
+            raf = requestAnimationFrame(animateBlob);
+          } else {
+            raf = 0;
+          }
+        };
+
+        footer.addEventListener('pointermove', (e) => {
+          const r = footer.getBoundingClientRect();
+          const nx = (e.clientX - r.left) / r.width - 0.5;
+          const ny = (e.clientY - r.top) / r.height - 0.5;
+          targetX = nx * 160;
+          targetY = ny * 120;
+          if (!raf) raf = requestAnimationFrame(animateBlob);
+        });
+
+        window.addEventListener(
+          'pagehide',
+          () => {
+            if (raf) cancelAnimationFrame(raf);
+          },
+          { once: true }
+        );
+      }
     }
   }
 
