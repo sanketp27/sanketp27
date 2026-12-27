@@ -64,7 +64,7 @@ const { projects } = Astro.props;
         </div>
 
         <a
-          href={withBase('/projects')}
+          href={withBase('/projects/')}
           class="inline-flex items-center gap-2 rounded-full border border-black/15 bg-white/70 px-4 py-2.5 text-xs font-semibold text-black hover:border-accent-primary hover:text-accent-primary transition-colors"
         >
           All Projects ↗
@@ -87,19 +87,23 @@ const { projects } = Astro.props;
               data-card-idx={idx}
               class="group fudali-card bg-white overflow-hidden flex flex-col w-[290px] sm:w-[330px] lg:w-[360px] shrink-0 will-change-transform"
             >
-              <a href={withBase(`/projects/${project.slug}`)} draggable="false" class="flex flex-col h-full">
+              <a href={withBase(`/projects/${project.slug}/`)} draggable="false" class="flex flex-col h-full">
                 <div data-works-img-wrap class="relative aspect-[585/780] w-full overflow-hidden bg-[#0b0916]">
-                  <img
-                    data-works-img
-                    src={withBase(project.image)}
-                    alt={`${project.title} — ${project.subtitle}`}
-                    width="585"
-                    height="780"
-                    loading="lazy"
-                    draggable="false"
-                    class="h-full w-full object-cover will-change-transform transition-transform duration-700 ease-fudali group-hover:scale-[1.06]"
-                    style="transform: translate3d(0, -10px, 0) scale(1.04);"
-                  />
+                  <picture>
+                    <source type="image/webp" srcset={withBase(project.image.replace(/\.png$/i, '.webp'))} />
+                    <img
+                      data-works-img
+                      src={withBase(project.image)}
+                      alt={`${project.title} — ${project.subtitle}`}
+                      width="585"
+                      height="780"
+                      loading="lazy"
+                      decoding="async"
+                      draggable="false"
+                      class="h-full w-full object-cover will-change-transform transition-transform duration-700 ease-fudali group-hover:scale-[1.06]"
+                      style="transform: translate3d(0, -10px, 0) scale(1.04);"
+                    />
+                  </picture>
                   <div class="absolute left-4 top-4 flex flex-wrap gap-2">
                     <span class="rounded-full bg-white/90 backdrop-blur px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-accent-ink">
                       {categoryLabel}
@@ -135,7 +139,7 @@ const { projects } = Astro.props;
 
         <!-- Final CTA card -->
         <a
-          href={withBase('/projects')}
+          href={withBase('/projects/')}
           draggable="false"
           class="group flex flex-col items-center justify-center text-center w-[280px] sm:w-[300px] shrink-0 rounded-[24px] border border-dashed border-black/20 bg-white/55 hover:bg-white p-8 transition-colors"
         >
