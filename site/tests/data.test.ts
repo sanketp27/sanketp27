@@ -2,11 +2,13 @@ import { describe, it, expect } from 'vitest';
 import projectsData from '../src/data/projects.json';
 import journeyData from '../src/data/journey.json';
 import services from '../src/data/services.json';
-import type { JourneyEntry, Project } from '../src/lib/types';
+import skillsData from '../src/data/skills.json';
+import type { JourneyEntry, Project, SkillCategory } from '../src/lib/types';
 import { filterProjects, filterJourney, sortJourneyChronological } from '../src/lib/filters';
 
 const projects = projectsData as Project[];
 const journey = journeyData as JourneyEntry[];
+const skills = skillsData as SkillCategory[];
 
 describe('portfolio data & filters', () => {
   it('contains personal projects and live professional deliveries', () => {
@@ -54,5 +56,22 @@ describe('portfolio data & filters', () => {
       'AI Consultation',
       'AI Adoption Consultation',
     ]);
+  });
+
+  it('contains all 6 grouped skill categories covering all 71 resume skills', () => {
+    expect(skills.length).toBe(6);
+    expect(skills.map((c) => c.title)).toEqual([
+      'LLM & GenAI',
+      'ML & NLP',
+      'Data & Vector DBs',
+      'Engineering & Web',
+      'AI Ops / LLM Ops',
+      'Cloud & Tools',
+    ]);
+    for (const category of skills) {
+      expect(category.items.length).toBeGreaterThan(0);
+    }
+    const total = skills.reduce((sum, c) => sum + c.items.length, 0);
+    expect(total).toBe(71);
   });
 });

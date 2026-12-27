@@ -8,11 +8,15 @@ interface Props {
 }
 
 const { activePath = '/', hideOnHome = false } = Astro.props;
+const isHome = activePath === '/' || activePath === '';
 const navItems = [
-  { label: 'Home', href: '/' },
-  { label: 'Projects', href: '/projects' },
-  { label: 'Journey', href: '/journey' },
-  // { label: 'Services', href: '/services' },
+  { label: 'Home', href: withBase('/') },
+  { label: 'Profile', href: isHome ? '#about' : `${withBase('/')}#about` },
+  { label: 'Skills', href: isHome ? '#skills' : `${withBase('/')}#skills` },
+  { label: 'Certifications', href: isHome ? '#certifications' : `${withBase('/')}#certifications` },
+  { label: 'Projects', href: withBase('/projects') },
+  { label: 'Journey', href: withBase('/journey') },
+  // { label: 'Services', href: withBase('/services') },
 ];
 ---
 
@@ -38,12 +42,14 @@ const navItems = [
       <div class="flex items-center gap-0.5 shrink-0">
         {navItems.map((item) => {
           const isActive =
-            item.href === '/'
-              ? activePath === '/' || activePath === ''
-              : activePath.startsWith(item.href);
+            item.label === 'Home'
+              ? isHome
+              : item.label === 'Profile' || item.label === 'Skills' || item.label === 'Certifications'
+                ? false
+                : activePath.startsWith(`/${item.label.toLowerCase()}`);
           return (
             <a
-              href={withBase(item.href)}
+              href={item.href}
               class:list={[
                 'rounded-full px-3 sm:px-4 py-1.5 text-[11px] sm:text-xs font-medium transition-colors duration-150 whitespace-nowrap',
                 isActive

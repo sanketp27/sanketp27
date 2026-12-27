@@ -1,0 +1,364 @@
+---
+import {
+  siModelcontextprotocol,
+  siLangchain,
+  siLanggraph,
+  siGooglegemini,
+  siMistralai,
+  siClaude,
+  siCrewai,
+  siPython,
+  siOpenjdk,
+  siJavascript,
+  siPostgresql,
+  siMongodb,
+  siRedis,
+  siSqlite,
+  siTensorflow,
+  siPytorch,
+  siKeras,
+  siScikitlearn,
+  siApachespark,
+  siNumpy,
+  siPandas,
+  siPydantic,
+  siUv,
+  siElasticsearch,
+  siSpringboot,
+  siFastapi,
+  siFlask,
+  siAngular,
+  siReact,
+  siGooglecloud,
+  siDocker,
+  siKubernetes,
+  siLinux,
+  siMlflow,
+  siGithub,
+  siGit,
+  type SimpleIcon,
+} from 'simple-icons';
+import skillsData from '../data/skills.json';
+import type { SkillCategory } from '../lib/types';
+
+const categories = skillsData as SkillCategory[];
+const totalSkills = categories.reduce((sum, c) => sum + c.items.length, 0);
+
+const simpleIcons: Record<string, SimpleIcon> = {
+  mcp: siModelcontextprotocol,
+  langchain: siLangchain,
+  langgraph: siLanggraph,
+  gemini: siGooglegemini,
+  mistral: siMistralai,
+  claude: siClaude,
+  crewai: siCrewai,
+  python: siPython,
+  java: siOpenjdk,
+  javascript: siJavascript,
+  postgresql: siPostgresql,
+  mongodb: siMongodb,
+  redis: siRedis,
+  sqlite: siSqlite,
+  tensorflow: siTensorflow,
+  pytorch: siPytorch,
+  keras: siKeras,
+  scikitlearn: siScikitlearn,
+  pyspark: siApachespark,
+  numpy: siNumpy,
+  pandas: siPandas,
+  pydantic: siPydantic,
+  uv: siUv,
+  elasticsearch: siElasticsearch,
+  springboot: siSpringboot,
+  fastapi: siFastapi,
+  flask: siFlask,
+  angular: siAngular,
+  react: siReact,
+  gcp: siGooglecloud,
+  docker: siDocker,
+  kubernetes: siKubernetes,
+  linux: siLinux,
+  mlflow: siMlflow,
+  github: siGithub,
+  git: siGit,
+};
+
+// Crisp 24x24 Lucide-style stroke SVG paths for conceptual skills & omitted brand icons
+const strokeIcons: Record<string, string> = {
+  network:
+    'M12 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6ZM5 16a3 3 0 1 0 0 6 3 3 0 0 0 0-6ZM19 16a3 3 0 1 0 0 6 3 3 0 0 0 0-6ZM12 8v4m0 0-6 4m6-4 6 4',
+  layers:
+    'M12 2 2 7l10 5 10-5-10-5ZM2 17l10 5 10-5M2 12l10 5 10-5',
+  sparkles:
+    'M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3Z',
+  bot:
+    'M12 8V4H8M4 10h16v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8ZM9 14h.01M15 14h.01',
+  orbit:
+    'M12 12m-3 0a3 3 0 1 0 6 0 3 3 0 1 0-6 0M20.2 20.2c2.04-2.03.02-7.36-4.5-11.9-4.54-4.52-9.87-6.54-11.9-4.5-2.04 2.03-.02 7.36 4.5 11.9 4.54 4.52 9.87 6.54 11.9 4.5Z',
+  cpu:
+    'M9 9h6v6H9zM9 1v3m6-3v3M9 20v3m6-3v3M20 9h3M20 14h3M1 9h3M1 14h3M5 5h14v14H5z',
+  message:
+    'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z',
+  check:
+    'M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11',
+  shield:
+    'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10zM9 12l2 2 4-4',
+  plug:
+    'M12 22v-5M9 8V2M15 8V2M18 8v5a6 6 0 0 1-12 0V8z',
+  database:
+    'M12 5c-4.4 0-8 1.3-8 3s3.6 3 8 3 8-1.3 8-3-3.6-3-8-3ZM4 8v8c0 1.7 3.6 3 8 3s8-1.3 8-3V8M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3',
+  workflow:
+    'M3 3h6v6H3zM15 15h6v6h-6zM9 6h6a3 3 0 0 1 3 3v6',
+  tag:
+    'M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82ZM7 7h.01',
+  filter:
+    'M22 3H2l8 9.46V19l4 2v-8.54L22 3z',
+  activity:
+    'M22 12h-4l-3 9L9 3l-3 9H2',
+  fileText:
+    'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M16 13H8M16 17H8M10 9H8',
+  search:
+    'M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16ZM21 21l-4.35-4.35',
+  sliders:
+    'M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6',
+  chart:
+    'M3 3v18h18M18 17V9M13 17V5M8 17v-3',
+  blocks:
+    'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',
+  cloud:
+    'M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z',
+  zap:
+    'M13 2 3 14h9l-1 8 10-12h-9l1-8z',
+  table:
+    'M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5ZM3 10h18M9 3v18',
+};
+---
+
+<section
+  id="skills"
+  data-skills-section
+  class="relative z-20 bg-black text-white border-t border-white/10 overflow-x-clip"
+>
+  <!-- Subtle ambient violet glow matching About & SprintBand -->
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden">
+    <div
+      class="absolute -top-24 right-[-10%] h-[520px] w-[520px] rounded-full opacity-25 blur-[120px]"
+      style="background: radial-gradient(circle, #7163f1 0%, transparent 70%);"
+    ></div>
+  </div>
+
+  <div class="relative z-10 mx-auto max-w-6xl px-6 md:px-10 py-16 sm:py-20">
+    <!-- Top Header -->
+    <div data-reveal class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8 lg:mb-10">
+      <div>
+        <p class="inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-accent-soft">
+          <span aria-hidden="true" class="inline-block h-px w-7 bg-accent-primary"></span>
+          <span>Core Competencies</span>
+        </p>
+        <h2 class="mt-3 font-display text-4xl sm:text-5xl lg:text-[58px] font-bold uppercase tracking-[-0.025em] leading-[1.02] text-white">
+          Technical Expertise &amp; Stack
+        </h2>
+      </div>
+      <p class="max-w-sm text-sm sm:text-[15px] leading-relaxed text-silver">
+        {totalSkills} technologies, cloud platforms, and engineering practices verified across production AI systems.
+      </p>
+    </div>
+
+    <!-- Sidebar + Grid layout -->
+    <div class="grid grid-cols-1 lg:grid-cols-[270px_1fr] gap-8 lg:gap-10 items-start">
+      <!-- Vertical Category Sidebar (scrollable horizontal strip on mobile) -->
+      <div
+        role="tablist"
+        aria-label="Skill categories"
+        class="skills-tablist flex lg:flex-col gap-2 overflow-x-auto lg:overflow-visible pb-2 lg:pb-0 -mx-6 px-6 lg:mx-0 lg:px-0"
+      >
+        {categories.map((cat, idx) => (
+          <button
+            type="button"
+            role="tab"
+            id={`skill-tab-${cat.id}`}
+            aria-controls={`skill-panel-${cat.id}`}
+            aria-selected={idx === 0 ? 'true' : 'false'}
+            data-skill-tab={cat.id}
+            class:list={[
+              'skills-tab group text-left rounded-2xl border px-4 py-3 transition-all duration-200 ease-fudali shrink-0 lg:shrink lg:w-full cursor-pointer',
+              idx === 0 ? 'is-active' : '',
+            ]}
+          >
+            <div class="font-display text-sm sm:text-[15px] font-bold uppercase tracking-[0.02em] leading-snug whitespace-nowrap lg:whitespace-normal skills-tab-title">
+              {cat.title}
+            </div>
+            <div class="mt-1 hidden lg:block text-xs leading-snug text-silver/70 group-hover:text-silver transition-colors">
+              <span class="font-mono text-accent-soft/90">{cat.items.length} skills</span> · {cat.shortDescription}
+            </div>
+          </button>
+        ))}
+      </div>
+
+      <!-- Active Category Panel(s) -->
+      <div class="min-w-0">
+        {categories.map((cat, idx) => (
+          <div
+            role="tabpanel"
+            id={`skill-panel-${cat.id}`}
+            aria-labelledby={`skill-tab-${cat.id}`}
+            data-skill-panel={cat.id}
+            class:list={['skills-panel', idx === 0 ? 'is-active' : 'hidden']}
+          >
+            <div class="mb-5 flex flex-wrap items-baseline gap-x-2 gap-y-1">
+              <h3 class="text-sm sm:text-[15px] font-semibold text-white">{cat.title}</h3>
+              <span class="text-xs sm:text-sm text-silver/75">— {cat.shortDescription}</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5">
+              {cat.items.map((item) => {
+                const si = simpleIcons[item.icon];
+                const strokePath = strokeIcons[item.icon] ?? strokeIcons.sparkles;
+                return (
+                  <article class="skills-card group rounded-[18px] border border-white/10 bg-[#111114] p-4 flex flex-col justify-between min-h-[104px] transition-all duration-200 ease-fudali hover:border-accent-soft/55 hover:bg-[#171622] hover:-translate-y-0.5">
+                    <div class="flex h-10 w-10 items-center justify-center rounded-xl border border-accent-primary/30 bg-accent-primary/15 text-accent-soft transition-colors duration-200 group-hover:bg-accent-primary/25 group-hover:text-accent-tint">
+                      {si ? (
+                        <svg
+                          viewBox="0 0 24 24"
+                          class="h-5 w-5 fill-current"
+                          aria-hidden="true"
+                        >
+                          <path d={si.path} />
+                        </svg>
+                      ) : (
+                        <svg
+                          viewBox="0 0 24 24"
+                          class="h-5 w-5"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.8"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <path d={strokePath} />
+                        </svg>
+                      )}
+                    </div>
+
+                    <div class="mt-5 flex flex-wrap items-center justify-between gap-2">
+                      <div class="min-w-0">
+                        <h4 class="text-sm font-semibold leading-snug text-white">
+                          {item.name}
+                        </h4>
+                        {item.subtitle && (
+                          <p class="mt-0.5 text-[11px] text-silver/70 leading-snug">
+                            {item.subtitle}
+                          </p>
+                        )}
+                      </div>
+                      {item.badge && (
+                        <span class="shrink-0 rounded-md bg-accent-primary/20 border border-accent-soft/35 px-2 py-0.5 text-[9.5px] font-bold uppercase tracking-[0.08em] text-accent-tint">
+                          {item.badge}
+                        </span>
+                      )}
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .skills-tab {
+    background: transparent;
+    border-color: transparent;
+    color: rgba(187, 186, 192, 0.72);
+  }
+
+  .skills-tab:hover {
+    background: rgba(255, 255, 255, 0.04);
+    border-color: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+  }
+
+  .skills-tab.is-active {
+    background: linear-gradient(145deg, rgba(113, 99, 241, 0.18) 0%, rgba(255, 255, 255, 0.06) 100%);
+    border-color: rgba(145, 136, 236, 0.38);
+    color: #ffffff;
+    box-shadow: 0 12px 30px -18px rgba(113, 99, 241, 0.55);
+  }
+
+  .skills-tablist {
+    scrollbar-width: none;
+  }
+  .skills-tablist::-webkit-scrollbar {
+    display: none;
+  }
+
+  .skills-panel.is-active {
+    animation: skills-panel-in 0.28s cubic-bezier(0.44, 0, 0, 1) both;
+  }
+
+  @keyframes skills-panel-in {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 8px, 0);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .skills-panel.is-active {
+      animation: none !important;
+    }
+    .skills-card {
+      transition: none !important;
+    }
+  }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-skills-section]');
+  if (root) {
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-skill-tab]'));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>('[data-skill-panel]'));
+
+    const activate = (id: string) => {
+      tabs.forEach((tab) => {
+        const active = tab.dataset.skillTab === id;
+        tab.classList.toggle('is-active', active);
+        tab.setAttribute('aria-selected', String(active));
+      });
+      panels.forEach((panel) => {
+        const active = panel.dataset.skillPanel === id;
+        panel.classList.toggle('hidden', !active);
+        panel.classList.toggle('is-active', active);
+      });
+    };
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => {
+        const id = tab.dataset.skillTab;
+        if (id) activate(id);
+      });
+
+      tab.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+          e.preventDefault();
+          const next = tabs[(index + 1) % tabs.length];
+          next.focus();
+          if (next.dataset.skillTab) activate(next.dataset.skillTab);
+        } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+          e.preventDefault();
+          const prev = tabs[(index - 1 + tabs.length) % tabs.length];
+          prev.focus();
+          if (prev.dataset.skillTab) activate(prev.dataset.skillTab);
+        }
+      });
+    });
+  }
+</script>
