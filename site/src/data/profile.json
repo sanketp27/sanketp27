@@ -7,7 +7,7 @@
   "location": "India",
   "timezone": "Asia/Kolkata",
   "timezoneLabel": "GMT+5:30",
-  "availabilityText": "Open to AI Engineering discussions",
+  "availabilityText": "Open to AI Engineering, Security & Governance discussions",
   "email": "sanketv.patil4@gmail.com",
   "resumePath": "resume/Sanket_Patil_Resume.pdf",
   "githubUrl": "https://github.com/sanketp27",
@@ -15,7 +15,7 @@
   "msLearnUrl": "https://learn.microsoft.com/en-us/users/sanketp27/",
   "googleSkillsUrl": "https://www.skills.google/public_profiles/ee45022d-5ea3-4498-8486-f811f41f8346",
   "googleDevUrl": "https://g.dev/sanketp",
-  "rotatingWords": ["scale", "privacy", "local AI", "production"],
+  "rotatingWords": ["scale", "privacy", "governance", "security", "production"],
   "badgeCounts": {
     "msLearn": 121,
     "googleCombined": 144
@@ -44,9 +44,15 @@
       "badge": "G",
       "title": "Google Badges",
       "subtitle": "Diamond · 23 Skill · 23 Dev"
+    },
+    {
+      "count": "1×",
+      "badge": "SC",
+      "title": "Securiti",
+      "subtitle": "AI Security & Governance"
     }
   ],
-  "bio": "AI Engineer at L&T focused on Applied AI, AI Engineering, and AI / LLM Ops. Build. Evaluate. Guard. Deploy. Observe. I ship production systems spanning multilingual voice agents, hybrid retrieval & grounding, multi-agent orchestration, full-stack edge PWAs, and reliable data pipelines.",
+  "bio": "AI Engineer at L&T combining engineering with AI governance and security across Applied AI, AI Engineering, and AI / LLM Ops. Build. Evaluate. Guard. Deploy. Observe. I ship production systems spanning multilingual voice agents, hybrid retrieval & grounding, multi-agent orchestration, risk controls, compliance-aware workflows, and reliable data pipelines.",
   "pillars": [
     {
       "title": "Applied AI",
@@ -62,6 +68,11 @@
       "title": "AI / LLM Ops",
       "description": "Shipping with automated evaluation, guardrails, cost metering, CI/CD, distributed tracing, and self-hosted 24/7 automation on lean cloud VMs and edge infrastructure.",
       "tags": ["Vertex AI", "Cloud Run", "Cloudflare Workers", "AWS Lightsail", "GCP e2-micro", "OpenTelemetry", "Prometheus"]
+    },
+    {
+      "title": "AI Security & Governance",
+      "description": "Embedding governance and security into AI engineering—covering generative AI risk management, global AI laws, compliance obligations, guardrails, and auditability.",
+      "tags": ["AI Governance", "AI Risk Management", "Global AI Laws", "Compliance", "Guardrails", "PII Protection", "Auditability"]
     },
     {
       "title": "Data, Quant & Efficiency",
@@ -94,7 +105,7 @@
   "faqs": [
     {
       "question": "What kinds of AI systems do you focus on?",
-      "answer": "Applied AI applications, multilingual voice coaching & frontline agents (Gemini, Sarvam AI), multi-agent orchestration (ADK, LangGraph, MCP), local-first hybrid RAG with semantic caching, edge PWAs, and the evaluation/observability tooling needed to run them reliably."
+      "answer": "Applied AI applications, multilingual voice coaching & frontline agents (Gemini, Sarvam AI), multi-agent orchestration (ADK, LangGraph, MCP), local-first hybrid RAG with semantic caching, edge PWAs, and the evaluation, security, governance, and observability tooling needed to run them reliably."
     },
     {
       "question": "Where can I see your verified certifications and awards?",
