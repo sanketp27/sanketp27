@@ -55,6 +55,22 @@
     "relatedProjectSlugs": ["aiden"]
   },
   {
+    "id": "cert-securiti-ai-sg",
+    "kind": "certification",
+    "group": "Securiti",
+    "title": "AI Security & Governance",
+    "organization": "Securiti",
+    "dateLabel": "Verified Certificate",
+    "sortDate": "2026-12",
+    "credentialId": "150EB7350-150EB4E97-14AC755F8",
+    "certificatePath": "certificates/securiti-ai-security-governance.pdf",
+    "summary": "Core concepts in generative AI, global AI laws, compliance obligations, AI risk management, and AI governance frameworks.",
+    "highlights": [
+      "1.5 CPE Credits",
+      "Signed by Rehan Jalil, CEO & President - Securiti"
+    ]
+  },
+  {
     "id": "cert-nvidia-agentic",
     "kind": "certification",
     "group": "NVIDIA",

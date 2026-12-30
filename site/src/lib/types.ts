@@ -39,6 +39,7 @@ export interface JourneyEntry {
   summary: string;
   credentialId?: string;
   verifyUrl?: string;
+  certificatePath?: string;
   highlights: string[];
   relatedProjectSlugs?: string[];
   group?: string;
