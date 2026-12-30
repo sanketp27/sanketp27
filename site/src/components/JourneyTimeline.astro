@@ -152,14 +152,14 @@ const KIND_META: Record<JourneyEntry['kind'], { label: string; badge: string; no
               </p>
 
               <div class="mt-3 flex flex-wrap items-center gap-2 text-[11px]">
-                {entry.verifyUrl && (
+                {(entry.verifyUrl ?? (entry.certificatePath ? withBase(entry.certificatePath) : undefined)) && (
                   <a
-                    href={entry.verifyUrl}
+                    href={entry.verifyUrl ?? withBase(entry.certificatePath!)}
                     target="_blank"
                     rel="noopener noreferrer"
                     class="font-semibold text-accent-primary hover:text-accent-deep transition-colors"
                   >
-                    Verify ↗
+                    {entry.verifyUrl ? 'Verify ↗' : 'View PDF ↗'}
                   </a>
                 )}
                 {entry.relatedProjectSlugs?.slice(0, 1).map((slug) => (

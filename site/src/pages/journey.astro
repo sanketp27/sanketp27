@@ -5,6 +5,7 @@ import JourneyTimeline from '../components/JourneyTimeline.astro';
 import journey from '../data/journey.json';
 import profile from '../data/profile.json';
 import { sortJourneyChronological } from '../lib/filters';
+import { withBase } from '../lib/paths';
 import type { JourneyEntry } from '../lib/types';
 
 const sorted = sortJourneyChronological(journey as JourneyEntry[]);
@@ -101,21 +102,25 @@ const filters = [
           <div data-reveal class="fudali-card-dark p-6">
             <h3 class="font-display text-xl font-bold text-white">{group}</h3>
             <ul class="mt-4 space-y-3">
-              {items.map((cert) => (
-                <li class="border-t border-white/10 pt-3 first:border-t-0 first:pt-0">
-                  <p class="text-sm font-medium text-white/95">{cert.title}</p>
-                  {cert.verifyUrl && (
-                    <a
-                      href={cert.verifyUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="mt-1 inline-block text-xs text-accent-soft hover:text-white transition-colors"
-                    >
-                      View credential ↗
-                    </a>
-                  )}
-                </li>
-              ))}
+              {items.map((cert) => {
+                const href = cert.verifyUrl ?? (cert.certificatePath ? withBase(cert.certificatePath) : undefined);
+                const linkLabel = cert.verifyUrl ? 'View credential ↗' : 'View PDF ↗';
+                return (
+                  <li class="border-t border-white/10 pt-3 first:border-t-0 first:pt-0">
+                    <p class="text-sm font-medium text-white/95">{cert.title}</p>
+                    {href && (
+                      <a
+                        href={href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="mt-1 inline-block text-xs text-accent-soft hover:text-white transition-colors"
+                      >
+                        {linkLabel}
+                      </a>
+                    )}
+                  </li>
+                );
+              })}
             </ul>
           </div>
         ))}
