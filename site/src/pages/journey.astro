@@ -54,7 +54,7 @@ const filters = [
         Roles, hackathons &amp; <span class="text-accent-primary">certifications.</span>
       </h1>
       <p class="mt-5 text-base md:text-lg text-muted leading-relaxed">
-        A chronological view of my engineering path—combining full-time AI engineering at {profile.company}, hackathon sprints, and verified cloud &amp; Agentic AI credentials.
+        A chronological view of my engineering path—combining full-time AI engineering at {profile.company}, hackathon sprints, and verified cloud, Agentic AI, and AI security &amp; governance credentials.
       </p>
     </div>
 
@@ -112,6 +112,9 @@ const filters = [
                 return (
                   <li class="border-t border-white/10 pt-3 first:border-t-0 first:pt-0">
                     <p class="text-sm font-medium text-white/95">{cert.title}</p>
+                    {cert.organization !== group && (
+                      <p class="mt-0.5 text-xs text-silver">{cert.organization}</p>
+                    )}
                     {href && (
                       <a
                         href={href}

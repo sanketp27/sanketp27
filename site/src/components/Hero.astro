@@ -158,6 +158,7 @@ const recIcons: Record<string, { icon?: SimpleIcon; color: string }> = {
   OR: { color: '#fb7185' },
   'AZ · OR': { color: '#7dd3fc' },
   NV: { icon: siNvidia, color: '#76b900' },
+  SC: { color: '#38bdf8' },
 };
 ---
 
@@ -227,7 +228,7 @@ const recIcons: Record<string, { icon?: SimpleIcon; color: string }> = {
           <div class="hero-rise" style="animation-delay: 280ms;">
             <p class="text-xs font-medium text-silver/80 mb-5">Awards &amp; Recognition</p>
 
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-5">
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
               {profile.recognitions.map((item) => {
                 const meta = recIcons[item.badge];
                 return (
